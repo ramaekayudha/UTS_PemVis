@@ -3,17 +3,22 @@
 Dokumen ini memetakan **10 kriteria penilaian UTS Pemrograman Visual** ke bukti nyata di dalam kode.
 Semua referensi format `file:baris` merujuk pada file di folder `SpecPOS/`.
 
+> **Catatan redesign UI:** sejak versi ini `FormMain` memakai shell **MenuStrip + Sidebar + Header +
+> Content Panel** (TabControl dan ToolStrip sudah dihapus), dan tiga halaman kerja diubah menjadi
+> `UserControl`: `UcDashboard`, `UcTransaksi`, `UcMasterBarang`, `UcRiwayat`. Logika bisnis, skema
+> JSON, dan perhitungan POS tidak berubah.
+
 **Ringkasan pencapaian**
 
 | Kriteria | Status | Bukti singkat |
 | --- | --- | --- |
 | 1. Kontrol standar | ✅ | 13 jenis kontrol wajib dipakai |
-| 2. Kontrol container | ✅ | GroupBox, Panel, TabControl, SplitContainer, FlowLayoutPanel |
-| 3. ≥ 15 event handler | ✅ | 78 metode handler, 80 baris wiring |
+| 2. Kontrol container | ✅ | GroupBox, Panel, TableLayoutPanel, SplitContainer, FlowLayoutPanel |
+| 3. ≥ 15 event handler | ✅ | 75 metode handler, 69 baris wiring |
 | 4. MessageBox 4 jenis | ✅ | Information, Warning, Error, YesNo/Question |
-| 5. ≥ 5 form | ✅ | 9 form |
+| 5. ≥ 5 form | ✅ | 6 Form + 4 UserControl |
 | 6. Custom dialog `ShowDialog()` | ✅ | 4 dialog modal + `DialogResult` + properti publik |
-| 7. Field / lokal / parameter | ✅ | digunakan di seluruh form |
+| 7. Field / lokal / parameter | ✅ | digunakan di seluruh halaman |
 | 8. Konstanta `const` | ✅ | 5 konstanta wajib di `DataManager` |
 | 9. Aritmetika `+ - * / %` | ✅ | perhitungan POS |
 | 10. ≥ 3 enum | ✅ | 5 enum |
@@ -22,25 +27,26 @@ Semua referensi format `file:baris` merujuk pada file di folder `SpecPOS/`.
 
 ## Kriteria 1 — Penggunaan Kontrol Standar (13 jenis)
 
-| Kontrol | Dipakai di form | Contoh variabel & referensi |
+| Kontrol | Dipakai di | Contoh variabel & referensi |
 | --- | --- | --- |
-| `Label` | semua 9 form | `lblJudul`, `lblTotal`, `lblJam` — `Forms/FormAbout.Designer.cs:51` |
-| `TextBox` | MasterBarang, Pembayaran, Transaksi | `txtCari`, `txtKode` — `Forms/FormMasterBarang.Designer.cs:78` |
-| `ComboBox` | MasterBarang, Pembayaran, Transaksi | `cmbKategori` — `Forms/FormMasterBarang.Designer.cs:82` |
-| `RadioButton` | Transaksi | `rdoTunai`, `rdoTransfer`, `rdoQRIS`, `rdoKartuDebit`, `rdoKartuKredit` — `Forms/FormTransaksi.Designer.cs:99` |
-| `CheckBox` | MasterBarang, Riwayat, Transaksi | `chkSinkron` — `Forms/FormMasterBarang.Designer.cs:100` |
-| `NumericUpDown` | MasterBarang, Pembayaran, Transaksi | `numStok` — `Forms/FormMasterBarang.Designer.cs:86` |
+| `Label` | semua halaman | `lblJudul` — `Forms/FormAbout.Designer.cs:55`, `lblTotal` — `Forms/UcTransaksi`, `lblJam` — `Forms/FormMain.Designer.cs` |
+| `TextBox` | MasterBarang, Pembayaran, Transaksi | `txtKode` — `Forms/UcMasterBarang.Designer.cs:73` |
+| `ComboBox` | MasterBarang, Pembayaran, Transaksi | `cmbKategori` — `Forms/UcMasterBarang.Designer.cs:77` |
+| `RadioButton` | Transaksi | `rdoTunai`, `rdoTransfer`, `rdoQRIS`, `rdoKartuDebit`, `rdoKartuKredit` — `Forms/UcTransaksi.Designer.cs:88` |
+| `CheckBox` | MasterBarang, Riwayat, Transaksi | `chkSinkron` — `Forms/UcMasterBarang.Designer.cs:97` |
+| `NumericUpDown` | MasterBarang, Pembayaran, Transaksi | `numStok` — `Forms/UcMasterBarang.Designer.cs:83` |
 | `MaskedTextBox` | Pembayaran | `mtbReferensi` — `Forms/FormPembayaran.Designer.cs:58` |
-| `DataGridView` | About, MasterBarang, Riwayat, Transaksi | `dgvBarang`, `dgvKeranjang`, `dgvRiwayat` — `Forms/FormAbout.Designer.cs:72` |
-| `PictureBox` | semua 9 form | `picLogo`, `picLogoUnsia` — `Forms/FormAbout.Designer.cs:50` |
-| `ProgressBar` | Main, Splash | `prgSku`, `prgSerial`, `prgLoad` — `Forms/FormMain.Designer.cs:103` |
-| `Timer` | semua 9 form | `tmrJam` (clock realtime), `tmrSplash` — `Forms/FormAbout.Designer.cs:80` |
-| `DateTimePicker` | Riwayat | `dtpDari`, `dtpSampai` — `Forms/FormRiwayat.Designer.cs:51` |
-| `ListBox` | Main, MasterBarang, PilihSerial | `lstRingkasan`, `lstSerial` — `Forms/FormMain.Designer.cs:100` |
+| `DataGridView` | About, MasterBarang, Riwayat, Transaksi | `dgvBarang` — `Forms/UcMasterBarang.Designer.cs:110`, `dgvKeranjang` — `Forms/UcTransaksi.Designer.cs:75`, `dgvRiwayat` — `Forms/UcRiwayat.Designer.cs:47` |
+| `PictureBox` | Main, Dashboard, Splash, About | `picUnsia` — `Forms/FormMain.Designer.cs:88`, `picLogoDash` — `Forms/UcDashboard.Designer.cs:77` |
+| `ProgressBar` | Dashboard, Splash | `prgSku`, `prgSerial` — `Forms/UcDashboard.Designer.cs:74`, `prgLoad` — `Forms/FormSplash.Designer.cs:31` |
+| `Timer` | Main, About, Splash, dialog | `tmrJam` (clock realtime) — `Forms/FormMain.Designer.cs:95`, `tmrSplash` — `Forms/FormSplash.cs:30` |
+| `DateTimePicker` | Riwayat | `dtpDari`, `dtpSampai` — `Forms/UcRiwayat.Designer.cs:40` |
+| `ListBox` | MasterBarang, PilihSerial | `lstSerial` — `Forms/UcMasterBarang.Designer.cs:94`, `Forms/FormPilihSerial.Designer.cs:45` |
 
 Kontrol tambahan di luar daftar wajib: `RichTextBox` (`Forms/FormStruk.Designer.cs:40`),
-`ContextMenuStrip` (`Forms/FormRiwayat.Designer.cs:65`), `MenuStrip`/`ToolStrip`/`StatusStrip`
-(`Forms/FormMain.Designer.cs:65, 82, 88`), `PrintDocument` (`Forms/FormStruk.Designer.cs:19, 46`).
+`ContextMenuStrip` (`Forms/UcRiwayat.Designer.cs:54`), `MenuStrip`/`StatusStrip`
+(`Forms/FormMain.Designer.cs:58, 91`), `TableLayoutPanel` (`Forms/FormMain.Designer.cs:76`),
+`PrintDocument` (`Forms/FormStruk.Designer.cs:46`).
 
 ---
 
@@ -48,38 +54,49 @@ Kontrol tambahan di luar daftar wajib: `RichTextBox` (`Forms/FormStruk.Designer.
 
 | Container | Lokasi | Fungsi |
 | --- | --- | --- |
-| `GroupBox` | `FormMain.grpRingkasan`, `grpIndikator`; `FormMasterBarang.grpData`, `grpSerial`, `grpAksi`; `FormTransaksi.grpMetode`, `grpBayar`; `FormAbout.grpIdentitas`, `grpKelompok` | mengelompokkan field |
-| `Panel` | `pnlHeader` di 8 form (header logo + judul + jam), `pnlIsi`, `pnlTombol`, `pnlFilter`, `pnlInfo` | region layout |
-| `TabControl` | `FormMain.tabMain` — `Forms/FormMain.Designer.cs:97` | tab Dashboard / Master Barang / Transaksi / Riwayat |
-| `SplitContainer` | `FormMasterBarang.splitMaster`, `FormTransaksi.splitTerjual` — `Forms/FormMasterBarang.Designer.cs:75` | pemecah daftar ↔ detail |
-| `FlowLayoutPanel` | `FormTransaksi.flpMetode`, `flpBayar`; `FormMasterBarang.flpAksi` — `Forms/FormMasterBarang.Designer.cs:104` | baris tombol/field yang wrap otomatis |
+| `GroupBox` | `UcDashboard.grpRingkasan`, `grpIndikator`; `UcMasterBarang.grpData`, `grpSerial`, `grpAksi`; `UcTransaksi.grpMetode`, `grpBayar`; `FormAbout.grpIdentitas`, `grpKelompok` | mengelompokkan field |
+| `Panel` | `FormMain.pnlSidebar`, `pnlHeader`, `pnlContent` — `Forms/FormMain.Designer.cs:75, 90`; `pnlIsi`, `pnlTombol` (`FormAbout`); `pnlInfo` (`UcMasterBarang`) | region layout |
+| `TableLayoutPanel` | `FormMain.tlpSidebar` — `Forms/FormMain.Designer.cs:76`; `UcDashboard.tlpDash`, `tlpRingkasan`, `tlpIndikator` — `Forms/UcDashboard.Designer.cs:48, 52`; `UcRiwayat.tlpFilter` — `Forms/UcRiwayat.Designer.cs:38`; `UcTransaksi.tlpBayar` — `Forms/UcTransaksi.Designer.cs:94`; `UcMasterBarang.tlpData` — `Forms/UcMasterBarang.Designer.cs:71` | pengganti koordinat X/Y: kolom/baris otomatis, anti tumpang-tindih |
+| `SplitContainer` | `UcMasterBarang.splitMaster` — `Forms/UcMasterBarang.Designer.cs:68`; `UcTransaksi.splitTerjual` — `Forms/UcTransaksi.Designer.cs:62` | pemecah daftar ↔ detail |
+| `FlowLayoutPanel` | `FormMain.flpHeader` — `Forms/FormMain.Designer.cs:86`; `UcTransaksi.flpMetode`, `flpAksiBayar` — `Forms/UcTransaksi.Designer.cs:87, 103`; `UcMasterBarang.flpAksi` — `Forms/UcMasterBarang.Designer.cs:102` | baris tombol/field yang wrap otomatis |
 
-Contoh penataan layout dinamis (break baris pada FlowLayoutPanel):
+Navigasi antar halaman tidak lagi memakai `TabControl`, melainkan satu method pada `FormMain`:
 
 ```csharp
-// Forms/FormTransaksi.Designer.cs
-this.flpBayar.SetFlowBreak(this.numDiskon, true);
-this.flpBayar.SetFlowBreak(this.lblTotal, true);
+// Forms/FormMain.cs:97 — ShowView()
+if (_viewAktif != null) pnlContent.Controls.Remove(_viewAktif);
+
+pnlContent.Controls.Clear();
+view.Dock = DockStyle.Fill;
+pnlContent.Controls.Add(view);
+_viewAktif = view;
+
+lblFormTitle.Text = title;
 ```
+
+Empat tombol sidebar (`FormMain.Designer.cs:80-83`) memanggil `Navigasi()` →
+`ThemeHelper.SetNavAktif()` sehingga hanya tombol aktif berwarna `#FF6F00` dan sisanya
+kembali transparan di atas sidebar `#0D47A1`.
 
 ---
 
 ## Kriteria 3 — Event Handler (≥ 15)
 
-**Total: 78 metode handler event, 80 baris wiring `+= new ...EventHandler`**
-(dihitung dengan `grep -c 'private void [A-Za-z0-9_]*(object '` pada `Forms/*.cs`).
+**Total: 75 metode handler event, 69 baris wiring `+= new ...EventHandler`**
+(dihitung dengan `grep -Ec "private (static )?void [A-Za-z0-9_]+\(object "` pada `Forms/*.cs`).
 
-| Form | Jumlah | Contoh handler (file:baris) |
+| Kelas | Jumlah | Contoh handler (file:baris) |
 | --- | --- | --- |
-| `FormSplash` | 2 | `FormSplash_Load` (`FormSplash.cs:17`), `tmrSplash_Tick` (`FormSplash.cs:26`) |
-| `FormMain` | 20 | `FormMain_Load` (`FormMain.cs:22`), `tmrJam_Tick` (`FormMain.cs:117`), `tabMain_SelectedIndexChanged` (`FormMain.cs:176`), `mnuTentang_Click` (`FormMain.cs:263`), `FormMain_FormClosing` (`FormMain.cs:295`) |
-| `FormMasterBarang` | 13 | `btnSimpan_Click` (`FormMasterBarang.cs:134`), `dgvBarang_CellClick` (`:322`), `txtCari_KeyDown` (`:312`), `numStok_ValueChanged` (`:408`), `chkSinkron_CheckedChanged` (`:400`) |
-| `FormTransaksi` | 13 | `dgvProduk_CellDoubleClick` (`FormTransaksi.cs:104`), `btnBayar_Click` (`:236`), `numDiskon_ValueChanged` (`:353`), `rdoMetode_CheckedChanged` (`:359`), `txtCariProduk_KeyDown` (`:384`) |
-| `FormPembayaran` | 7 | `btnOK_Click` (`FormPembayaran.cs:82`), `btnUangPas_Click` (`:65`), `numBayar_ValueChanged` (`:50`), `cmbMetode_SelectedIndexChanged` (`:71`) |
-| `FormRiwayat` | 10 | `dgvRiwayat_CellDoubleClick` (`FormRiwayat.cs:127`), `dtpDari_ValueChanged` (`:113`), `mnuLihatStruk_Click` (`:135`), `chkSukses_CheckedChanged` (`:107`) |
-| `FormStruk` | 5 | `btnCetak_Click` (`FormStruk.cs:123`), `printStruk_PrintPage` (`:164`), `btnTutup_Click` (`:182`) |
-| `FormPilihSerial` | 5 | `btnPilih_Click` (`FormPilihSerial.cs:48`), `lstSerial_DoubleClick` (`:63`), `btnBatal_Click` (`:69`) |
-| `FormAbout` | 3 | `FormAbout_Load` (`FormAbout.cs:14`), `tmrJam_Tick` (`:32`), `btnTutup_Click` (`:38`) |
+| `FormMain` | 19 | `FormMain_Load` (`FormMain.cs:27`), `btnNavTransaksi_Click` (`:159`), `mnuTentang_Click` (`:255`), `tmrJam_Tick` (`:144`), `FormMain_FormClosing` (`:262`) |
+| `UcMasterBarang` | 12 | `btnSimpan_Click` (`UcMasterBarang.cs:127`), `dgvBarang_CellClick` (`:315`), `txtCari_KeyDown` (`:305`), `numStok_ValueChanged` (`:401`), `chkSinkron_CheckedChanged` (`:393`) |
+| `UcTransaksi` | 12 | `dgvProduk_CellDoubleClick` (`UcTransaksi.cs:97`), `btnBayar_Click` (`:229`), `numDiskon_ValueChanged` (`:346`), `rdoMetode_CheckedChanged` (`:352`), `txtCariProduk_KeyDown` (`:377`) |
+| `UcRiwayat` | 9 | `dgvRiwayat_CellDoubleClick` (`UcRiwayat.cs:126`), `dtpDari_ValueChanged` (`:112`), `mnuLihatStruk_Click` (`:134`), `chkSukses_CheckedChanged` (`:106`) |
+| `FormPembayaran` | 7 | `btnOK_Click` (`FormPembayaran.cs:85`), `btnUangPas_Click` (`:68`), `numBayar_ValueChanged` (`:53`), `cmbMetode_SelectedIndexChanged` (`:74`) |
+| `FormStruk` | 5 | `btnCetak_Click` (`FormStruk.cs:125`), `printStruk_PrintPage` (`:166`), `btnTutup_Click` (`:184`) |
+| `FormPilihSerial` | 5 | `btnPilih_Click` (`FormPilihSerial.cs:51`), `lstSerial_DoubleClick` (`:66`), `btnBatal_Click` (`:72`) |
+| `FormAbout` | 3 | `FormAbout_Load` (`FormAbout.cs:16`), `tmrJam_Tick` (`:36`), `btnTutup_Click` (`:42`) |
+| `UcDashboard` | 1 | `UcDashboard_Load` (`UcDashboard.cs:19`) |
+| `FormSplash` | 2 | `FormSplash_Load` (`FormSplash.cs:19`), `tmrSplash_Tick` (`FormSplash.cs:30`) |
 
 Jenis event yang dimanfaatkan: `Click`, `DoubleClick`, `Load`, `Tick`, `ValueChanged`,
 `SelectedIndexChanged`, `CheckedChanged`, `KeyDown`, `FormClosing`, `PrintPage`.
@@ -90,48 +107,51 @@ Jenis event yang dimanfaatkan: `Click`, `DoubleClick`, `Load`, `Tick`, `ValueCha
 
 | Jenis | Contoh pemicu | Referensi |
 | --- | --- | --- |
-| **Error** | file `data_barang.json` tidak ditemukan / gagal parse saat `FormMain` load | `Forms/FormMain.cs:47`, `Forms/FormMain.cs:60` |
-| **Warning** | stok habis, serial belum dipilih, nominal bayar kurang, tidak ada printer | `Forms/FormMain.cs:68`, `Forms/FormPembayaran.cs:87,98,106`, `Forms/FormStruk.cs:129` |
-| **Information** | transaksi berhasil, data tersimpan, laporan ditampilkan | `Forms/FormTransaksi.cs:256,293,302`, `Forms/FormMain.cs:198` |
-| **YesNo (Question)** | konfirmasi keluar aplikasi, konfirmasi hapus item keranjang | `Forms/FormMain.cs:188,301`, `Forms/FormTransaksi.cs:124,309` |
+| **Error** | file `data_barang.json` tidak ditemukan / gagal parse saat `FormMain` load | `Forms/FormMain.cs:55`, `Forms/FormMain.cs:69` |
+| **Warning** | katalog kosong, stok habis, nominal bayar kurang, tidak ada printer | `Forms/FormMain.cs:77`, `Forms/UcTransaksi.cs:108,144,152,234`, `Forms/FormPembayaran.cs:89,99,108`, `Forms/FormStruk.cs:125` |
+| **Information** | transaksi berhasil, sesi logout, data tersimpan | `Forms/UcTransaksi.cs:249,286,295`, `Forms/FormMain.cs:188` |
+| **YesNo (Question)** | konfirmasi keluar aplikasi, konfirmasi hapus barang/unit, pre-order | `Forms/FormMain.cs:177,266`, `Forms/UcTransaksi.cs:114,299`, `Forms/UcMasterBarang.cs:154,163,257` |
 
 Contoh (konfirmasi logout pada `FormMain`):
 
 ```csharp
-// Forms/FormMain.cs:186-188
+// Forms/FormMain.cs:177-179
 DialogResult jawab = MessageBox.Show(
     "Akhiri sesi Admin dan kosongkan transaksi berjalan?",
     "Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 ```
 
-Total **52 pemanggilan `MessageBox.Show`** tersebar di 8 form
-(ikon: Warning 28, Information 13, Error 8, Question 3 — tombol: OK 45, YesNo 7).
+Total **52 pemanggilan `MessageBox.Show`** tersebar di 10 kelas UI.
 
 ---
 
-## Kriteria 5 — Jumlah Form (≥ 5, dibuat 9)
+## Kriteria 5 — Jumlah Form (≥ 5, dibuat 6 Form + 4 UserControl)
 
-| # | Form | File | Mode tampil |
+| # | Kelas | File | Mode tampil |
 | --- | --- | --- | --- |
-| 1 | Splash | `Forms/FormSplash.cs` + `.Designer.cs` + `.resx` | startup, auto-close |
-| 2 | Utama | `Forms/FormMain.cs` | `WindowState = Maximized`, `FormBorderStyle.Sizable` |
-| 3 | Master Barang | `Forms/FormMasterBarang.cs` | child form di `tabMain` |
-| 4 | Transaksi | `Forms/FormTransaksi.cs` | child form di `tabMain` |
-| 5 | Pembayaran | `Forms/FormPembayaran.cs` | dialog modal |
-| 6 | Struk | `Forms/FormStruk.cs` | dialog modal |
-| 7 | Riwayat | `Forms/FormRiwayat.cs` | child form di `tabMain` |
-| 8 | Tentang | `Forms/FormAbout.cs` | dialog modal |
-| 9 | Pilih Serial | `Forms/FormPilihSerial.cs` | dialog modal |
+| 1 | `FormSplash` | `Forms/FormSplash.cs` + `.Designer.cs` + `.resx` | startup, auto-close |
+| 2 | `FormMain` | `Forms/FormMain.cs` + `.Designer.cs` + `.resx` | `WindowState = Maximized`, shell sidebar |
+| 3 | `UcDashboard` | `Forms/UcDashboard.cs` + `.Designer.cs` | `UserControl` di `pnlContent` |
+| 4 | `UcMasterBarang` | `Forms/UcMasterBarang.cs` + `.Designer.cs` | `UserControl` di `pnlContent` |
+| 5 | `UcTransaksi` | `Forms/UcTransaksi.cs` + `.Designer.cs` | `UserControl` di `pnlContent` |
+| 6 | `UcRiwayat` | `Forms/UcRiwayat.cs` + `.Designer.cs` | `UserControl` di `pnlContent` |
+| 7 | `FormPembayaran` | `Forms/FormPembayaran.cs` | dialog modal |
+| 8 | `FormStruk` | `Forms/FormStruk.cs` | dialog modal |
+| 9 | `FormAbout` | `Forms/FormAbout.cs` | dialog modal |
+| 10 | `FormPilihSerial` | `Forms/FormPilihSerial.cs` | dialog modal |
 
-Anak form disematkan ke `TabPage` dengan:
+Halaman ditanam ke Content Panel sebagai `UserControl` (bukan lagi child `Form`), sehingga
+tidak ada `TopLevel`/`FormBorderStyle` hack dan Focus serta `ShowDialog(this)` tetap berfungsi:
 
 ```csharp
-// Forms/FormMain.cs — Sematkan()
-anak.TopLevel = false;
-anak.FormBorderStyle = FormBorderStyle.None;
-anak.Dock = DockStyle.Fill;
-halaman.Controls.Add(anak);
-anak.Show();
+// Forms/FormMain.cs:85-93 — PasangView()
+_ucDashboard = new UcDashboard();
+_ucTransaksi = new UcTransaksi();
+_ucMaster = new UcMasterBarang();
+_ucRiwayat = new UcRiwayat();
+
+_ucMaster.DataBerubah += FormAnak_DataBerubah;
+_ucTransaksi.TransaksiSelesai += FormTransaksi_TransaksiSelesai;
 ```
 
 ---
@@ -140,15 +160,18 @@ anak.Show();
 
 | Dialog | Dipanggil dari | Properti hasil | Penanganan `DialogResult` |
 | --- | --- | --- | --- |
-| `FormPilihSerial` | `Forms/FormTransaksi.cs:132` | `SelectedSerial`, `SelectedQty` | `if (pilih.ShowDialog(this) != DialogResult.OK) return;` |
-| `FormPembayaran` | `Forms/FormTransaksi.cs:253` | `Kembalian`, `TotalBayar`, `Metode`, `Referensi` | `if (dlg.ShowDialog(this) != DialogResult.OK)` |
-| `FormStruk` | `Forms/FormTransaksi.cs:282`, `Forms/FormRiwayat.cs:152` | — (tampil & cetak) | mode modal |
-| `FormAbout` | `Forms/FormMain.cs:266` | — (informasi) | mode modal |
+| `FormPilihSerial` | `Forms/UcTransaksi.cs:125` | `SelectedSerial`, `SelectedQty` | `if (pilih.ShowDialog(this) != DialogResult.OK) return;` |
+| `FormPembayaran` | `Forms/UcTransaksi.cs:246` | `Kembalian`, `TotalBayar`, `Metode`, `Referensi` | `if (dlg.ShowDialog(this) != DialogResult.OK)` |
+| `FormStruk` | `Forms/UcTransaksi.cs:275`, `Forms/UcRiwayat.cs:151` | — (tampil & cetak) | mode modal |
+| `FormAbout` | `Forms/FormMain.cs:258` | — (informasi) | mode modal |
+
+`UserControl` mengimplementasikan `IWin32Window`, jadi `dlg.ShowDialog(this)` dari halaman
+`UcTransaksi`/`UcRiwayat` tetap memusatkan dialog ke jendela induk.
 
 Contoh dialog menolak menutup saat validasi gagal (`DialogResult.None`) lalu mengembalikan hasil:
 
 ```csharp
-// Forms/FormPembayaran.cs:84-89 dan :127
+// Forms/FormPembayaran.cs:87-92 dan :127
 if (cmbMetode.SelectedIndex < 0)
 {
     MessageBox.Show("Metode pembayaran belum dipilih.", "Data belum lengkap",
@@ -170,7 +193,7 @@ DialogResult = DialogResult.OK;
 **Field (instance/static)**
 
 ```csharp
-// Forms/FormTransaksi.cs:12-14
+// Forms/UcTransaksi.cs:12-14
 private List<Barang> _daftarBarang = new();
 private List<TransaksiItem> _keranjang = new();
 private decimal _totalTerakhir = 0m;
@@ -178,28 +201,33 @@ private decimal _totalTerakhir = 0m;
 // Forms/FormPembayaran.cs:10
 private readonly decimal _total;
 
-// Forms/FormMain.cs:11-14
-private FormTransaksi _formTransaksi;
-private FormMasterBarang _formMaster;
-private FormRiwayat _formRiwayat;
+// Forms/FormMain.cs:12-18
+private UcDashboard _ucDashboard;
+private UcTransaksi _ucTransaksi;
+private UcMasterBarang _ucMaster;
+private UcRiwayat _ucRiwayat;
+private UserControl _viewAktif;
 private bool _bolehTutup = false;
 ```
 
 **Variabel lokal**
 
 ```csharp
-// Forms/FormTransaksi.cs:89-94
+// Forms/UcTransaksi.cs:82-87
 decimal subtotal = 0m;
 decimal diskon = subtotal * numDiskon.Value / 100m;
 decimal pajak  = subtotal * (decimal)DataManager.PPN;
 decimal total  = subtotal - diskon + pajak;
 ```
 
-**Parameter (termasuk `params` dan default value)**
+**Parameter (termasuk `params`, default value, dan `ref`-style objek)**
 
 ```csharp
-// Helpers/Validator.cs:10, :28
-public static bool IsEmpty(params TextBox[] textBoxes)
+// Helpers/ThemeHelper.cs:150, :185
+public static void PasangSidebar(Panel sidebar, PictureBox picLogo, Label lblMerek, params Button[] navs)
+public static void SetNavAktif(Button aktif, params Button[] semua)
+
+// Helpers/Validator.cs:28
 public static bool IsUniqueKode(List<Barang> list, string kode, string excludeKode = null)
 
 // Forms/FormPembayaran.cs:19
@@ -219,16 +247,24 @@ public const string VERSI = "1.0.0";
 public const string ALAMAT_TOKO = "Jl. Raya Toko Komputer No. 88, Jakarta";
 ```
 
+```csharp
+// Forms/UcDashboard.cs:10 — ambang stok menipis pada kartu indikator
+private const int STOK_MENIPIS = 2;
+
+// Forms/UcMasterBarang.cs:9 — ambang yang sama dipakai pada grid master
+private const int STOK_MENIPIS = 2;
+```
+
 Pemakaian di UI:
 
 ```csharp
-// Forms/FormTransaksi.cs:36-37
+// Forms/UcTransaksi.cs:37-38
 numDiskon.Maximum = (decimal)(DataManager.DISKON_MAKS * 100);
 lblPpnTag.Text = "PPN " + ((int)(DataManager.PPN * 100)).ToString() + "%";
 ```
 
-Konstanta `NAMA_TOKO`, `VERSI`, `ALAMAT_TOKO` dipakai pada header struk (`Forms/FormStruk.cs`)
-dan footer `FormAbout`.
+Konstanta `NAMA_TOKO`, `VERSI`, `ALAMAT_TOKO` dipakai pada header struk (`Forms/FormStruk.cs`),
+footer tiap halaman, dan merek pada sidebar (`ThemeHelper.PasangSidebar`).
 
 ---
 
@@ -236,19 +272,24 @@ dan footer `FormAbout`.
 
 | Operator | Baris kode | Konteks bisnis |
 | --- | --- | --- |
-| `+` | `Forms/FormTransaksi.cs:90` — `subtotal += item.Harga;` | menjumlah harga item keranjang |
-| `-` | `Forms/FormPembayaran.cs:58` — `decimal kembalian = numBayar.Value - _total;` | menghitung uang kembalian |
-| `*` | `Forms/FormTransaksi.cs:92` — `subtotal * numDiskon.Value / 100m` | nilai diskon |
-| `/` | `Forms/FormMain.cs:147` — `int rataUnit = sku > 0 ? unit / sku : 0;` | rata-rata unit per SKU |
-| `%` | `Forms/FormMain.cs:148` — `int sisaUnit = sku > 0 ? unit % sku : 0;` | sisa unit pembagian |
-| `+ - *` gabungan | `Forms/FormTransaksi.cs:94` — `subtotal - diskon + pajak` | total tagihan |
+| `+` | `Forms/UcTransaksi.cs:83` — `subtotal += item.Harga;` | menjumlah harga item keranjang |
+| `-` | `Forms/FormPembayaran.cs:61` — `decimal kembalian = numBayar.Value - _total;` | menghitung uang kembalian |
+| `*` | `Forms/UcTransaksi.cs:85` — `subtotal * numDiskon.Value / 100m` | nilai diskon |
+| `/` | `Forms/UcDashboard.cs:51` — `int rataUnit = sku > 0 ? unit / sku : 0;` | rata-rata unit per SKU |
+| `%` | `Forms/UcDashboard.cs:52` — `int sisaUnit = sku > 0 ? unit % sku : 0;` | sisa unit pembagian |
+| `+ - *` gabungan | `Forms/UcTransaksi.cs:87` — `subtotal - diskon + pajak` | total tagihan |
 
 ```csharp
-// Forms/FormMain.cs:146-149 — dashboard ringkasan
-int sku = ..., unit = ...;
+// Forms/UcDashboard.cs:51-57 — kartu ringkasan penjualan
 int rataUnit = sku > 0 ? unit / sku : 0;
 int sisaUnit = sku > 0 ? unit % sku : 0;
-lstRingkasan.Items.Add("Rata-rata unit per SKU: " + rataUnit + " (sisa " + sisaUnit + " unit)");
+lblValRata.Text = rataUnit.ToString("N0", CULTURE_ID) + " unit (sisa "
+    + sisaUnit.ToString("N0", CULTURE_ID) + ")";
+```
+
+```csharp
+// Forms/UcMasterBarang.cs:446 — persentase sebaran kategori
+int persen = total > 0 ? jumlah * 100 / total : 0;
 ```
 
 ---
@@ -266,14 +307,17 @@ lstRingkasan.Items.Add("Rata-rata unit per SKU: " + rataUnit + " (sisa " + sisaU
 Pemakaian:
 
 ```csharp
-// Forms/FormPembayaran.cs:36 — isi ComboBox dari enum
-foreach (string nama in Enum.GetNames(typeof(MetodePembayaran))) cmbMetode.Items.Add(nama);
+// Forms/UcMasterBarang.cs:33 — isi ComboBox dari enum
+foreach (string nama in Enum.GetNames(typeof(KategoriBarang))) cmbKategori.Items.Add(nama);
 
-// Forms/FormPembayaran.cs:92 — index ComboBox dipetakan kembali ke enum
-MetodePembayaran metode = (MetodePembayaran)cmbMetode.SelectedIndex;
+// Forms/UcMasterBarang.cs:174 — index ComboBox dipetakan kembali ke enum
+Kategori = (KategoriBarang)cmbKategori.SelectedIndex,
 
-// Forms/FormTransaksi.cs:416 — agregasi omzet memakai perbandingan enum
+// Forms/UcTransaksi.cs:409 — agregasi omzet memakai perbandingan enum
 if (t.Status == StatusTransaksi.Sukses && t.Tanggal.Date == hari.Date) omzet += t.Total;
+
+// Forms/UcTransaksi.cs:112 — status PreOrder memicu konfirmasi
+if (b.StatusStok == StatusStok.PreOrder) { ... }
 ```
 
 `KategoriBarang` menjadi sumber data `ComboBox` filter kategori, `StatusStok` dihitung otomatis dari
@@ -285,10 +329,14 @@ jumlah stok, dan `StatusGaransi` ditampilkan pada struk (`Garansi s/d 11-12-2028
 
 | Aspek | Bukti |
 | --- | --- |
-| Desain sistem warna & font | primary `#0D47A1`, accent `#FF6F00`, background `#F5F5F5`, Segoe UI — konstan di seluruh `.Designer.cs` |
-| Header seragam | `pnlHeader` + `picLogo` (logo_unsia.png, tinggi 40) + `lblInstitusi` + `lblJudul` + `lblJam` realtime (Timer 1 detik) |
-| Footer seragam | `lblFooter` = `SpecPOS v1.0.0 \| © 2026 Kelompok 8` |
+| Desain sistem warna & font | primary `#0D47A1`, accent `#FF6F00`, background `#F5F5F5`, teks `#212121`, Segoe UI — terpusat di `Helpers/ThemeHelper.cs:13-20` |
+| Shell modern | `MenuStrip` putih (teks hitam) + `Panel` sidebar 220 px + `Panel` header 60 px (judul + jam + logo UNSIA tinggi 35) + `pnlContent` `#F5F5F5` — `Forms/FormMain.Designer.cs` |
+| Pusat tema | `ThemeHelper.PasangSidebar`, `PasangHeaderPutih`, `SetNavAktif`, `Warnai`, `WarnaiGrid`, `PasangIkon` dipakai FormMain, 4 UserControl, dan seluruh dialog |
+| Anti-flicker | `DoubleBuffered = true` pada `FormMain.cs:23`, `UcDashboard.cs:16`, `UcTransaksi.cs:21`, `UcMasterBarang.cs:21`, `UcRiwayat.cs:12`, serta `FormSplash`, `FormAbout`, `FormPembayaran`, `FormPilihSerial`, `FormStruk` |
+| Layout tanpa koordinat | Dashboard, Master Barang, Transaksi, Riwayat disusun dari `TableLayoutPanel` + `Dock`/`Anchor`; tidak ada `Location = new Point(x, y)` pada halaman tersebut |
+| Ikon aplikasi | `<ApplicationIcon>Assets\app.ico</ApplicationIcon>` pada `SpecPOS.csproj` + `ThemeHelper.PasangIkon(this)` di tiap `Form_*Load` |
+| Footer seragam | `lblFooter` = `SpecPOS v1.0.0 \| © 2026 Kelompok 8` dan `lblStatusVersi` pada StatusStrip |
 | Culture Indonesia | `Program.cs:18-25` mengatur `CultureInfo.GetCultureInfo("id-ID")`; `Helpers/CurrencyHelper.cs:8-11` format `Rp N0` |
 | Tanpa path absolut | `Models/DataManager.cs:36-46` berbasis `AppDomain.CurrentDomain.BaseDirectory` |
-| Try-catch pada IO/parse | `Forms/FormMain.cs:52-62`, `Models/DataManager.cs:48-58`, `Forms/FormStruk.cs` (deteksi printer) |
+| Try-catch pada IO/parse | `Forms/FormMain.cs:52-73`, `Forms/UcMasterBarang.cs:111-124`, `Forms/UcTransaksi.cs:332-343`, `Models/DataManager.cs:48-58`, `Forms/FormStruk.cs` (deteksi printer) |
 | Data | 65 SKU, 119 unit, 119 nomor seri unik, 13 kategori pada `Assets/data_barang.json` |

@@ -4,7 +4,7 @@ using SpecPOS.Models;
 namespace SpecPOS.Forms;
 
 // Custom dialog pembayaran (Kriteria 6). Dipanggil dengan ShowDialog() dari
-// FormTransaksi; hasil dibaca dari properti publik setelah DialogResult.OK.
+// UcTransaksi; hasil dibaca dari properti publik setelah DialogResult.OK.
 public partial class FormPembayaran : Form
 {
     private readonly decimal _total;
@@ -19,6 +19,7 @@ public partial class FormPembayaran : Form
     public FormPembayaran(decimal total)
     {
         InitializeComponent();
+        DoubleBuffered = true;
         _total = total;
         TotalBayar = total;
     }
@@ -26,7 +27,9 @@ public partial class FormPembayaran : Form
     // Load: isi combo metode dari enum dan set nominal awal.
     private void FormPembayaran_Load(object sender, EventArgs e)
     {
-        picLogo.Image = DataManager.LoadAssetImage("logo_unsia.png");
+        ThemeHelper.PasangIkon(this);
+        ThemeHelper.PasangHeader(pnlHeader, picLogo, lblInstitusi, lblJudul, lblJam);
+        ThemeHelper.Warnai(this);
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";
         tmrJam.Start();
         lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");

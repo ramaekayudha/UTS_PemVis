@@ -9,19 +9,22 @@ public partial class FormPilihSerial : Form
 {
     private readonly Barang _barang;
 
-    // Nomor seri yang dipilih purchaser, dibaca FormTransaksi setelah ShowDialog.
+    // Nomor seri yang dipilih purchaser, dibaca UcTransaksi setelah ShowDialog.
     public string SelectedSerial { get; private set; } = string.Empty;
 
     public FormPilihSerial(Barang barang)
     {
         InitializeComponent();
+        DoubleBuffered = true;
         _barang = barang;
     }
 
     // Load: isi identitas barang dan daftar nomor seri yang masih tersedia.
     private void FormPilihSerial_Load(object sender, EventArgs e)
     {
-        picLogo.Image = DataManager.LoadAssetImage("logo_unsia.png");
+        ThemeHelper.PasangIkon(this);
+        ThemeHelper.PasangHeader(pnlHeader, picLogo, lblInstitusi, lblJudul, lblJam);
+        ThemeHelper.Warnai(this);
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";
         tmrJam.Start();
         lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");

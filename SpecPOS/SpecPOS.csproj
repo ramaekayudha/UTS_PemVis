@@ -18,6 +18,7 @@
     <Description>Point of Sale Spesialis Komputer &amp; Spesifikasi</Description>
     <SatelliteResourceLanguages>id</SatelliteResourceLanguages>
     <EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <!-- Logo dan database JSON disalin ke folder output agar path runtime valid -->

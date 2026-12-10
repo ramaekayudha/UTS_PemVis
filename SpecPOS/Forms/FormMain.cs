@@ -1,37 +1,47 @@
 using System.Globalization;
+using SpecPOS.Helpers;
 using SpecPOS.Models;
 
 namespace SpecPOS.Forms;
 
-// Form induk: menu, toolbar, tab, dan dashboard (Kriteria 2, 3, 4, 7, 9).
+// Cangkang utama: MenuStrip, Sidebar, Header, dan Content Panel (Kriteria 2, 3, 4, 7, 9).
 public partial class FormMain : Form
 {
     private static readonly CultureInfo CULTURE_ID = CultureInfo.GetCultureInfo("id-ID");
 
-    private FormTransaksi _formTransaksi;
-    private FormMasterBarang _formMaster;
-    private FormRiwayat _formRiwayat;
+    private UcDashboard _ucDashboard;
+    private UcTransaksi _ucTransaksi;
+    private UcMasterBarang _ucMaster;
+    private UcRiwayat _ucRiwayat;
+
+    private UserControl _viewAktif;
     private bool _bolehTutup = false;
 
     public FormMain()
     {
         InitializeComponent();
+        DoubleBuffered = true;
     }
 
-    // Load: muat master data dari JSON, sematkan form anak, lalu isi dashboard.
+    // Load: tema shell, muat master data, pasang view, lalu aktifkan jam.
     private void FormMain_Load(object sender, EventArgs e)
     {
-        picLogo.Image = DataManager.LoadAssetImage("logo_unsia.png");
-        picLogoDashboard.Image = DataManager.LoadAssetImage("logo.png");
+        ThemeHelper.PasangIkon(this);
+        ThemeHelper.PasangSidebar(pnlSidebar, picSidebar, lblBrand,
+            btnNavDashboard, btnNavTransaksi, btnNavMaster, btnNavRiwayat);
+        ThemeHelper.PasangHeaderPutih(lblFormTitle, lblJam, picUnsia, lblInstitusi);
+        ThemeHelper.Warnai(this);
+
         lblStatusVersi.Text = "SpecPOS v" + DataManager.VERSI + " | © 2026 Kelompok 8";
+        lblStatusUser.Text = "User: Admin";
 
         if (!MuatData()) return;
 
-        PasangFormAnak();
+        PasangView();
 
+        Navigasi(btnNavDashboard, _ucDashboard, "Dashboard");
         tmrJam.Start();
         PerbaruiJam();
-        MuatDashboard();
     }
 
     // Baca Assets\data_barang.json; tampilkan MessageBox Error dan tutup bila gagal.
@@ -71,46 +81,63 @@ public partial class FormMain : Form
         return true;
     }
 
-    // Tanam tiga form kerja ke dalam TabPage sebagai child control.
-    private void PasangFormAnak()
+    // Siapkan empat view sekali saja supaya status kerja (keranjang, isian) tidak hilang.
+    private void PasangView()
     {
-        _formTransaksi = new FormTransaksi();
-        _formMaster = new FormMasterBarang();
-        _formRiwayat = new FormRiwayat();
+        _ucDashboard = new UcDashboard();
+        _ucTransaksi = new UcTransaksi();
+        _ucMaster = new UcMasterBarang();
+        _ucRiwayat = new UcRiwayat();
 
-        _formMaster.DataBerubah += FormAnak_DataBerubah;
-        _formTransaksi.TransaksiSelesai += FormTransaksi_TransaksiSelesai;
-
-        Sematkan(_formTransaksi, tabTransaksi);
-        Sematkan(_formMaster, tabMaster);
-        Sematkan(_formRiwayat, tabRiwayat);
+        _ucMaster.DataBerubah += FormAnak_DataBerubah;
+        _ucTransaksi.TransaksiSelesai += FormTransaksi_TransaksiSelesai;
     }
 
-    private static void Sematkan(Form anak, TabPage halaman)
+    // Tampilkan satu UserControl ke Content Panel dan perbarui judul header.
+    public void ShowView(UserControl view, string title)
     {
-        anak.TopLevel = false;
-        anak.FormBorderStyle = FormBorderStyle.None;
-        anak.Dock = DockStyle.Fill;
-        halaman.Controls.Add(anak);
-        anak.Show();
+        if (view == null) return;
+
+        // Lepas dahulu agar Controls.Clear() tidak ikut membuang view yang masih dipakai.
+        if (_viewAktif != null) pnlContent.Controls.Remove(_viewAktif);
+
+        pnlContent.Controls.Clear();
+        view.Dock = DockStyle.Fill;
+        pnlContent.Controls.Add(view);
+        _viewAktif = view;
+
+        lblFormTitle.Text = title;
+    }
+
+    // Navigasi sidebar/menu: tandai tombol aktif, buka view, segarkan isinya.
+    private void Navigasi(Button nav, UserControl view, string judul)
+    {
+        ThemeHelper.SetNavAktif(nav,
+            btnNavDashboard, btnNavTransaksi, btnNavMaster, btnNavRiwayat);
+        ShowView(view, judul);
+
+        if (view == _ucDashboard) _ucDashboard.MuatDashboard();
+        if (view == _ucRiwayat) _ucRiwayat.Segarkan();
+
+        lblStatusSiap.Text = "Aktif: " + judul;
     }
 
     // Master barang berubah: segarkan katalog transaksi dan dashboard.
     private void FormAnak_DataBerubah(object sender, EventArgs e)
     {
-        _formTransaksi?.Segarkan();
-        MuatDashboard();
+        _ucTransaksi?.Segarkan();
+        _ucDashboard?.MuatDashboard();
         lblStatusSiap.Text = "Katalog diperbarui: " + DataManager.DaftarBarang.Count + " SKU";
     }
 
     // Transaksi selesai: segarkan master, riwayat, dan dashboard.
     private void FormTransaksi_TransaksiSelesai(object sender, EventArgs e)
     {
-        _formMaster?.Segarkan();
-        _formRiwayat?.Segarkan();
-        MuatDashboard();
+        _ucMaster?.Segarkan();
+        _ucRiwayat?.Segarkan();
+        _ucDashboard?.MuatDashboard();
         lblStatusSiap.Text = "Transaksi tersimpan — "
-            + FormTransaksi.RiwayatTransaksi.Count + " nota tercatat";
+            + UcTransaksi.RiwayatTransaksi.Count + " nota tercatat";
     }
 
     // Timer 1 detik: jam realtime format Indonesia di header.
@@ -124,60 +151,24 @@ public partial class FormMain : Form
         lblJam.Text = DateTime.Now.ToString("dddd, dd MMMM yyyy HH\\:mm\\:ss", CULTURE_ID);
     }
 
-    // Ringkasan dashboard: SKU, unit, stok kritis, dan omzet hari ini.
-    private void MuatDashboard()
+    private void btnNavDashboard_Click(object sender, EventArgs e)
     {
-        List<Barang> katalog = DataManager.DaftarBarang;
-
-        int sku = katalog.Count;
-        int unit = 0;
-        int tersedia = 0;
-        int menipis = 0;
-        int habis = 0;
-        int sinkron = 0;
-
-        foreach (Barang b in katalog)
-        {
-            unit += b.Stok;
-            if (b.Stok == 0) habis++; else tersedia++;
-            if (b.Stok > 0 && b.Stok <= 2) menipis++;
-            if (b.SerialNumbers.Count == b.Stok) sinkron++;
-        }
-
-        int rataUnit = sku > 0 ? unit / sku : 0;
-        int sisaUnit = sku > 0 ? unit % sku : 0;
-        int transaksiHari = FormTransaksi.HitungTransaksi(DateTime.Now);
-        decimal omzetHari = FormTransaksi.TotalOmzet(DateTime.Now);
-
-        lstRingkasan.Items.Clear();
-        lstRingkasan.Items.Add("Total SKU             : " + sku);
-        lstRingkasan.Items.Add("Total unit fisik     : " + unit);
-        lstRingkasan.Items.Add("Rata-rata unit per SKU: " + rataUnit + " (sisa " + sisaUnit + " unit)");
-        lstRingkasan.Items.Add("SKU tersedia          : " + tersedia);
-        lstRingkasan.Items.Add("SKU menipis (<= 2)    : " + menipis);
-        lstRingkasan.Items.Add("SKU habis             : " + habis);
-        lstRingkasan.Items.Add("Transaksi hari ini    : " + transaksiHari);
-        lstRingkasan.Items.Add("Omzet hari ini        : Rp " + omzetHari.ToString("N0", CULTURE_ID));
-        lstRingkasan.Items.Add("Total transaksi       : " + FormTransaksi.RiwayatTransaksi.Count);
-
-        prgSku.Maximum = Math.Max(1, sku);
-        prgSku.Value = Math.Min(tersedia, prgSku.Maximum);
-        lblJudulSku.Text = "SKU dengan stok tersedia: " + tersedia + " / " + sku;
-
-        prgSerial.Maximum = Math.Max(1, sku);
-        prgSerial.Value = Math.Min(sinkron, prgSerial.Maximum);
-        lblJudulSerial.Text = "Stok sinkron dengan nomor seri: " + sinkron + " / " + sku;
-
-        lblCatatan.Text = "PPN " + ((int)(DataManager.PPN * 100)).ToString() + "% | diskon maksimal "
-            + ((int)(DataManager.DISKON_MAKS * 100)).ToString() + "% | " + DataManager.ALAMAT_TOKO;
+        Navigasi(btnNavDashboard, _ucDashboard, "Dashboard");
     }
 
-    // Pindah tab: perbarui teks status dan muat ulang isi tab terkait.
-    private void tabMain_SelectedIndexChanged(object sender, EventArgs e)
+    private void btnNavTransaksi_Click(object sender, EventArgs e)
     {
-        lblStatusSiap.Text = "Aktif: " + tabMain.SelectedTab.Text;
-        if (tabMain.SelectedTab == tabDashboard) MuatDashboard();
-        if (tabMain.SelectedTab == tabRiwayat) _formRiwayat?.Segarkan();
+        Navigasi(btnNavTransaksi, _ucTransaksi, "Transaksi");
+    }
+
+    private void btnNavMaster_Click(object sender, EventArgs e)
+    {
+        Navigasi(btnNavMaster, _ucMaster, "Master Barang");
+    }
+
+    private void btnNavRiwayat_Click(object sender, EventArgs e)
+    {
+        Navigasi(btnNavRiwayat, _ucRiwayat, "Riwayat");
     }
 
     // Menu File > Logout: akhiri sesi Admin dan kosongkan transaksi berjalan.
@@ -189,11 +180,11 @@ public partial class FormMain : Form
 
         if (jawab == DialogResult.No) return;
 
-        _formTransaksi?.ResetTransaksi();
-        tabMain.SelectedTab = tabDashboard;
+        _ucTransaksi?.ResetTransaksi();
+        Navigasi(btnNavDashboard, _ucDashboard, "Dashboard");
         lblStatusUser.Text = "User: -";
         lblStatusSiap.Text = "Sesi Admin diakhiri";
-        MuatDashboard();
+        _ucDashboard?.MuatDashboard();
         MessageBox.Show("Sesi Admin telah diakhiri.", "Logout",
             MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
@@ -204,47 +195,48 @@ public partial class FormMain : Form
         Close();
     }
 
-    // Menu Master > Barang: buka tab master barang.
+    // Menu Master > Barang: buka halaman master barang.
     private void mnuBarang_Click(object sender, EventArgs e)
     {
-        tabMain.SelectedTab = tabMaster;
-        _formMaster?.Segarkan();
+        Navigasi(btnNavMaster, _ucMaster, "Master Barang");
+        _ucMaster?.Segarkan();
     }
 
-    // Menu Master > Kategori: tampilkan sebaran kategori dari form master.
+    // Menu Master > Kategori: tampilkan sebaran kategori dari halaman master.
     private void mnuKategori_Click(object sender, EventArgs e)
     {
-        if (_formMaster == null) return;
-        _formMaster.Segarkan();
-        _formMaster.TampilkanStatistikKategori();
+        Navigasi(btnNavMaster, _ucMaster, "Master Barang");
+        if (_ucMaster == null) return;
+        _ucMaster.Segarkan();
+        _ucMaster.TampilkanStatistikKategori();
     }
 
-    // Menu Transaksi > Baru: kosongkan keranjang dan pindah ke tab transaksi.
+    // Menu Transaksi > Baru: kosongkan keranjang dan buka halaman transaksi.
     private void mnuTransaksiBaru_Click(object sender, EventArgs e)
     {
-        tabMain.SelectedTab = tabTransaksi;
-        _formTransaksi?.ResetTransaksi();
+        Navigasi(btnNavTransaksi, _ucTransaksi, "Transaksi");
+        _ucTransaksi?.ResetTransaksi();
     }
 
-    // Menu Transaksi > Riwayat: buka tab riwayat.
+    // Menu Transaksi > Riwayat: buka halaman riwayat.
     private void mnuRiwayat_Click(object sender, EventArgs e)
     {
-        tabMain.SelectedTab = tabRiwayat;
+        Navigasi(btnNavRiwayat, _ucRiwayat, "Riwayat");
     }
 
     // Menu Laporan > Harian: filter riwayat tanggal hari ini.
     private void mnuLaporanHarian_Click(object sender, EventArgs e)
     {
-        tabMain.SelectedTab = tabRiwayat;
-        _formRiwayat?.TerapkanRentang(DateTime.Now.Date, DateTime.Now.Date);
+        Navigasi(btnNavRiwayat, _ucRiwayat, "Riwayat");
+        _ucRiwayat?.TerapkanRentang(DateTime.Now.Date, DateTime.Now.Date);
     }
 
     // Menu Laporan > Bulanan: filter riwayat dari awal bulan berjalan.
     private void mnuLaporanBulanan_Click(object sender, EventArgs e)
     {
         DateTime awalBulan = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
-        tabMain.SelectedTab = tabRiwayat;
-        _formRiwayat?.TerapkanRentang(awalBulan, DateTime.Now.Date);
+        Navigasi(btnNavRiwayat, _ucRiwayat, "Riwayat");
+        _ucRiwayat?.TerapkanRentang(awalBulan, DateTime.Now.Date);
     }
 
     // Menu Bantuan > Panduan: instruksi pemakaian singkat.
@@ -255,7 +247,7 @@ public partial class FormMain : Form
             + "2. Transaksi: klik dua kali produk untuk memasukkan unit ke keranjang." + Environment.NewLine
             + "3. Atur diskon maksimal " + ((int)(DataManager.DISKON_MAKS * 100)) + "% lalu klik Bayar." + Environment.NewLine
             + "4. Pembayaran: pilih metode dan masukkan jumlah uang, kembalian dihitung otomatis." + Environment.NewLine
-            + "5. Struk: cetak atau simpan, lalu lihat kembali lewat tab Riwayat.",
+            + "5. Struk: cetak atau simpan, lalu lihat kembali lewat halaman Riwayat.",
             "Panduan SpecPOS", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
@@ -264,31 +256,6 @@ public partial class FormMain : Form
     {
         using FormAbout about = new FormAbout();
         about.ShowDialog(this);
-    }
-
-    // Toolbar Barang Baru: fokus tab master lalu kosongkan isian.
-    private void tsbBarang_Click(object sender, EventArgs e)
-    {
-        tabMain.SelectedTab = tabMaster;
-        lblStatusSiap.Text = "Siap menambah barang baru";
-    }
-
-    // Toolbar Transaksi Baru: sama seperti menu Transaksi > Baru.
-    private void tsbTransaksi_Click(object sender, EventArgs e)
-    {
-        mnuTransaksiBaru_Click(sender, e);
-    }
-
-    // Toolbar Riwayat: sama seperti menu Transaksi > Riwayat.
-    private void tsbRiwayat_Click(object sender, EventArgs e)
-    {
-        mnuRiwayat_Click(sender, e);
-    }
-
-    // Toolbar Keluar: sama seperti menu File > Keluar.
-    private void tsbKeluar_Click(object sender, EventArgs e)
-    {
-        Close();
     }
 
     // Konfirmasi keluar sekali saja, dengan opsi Batal.

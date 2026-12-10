@@ -1,18 +1,12 @@
 namespace SpecPOS.Forms;
 
-partial class FormTransaksi
+partial class UcTransaksi
 {
     private System.ComponentModel.IContainer components = null;
 
-    private System.Windows.Forms.Panel pnlHeader;
-    private System.Windows.Forms.PictureBox picLogo;
-    private System.Windows.Forms.Label lblInstitusi;
-    private System.Windows.Forms.Label lblJudul;
-    private System.Windows.Forms.Label lblJam;
     private System.Windows.Forms.Label lblFooter;
-    private System.Windows.Forms.Timer tmrJam;
     private System.Windows.Forms.SplitContainer splitTerjual;
-    private System.Windows.Forms.Panel pnlCariProduk;
+    private System.Windows.Forms.TableLayoutPanel tlpCariProduk;
     private System.Windows.Forms.Label lblCariProduk;
     private System.Windows.Forms.TextBox txtCariProduk;
     private System.Windows.Forms.Label lblFilterKat;
@@ -24,7 +18,7 @@ partial class FormTransaksi
     private System.Windows.Forms.DataGridViewTextBoxColumn colPSpek;
     private System.Windows.Forms.DataGridViewTextBoxColumn colPHarga;
     private System.Windows.Forms.DataGridViewTextBoxColumn colPStok;
-    private System.Windows.Forms.Panel pnlKeranjang;
+    private System.Windows.Forms.TableLayoutPanel tlpKeranjang;
     private System.Windows.Forms.Label lblKeranjang;
     private System.Windows.Forms.Button btnHapusItem;
     private System.Windows.Forms.DataGridView dgvKeranjang;
@@ -43,7 +37,7 @@ partial class FormTransaksi
     private System.Windows.Forms.RadioButton rdoKartuDebit;
     private System.Windows.Forms.RadioButton rdoKartuKredit;
     private System.Windows.Forms.GroupBox grpBayar;
-    private System.Windows.Forms.FlowLayoutPanel flpBayar;
+    private System.Windows.Forms.TableLayoutPanel tlpBayar;
     private System.Windows.Forms.Label lblSubtotalTag;
     private System.Windows.Forms.Label lblSubtotal;
     private System.Windows.Forms.Label lblDiskonTag;
@@ -52,6 +46,7 @@ partial class FormTransaksi
     private System.Windows.Forms.Label lblPpn;
     private System.Windows.Forms.Label lblTotalTag;
     private System.Windows.Forms.Label lblTotal;
+    private System.Windows.Forms.FlowLayoutPanel flpAksiBayar;
     private System.Windows.Forms.Button btnBayar;
     private System.Windows.Forms.Button btnReset;
     private System.Windows.Forms.CheckBox chkCetak;
@@ -64,12 +59,6 @@ partial class FormTransaksi
 
     private void InitializeComponent()
     {
-        this.components = new System.ComponentModel.Container();
-        this.pnlHeader = new System.Windows.Forms.Panel();
-        this.picLogo = new System.Windows.Forms.PictureBox();
-        this.lblInstitusi = new System.Windows.Forms.Label();
-        this.lblJudul = new System.Windows.Forms.Label();
-        this.lblJam = new System.Windows.Forms.Label();
         this.splitTerjual = new System.Windows.Forms.SplitContainer();
         this.dgvProduk = new System.Windows.Forms.DataGridView();
         this.colPKode = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -77,7 +66,7 @@ partial class FormTransaksi
         this.colPSpek = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colPHarga = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colPStok = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.pnlCariProduk = new System.Windows.Forms.Panel();
+        this.tlpCariProduk = new System.Windows.Forms.TableLayoutPanel();
         this.lblCariProduk = new System.Windows.Forms.Label();
         this.txtCariProduk = new System.Windows.Forms.TextBox();
         this.lblFilterKat = new System.Windows.Forms.Label();
@@ -91,7 +80,7 @@ partial class FormTransaksi
         this.colKSerial = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colKHarga = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colKGaransi = new System.Windows.Forms.DataGridViewTextBoxColumn();
-        this.pnlKeranjang = new System.Windows.Forms.Panel();
+        this.tlpKeranjang = new System.Windows.Forms.TableLayoutPanel();
         this.lblKeranjang = new System.Windows.Forms.Label();
         this.btnHapusItem = new System.Windows.Forms.Button();
         this.grpMetode = new System.Windows.Forms.GroupBox();
@@ -102,7 +91,7 @@ partial class FormTransaksi
         this.rdoKartuDebit = new System.Windows.Forms.RadioButton();
         this.rdoKartuKredit = new System.Windows.Forms.RadioButton();
         this.grpBayar = new System.Windows.Forms.GroupBox();
-        this.flpBayar = new System.Windows.Forms.FlowLayoutPanel();
+        this.tlpBayar = new System.Windows.Forms.TableLayoutPanel();
         this.lblSubtotalTag = new System.Windows.Forms.Label();
         this.lblSubtotal = new System.Windows.Forms.Label();
         this.lblDiskonTag = new System.Windows.Forms.Label();
@@ -111,73 +100,85 @@ partial class FormTransaksi
         this.lblPpn = new System.Windows.Forms.Label();
         this.lblTotalTag = new System.Windows.Forms.Label();
         this.lblTotal = new System.Windows.Forms.Label();
+        this.flpAksiBayar = new System.Windows.Forms.FlowLayoutPanel();
         this.btnBayar = new System.Windows.Forms.Button();
         this.btnReset = new System.Windows.Forms.Button();
         this.chkCetak = new System.Windows.Forms.CheckBox();
         this.lblFooter = new System.Windows.Forms.Label();
-        this.tmrJam = new System.Windows.Forms.Timer(this.components);
-        this.pnlHeader.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
         ((System.ComponentModel.ISupportInitialize)(this.splitTerjual)).BeginInit();
         this.splitTerjual.Panel1.SuspendLayout();
         this.splitTerjual.Panel2.SuspendLayout();
         this.splitTerjual.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.dgvProduk)).BeginInit();
-        this.pnlCariProduk.SuspendLayout();
+        this.tlpCariProduk.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.dgvKeranjang)).BeginInit();
-        this.pnlKeranjang.SuspendLayout();
+        this.tlpKeranjang.SuspendLayout();
         this.grpMetode.SuspendLayout();
         this.flpMetode.SuspendLayout();
         this.grpBayar.SuspendLayout();
-        this.flpBayar.SuspendLayout();
+        this.tlpBayar.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.numDiskon)).BeginInit();
+        this.flpAksiBayar.SuspendLayout();
         this.SuspendLayout();
         //
-        // pnlHeader
+        // tlpCariProduk
         //
-        this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(13, 71, 161);
-        this.pnlHeader.Controls.Add(this.picLogo);
-        this.pnlHeader.Controls.Add(this.lblInstitusi);
-        this.pnlHeader.Controls.Add(this.lblJudul);
-        this.pnlHeader.Controls.Add(this.lblJam);
-        this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlHeader.Name = "pnlHeader";
-        this.pnlHeader.Size = new System.Drawing.Size(1200, 56);
+        this.tlpCariProduk.BackColor = System.Drawing.Color.White;
+        this.tlpCariProduk.ColumnCount = 5;
+        this.tlpCariProduk.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpCariProduk.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpCariProduk.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpCariProduk.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
+        this.tlpCariProduk.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpCariProduk.Controls.Add(this.lblCariProduk, 0, 0);
+        this.tlpCariProduk.Controls.Add(this.txtCariProduk, 1, 0);
+        this.tlpCariProduk.Controls.Add(this.lblFilterKat, 2, 0);
+        this.tlpCariProduk.Controls.Add(this.cmbFilterKat, 3, 0);
+        this.tlpCariProduk.Controls.Add(this.btnCariProduk, 4, 0);
+        this.tlpCariProduk.Dock = System.Windows.Forms.DockStyle.Top;
+        this.tlpCariProduk.Name = "tlpCariProduk";
+        this.tlpCariProduk.Padding = new System.Windows.Forms.Padding(8, 5, 8, 5);
+        this.tlpCariProduk.RowCount = 1;
+        this.tlpCariProduk.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpCariProduk.Size = new System.Drawing.Size(620, 42);
         //
-        // picLogo
+        // lblCariProduk
         //
-        this.picLogo.Location = new System.Drawing.Point(8, 8);
-        this.picLogo.Name = "picLogo";
-        this.picLogo.Size = new System.Drawing.Size(40, 40);
-        this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-        this.picLogo.TabStop = false;
+        this.lblCariProduk.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.lblCariProduk.AutoSize = true;
+        this.lblCariProduk.Name = "lblCariProduk";
+        this.lblCariProduk.Text = "Cari produk:";
         //
-        // lblInstitusi
+        // txtCariProduk
         //
-        this.lblInstitusi.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-        this.lblInstitusi.ForeColor = System.Drawing.Color.White;
-        this.lblInstitusi.Location = new System.Drawing.Point(56, 9);
-        this.lblInstitusi.Name = "lblInstitusi";
-        this.lblInstitusi.Size = new System.Drawing.Size(320, 18);
-        this.lblInstitusi.Text = "UNIVERSITAS SIBER ASIA";
+        this.txtCariProduk.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.txtCariProduk.Margin = new System.Windows.Forms.Padding(6, 3, 12, 3);
+        this.txtCariProduk.Name = "txtCariProduk";
+        this.txtCariProduk.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtCariProduk_KeyDown);
         //
-        // lblJudul
+        // lblFilterKat
         //
-        this.lblJudul.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
-        this.lblJudul.ForeColor = System.Drawing.Color.White;
-        this.lblJudul.Location = new System.Drawing.Point(56, 27);
-        this.lblJudul.Name = "lblJudul";
-        this.lblJudul.Size = new System.Drawing.Size(460, 26);
-        this.lblJudul.Text = "Transaksi Penjualan";
+        this.lblFilterKat.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.lblFilterKat.AutoSize = true;
+        this.lblFilterKat.Name = "lblFilterKat";
+        this.lblFilterKat.Text = "Kategori:";
         //
-        // lblJam
+        // cmbFilterKat
         //
-        this.lblJam.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-        this.lblJam.ForeColor = System.Drawing.Color.White;
-        this.lblJam.Location = new System.Drawing.Point(800, 18);
-        this.lblJam.Name = "lblJam";
-        this.lblJam.Size = new System.Drawing.Size(388, 22);
-        this.lblJam.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+        this.cmbFilterKat.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.cmbFilterKat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+        this.cmbFilterKat.Margin = new System.Windows.Forms.Padding(6, 3, 12, 3);
+        this.cmbFilterKat.Name = "cmbFilterKat";
+        this.cmbFilterKat.SelectedIndexChanged += new System.EventHandler(this.cmbFilterKat_SelectedIndexChanged);
+        //
+        // btnCariProduk
+        //
+        this.btnCariProduk.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.btnCariProduk.Name = "btnCariProduk";
+        this.btnCariProduk.Size = new System.Drawing.Size(104, 28);
+        this.btnCariProduk.Text = "Cari Produk";
+        this.btnCariProduk.UseVisualStyleBackColor = true;
+        this.btnCariProduk.Click += new System.EventHandler(this.btnCariProduk_Click);
         //
         // dgvProduk
         //
@@ -190,6 +191,7 @@ partial class FormTransaksi
         this.dgvProduk.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colPKode, this.colPNama, this.colPSpek, this.colPHarga, this.colPStok});
         this.dgvProduk.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.dgvProduk.Margin = new System.Windows.Forms.Padding(8, 6, 8, 8);
         this.dgvProduk.MultiSelect = false;
         this.dgvProduk.Name = "dgvProduk";
         this.dgvProduk.ReadOnly = true;
@@ -233,76 +235,60 @@ partial class FormTransaksi
         this.colPStok.ReadOnly = true;
         this.colPStok.FillWeight = 10F;
         //
-        // pnlCariProduk
-        //
-        this.pnlCariProduk.Controls.Add(this.lblCariProduk);
-        this.pnlCariProduk.Controls.Add(this.txtCariProduk);
-        this.pnlCariProduk.Controls.Add(this.lblFilterKat);
-        this.pnlCariProduk.Controls.Add(this.cmbFilterKat);
-        this.pnlCariProduk.Controls.Add(this.btnCariProduk);
-        this.pnlCariProduk.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlCariProduk.Name = "pnlCariProduk";
-        this.pnlCariProduk.Size = new System.Drawing.Size(620, 40);
-        //
-        // lblCariProduk
-        //
-        this.lblCariProduk.Location = new System.Drawing.Point(8, 10);
-        this.lblCariProduk.Name = "lblCariProduk";
-        this.lblCariProduk.Size = new System.Drawing.Size(60, 20);
-        this.lblCariProduk.Text = "Cari:";
-        //
-        // txtCariProduk
-        //
-        this.txtCariProduk.Location = new System.Drawing.Point(68, 7);
-        this.txtCariProduk.Name = "txtCariProduk";
-        this.txtCariProduk.Size = new System.Drawing.Size(170, 25);
-        this.txtCariProduk.KeyDown += new System.Windows.Forms.KeyEventHandler(this.txtCariProduk_KeyDown);
-        //
-        // lblFilterKat
-        //
-        this.lblFilterKat.Location = new System.Drawing.Point(248, 10);
-        this.lblFilterKat.Name = "lblFilterKat";
-        this.lblFilterKat.Size = new System.Drawing.Size(60, 20);
-        this.lblFilterKat.Text = "Kategori:";
-        //
-        // cmbFilterKat
-        //
-        this.cmbFilterKat.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-        this.cmbFilterKat.Location = new System.Drawing.Point(312, 7);
-        this.cmbFilterKat.Name = "cmbFilterKat";
-        this.cmbFilterKat.Size = new System.Drawing.Size(150, 25);
-        this.cmbFilterKat.SelectedIndexChanged += new System.EventHandler(this.cmbFilterKat_SelectedIndexChanged);
-        //
-        // btnCariProduk
-        //
-        this.btnCariProduk.Location = new System.Drawing.Point(470, 6);
-        this.btnCariProduk.Name = "btnCariProduk";
-        this.btnCariProduk.Size = new System.Drawing.Size(96, 27);
-        this.btnCariProduk.Text = "Cari Produk";
-        this.btnCariProduk.UseVisualStyleBackColor = true;
-        this.btnCariProduk.Click += new System.EventHandler(this.btnCariProduk_Click);
-        //
         // splitTerjual
         //
         this.splitTerjual.Dock = System.Windows.Forms.DockStyle.Fill;
         this.splitTerjual.FixedPanel = System.Windows.Forms.FixedPanel.Panel2;
-        this.splitTerjual.Location = new System.Drawing.Point(0, 56);
         this.splitTerjual.Name = "splitTerjual";
         //
         // splitTerjual.Panel1
         //
         this.splitTerjual.Panel1.Controls.Add(this.dgvProduk);
-        this.splitTerjual.Panel1.Controls.Add(this.pnlCariProduk);
+        this.splitTerjual.Panel1.Controls.Add(this.tlpCariProduk);
         //
         // splitTerjual.Panel2
         //
         this.splitTerjual.Panel2.Controls.Add(this.dgvKeranjang);
+        this.splitTerjual.Panel2.Controls.Add(this.tlpKeranjang);
         this.splitTerjual.Panel2.Controls.Add(this.grpMetode);
         this.splitTerjual.Panel2.Controls.Add(this.grpBayar);
-        this.splitTerjual.Panel2.Controls.Add(this.pnlKeranjang);
         this.splitTerjual.Panel2MinSize = 540;
         this.splitTerjual.Size = new System.Drawing.Size(1200, 720);
         this.splitTerjual.SplitterDistance = 652;
+        //
+        // tlpKeranjang
+        //
+        this.tlpKeranjang.BackColor = System.Drawing.Color.White;
+        this.tlpKeranjang.ColumnCount = 2;
+        this.tlpKeranjang.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpKeranjang.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpKeranjang.Controls.Add(this.lblKeranjang, 0, 0);
+        this.tlpKeranjang.Controls.Add(this.btnHapusItem, 1, 0);
+        this.tlpKeranjang.Dock = System.Windows.Forms.DockStyle.Top;
+        this.tlpKeranjang.Name = "tlpKeranjang";
+        this.tlpKeranjang.Padding = new System.Windows.Forms.Padding(8, 4, 8, 4);
+        this.tlpKeranjang.RowCount = 1;
+        this.tlpKeranjang.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpKeranjang.Size = new System.Drawing.Size(540, 36);
+        //
+        // lblKeranjang
+        //
+        this.lblKeranjang.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.lblKeranjang.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+        this.lblKeranjang.ForeColor = System.Drawing.Color.FromArgb(13, 71, 161);
+        this.lblKeranjang.Name = "lblKeranjang";
+        this.lblKeranjang.Text = "Keranjang (0 unit)";
+        this.lblKeranjang.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        //
+        // btnHapusItem
+        //
+        this.btnHapusItem.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.btnHapusItem.Enabled = false;
+        this.btnHapusItem.Name = "btnHapusItem";
+        this.btnHapusItem.Size = new System.Drawing.Size(104, 27);
+        this.btnHapusItem.Text = "Hapus Item";
+        this.btnHapusItem.UseVisualStyleBackColor = true;
+        this.btnHapusItem.Click += new System.EventHandler(this.btnHapusItem_Click);
         //
         // dgvKeranjang
         //
@@ -316,6 +302,7 @@ partial class FormTransaksi
             this.colKNo, this.colKKode, this.colKNama, this.colKSpek,
             this.colKSerial, this.colKHarga, this.colKGaransi});
         this.dgvKeranjang.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.dgvKeranjang.Margin = new System.Windows.Forms.Padding(8, 6, 8, 6);
         this.dgvKeranjang.MultiSelect = false;
         this.dgvKeranjang.Name = "dgvKeranjang";
         this.dgvKeranjang.ReadOnly = true;
@@ -373,39 +360,14 @@ partial class FormTransaksi
         this.colKGaransi.ReadOnly = true;
         this.colKGaransi.FillWeight = 14F;
         //
-        // pnlKeranjang
-        //
-        this.pnlKeranjang.Controls.Add(this.lblKeranjang);
-        this.pnlKeranjang.Controls.Add(this.btnHapusItem);
-        this.pnlKeranjang.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlKeranjang.Name = "pnlKeranjang";
-        this.pnlKeranjang.Size = new System.Drawing.Size(540, 34);
-        //
-        // lblKeranjang
-        //
-        this.lblKeranjang.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-        this.lblKeranjang.ForeColor = System.Drawing.Color.FromArgb(13, 71, 161);
-        this.lblKeranjang.Location = new System.Drawing.Point(8, 7);
-        this.lblKeranjang.Name = "lblKeranjang";
-        this.lblKeranjang.Size = new System.Drawing.Size(300, 20);
-        this.lblKeranjang.Text = "Keranjang (0 unit)";
-        //
-        // btnHapusItem
-        //
-        this.btnHapusItem.Enabled = false;
-        this.btnHapusItem.Location = new System.Drawing.Point(432, 4);
-        this.btnHapusItem.Name = "btnHapusItem";
-        this.btnHapusItem.Size = new System.Drawing.Size(104, 26);
-        this.btnHapusItem.Text = "Hapus Item";
-        this.btnHapusItem.UseVisualStyleBackColor = true;
-        this.btnHapusItem.Click += new System.EventHandler(this.btnHapusItem_Click);
-        //
         // grpMetode
         //
         this.grpMetode.Controls.Add(this.flpMetode);
         this.grpMetode.Dock = System.Windows.Forms.DockStyle.Bottom;
         this.grpMetode.Name = "grpMetode";
-        this.grpMetode.Size = new System.Drawing.Size(540, 92);
+        this.grpMetode.Padding = new System.Windows.Forms.Padding(10, 2, 10, 8);
+        this.grpMetode.Size = new System.Drawing.Size(540, 84);
+        this.grpMetode.TabStop = false;
         this.grpMetode.Text = "Metode Pembayaran";
         //
         // flpMetode
@@ -415,17 +377,15 @@ partial class FormTransaksi
         this.flpMetode.Controls.Add(this.rdoQRIS);
         this.flpMetode.Controls.Add(this.rdoKartuDebit);
         this.flpMetode.Controls.Add(this.rdoKartuKredit);
-        this.flpMetode.Location = new System.Drawing.Point(8, 20);
+        this.flpMetode.Dock = System.Windows.Forms.DockStyle.Fill;
         this.flpMetode.Name = "flpMetode";
-        this.flpMetode.Size = new System.Drawing.Size(524, 64);
         this.flpMetode.WrapContents = true;
         //
         // rdoTunai
         //
         this.rdoTunai.Checked = true;
-        this.rdoTunai.Location = new System.Drawing.Point(3, 3);
         this.rdoTunai.Name = "rdoTunai";
-        this.rdoTunai.Size = new System.Drawing.Size(100, 24);
+        this.rdoTunai.Size = new System.Drawing.Size(96, 24);
         this.rdoTunai.TabIndex = 0;
         this.rdoTunai.TabStop = true;
         this.rdoTunai.Text = "Tunai";
@@ -433,25 +393,22 @@ partial class FormTransaksi
         //
         // rdoTransfer
         //
-        this.rdoTransfer.Location = new System.Drawing.Point(109, 3);
         this.rdoTransfer.Name = "rdoTransfer";
-        this.rdoTransfer.Size = new System.Drawing.Size(100, 24);
+        this.rdoTransfer.Size = new System.Drawing.Size(96, 24);
         this.rdoTransfer.TabIndex = 1;
         this.rdoTransfer.Text = "Transfer";
         this.rdoTransfer.CheckedChanged += new System.EventHandler(this.rdoMetode_CheckedChanged);
         //
         // rdoQRIS
         //
-        this.rdoQRIS.Location = new System.Drawing.Point(215, 3);
         this.rdoQRIS.Name = "rdoQRIS";
-        this.rdoQRIS.Size = new System.Drawing.Size(100, 24);
+        this.rdoQRIS.Size = new System.Drawing.Size(84, 24);
         this.rdoQRIS.TabIndex = 2;
         this.rdoQRIS.Text = "QRIS";
         this.rdoQRIS.CheckedChanged += new System.EventHandler(this.rdoMetode_CheckedChanged);
         //
         // rdoKartuDebit
         //
-        this.rdoKartuDebit.Location = new System.Drawing.Point(321, 3);
         this.rdoKartuDebit.Name = "rdoKartuDebit";
         this.rdoKartuDebit.Size = new System.Drawing.Size(110, 24);
         this.rdoKartuDebit.TabIndex = 3;
@@ -460,7 +417,6 @@ partial class FormTransaksi
         //
         // rdoKartuKredit
         //
-        this.rdoKartuKredit.Location = new System.Drawing.Point(3, 33);
         this.rdoKartuKredit.Name = "rdoKartuKredit";
         this.rdoKartuKredit.Size = new System.Drawing.Size(110, 24);
         this.rdoKartuKredit.TabIndex = 4;
@@ -469,59 +425,66 @@ partial class FormTransaksi
         //
         // grpBayar
         //
-        this.grpBayar.Controls.Add(this.flpBayar);
+        this.grpBayar.Controls.Add(this.tlpBayar);
         this.grpBayar.Dock = System.Windows.Forms.DockStyle.Bottom;
         this.grpBayar.Name = "grpBayar";
-        this.grpBayar.Size = new System.Drawing.Size(540, 136);
+        this.grpBayar.Padding = new System.Windows.Forms.Padding(10, 2, 10, 10);
+        this.grpBayar.Size = new System.Drawing.Size(540, 132);
+        this.grpBayar.TabStop = false;
         this.grpBayar.Text = "Ringkasan Pembayaran";
         //
-        // flpBayar
+        // tlpBayar
         //
-        this.flpBayar.Controls.Add(this.lblSubtotalTag);
-        this.flpBayar.Controls.Add(this.lblSubtotal);
-        this.flpBayar.Controls.Add(this.lblDiskonTag);
-        this.flpBayar.Controls.Add(this.numDiskon);
-        this.flpBayar.Controls.Add(this.lblPpnTag);
-        this.flpBayar.Controls.Add(this.lblPpn);
-        this.flpBayar.Controls.Add(this.lblTotalTag);
-        this.flpBayar.Controls.Add(this.lblTotal);
-        this.flpBayar.Controls.Add(this.btnBayar);
-        this.flpBayar.Controls.Add(this.btnReset);
-        this.flpBayar.Controls.Add(this.chkCetak);
-        this.flpBayar.SetFlowBreak(this.numDiskon, true);
-        this.flpBayar.SetFlowBreak(this.lblTotal, true);
-        this.flpBayar.Location = new System.Drawing.Point(8, 20);
-        this.flpBayar.Name = "flpBayar";
-        this.flpBayar.Size = new System.Drawing.Size(524, 108);
-        this.flpBayar.WrapContents = true;
+        this.tlpBayar.ColumnCount = 4;
+        this.tlpBayar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpBayar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 48F));
+        this.tlpBayar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpBayar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 52F));
+        this.tlpBayar.Controls.Add(this.lblSubtotalTag, 0, 0);
+        this.tlpBayar.Controls.Add(this.lblSubtotal, 1, 0);
+        this.tlpBayar.Controls.Add(this.lblDiskonTag, 2, 0);
+        this.tlpBayar.Controls.Add(this.numDiskon, 3, 0);
+        this.tlpBayar.Controls.Add(this.lblPpnTag, 0, 1);
+        this.tlpBayar.Controls.Add(this.lblPpn, 1, 1);
+        this.tlpBayar.Controls.Add(this.lblTotalTag, 2, 1);
+        this.tlpBayar.Controls.Add(this.lblTotal, 3, 1);
+        this.tlpBayar.Controls.Add(this.flpAksiBayar, 0, 2);
+        this.tlpBayar.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.tlpBayar.Name = "tlpBayar";
+        this.tlpBayar.RowCount = 3;
+        this.tlpBayar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 28F));
+        this.tlpBayar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
+        this.tlpBayar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpBayar.SetColumnSpan(this.flpAksiBayar, 4);
         //
         // lblSubtotalTag
         //
+        this.lblSubtotalTag.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.lblSubtotalTag.AutoSize = true;
         this.lblSubtotalTag.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
-        this.lblSubtotalTag.Location = new System.Drawing.Point(3, 0);
         this.lblSubtotalTag.Name = "lblSubtotalTag";
-        this.lblSubtotalTag.Size = new System.Drawing.Size(90, 24);
         this.lblSubtotalTag.Text = "Subtotal";
         //
         // lblSubtotal
         //
-        this.lblSubtotal.Location = new System.Drawing.Point(99, 0);
+        this.lblSubtotal.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.lblSubtotal.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
         this.lblSubtotal.Name = "lblSubtotal";
-        this.lblSubtotal.Size = new System.Drawing.Size(140, 24);
         this.lblSubtotal.Text = "Rp 0";
         this.lblSubtotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         //
         // lblDiskonTag
         //
+        this.lblDiskonTag.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.lblDiskonTag.AutoSize = true;
         this.lblDiskonTag.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
-        this.lblDiskonTag.Location = new System.Drawing.Point(245, 0);
+        this.lblDiskonTag.Margin = new System.Windows.Forms.Padding(12, 3, 3, 3);
         this.lblDiskonTag.Name = "lblDiskonTag";
-        this.lblDiskonTag.Size = new System.Drawing.Size(80, 24);
         this.lblDiskonTag.Text = "Diskon %";
         //
         // numDiskon
         //
-        this.numDiskon.Location = new System.Drawing.Point(331, 0);
+        this.numDiskon.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.numDiskon.Maximum = new decimal(new int[] { 25, 0, 0, 0 });
         this.numDiskon.Name = "numDiskon";
         this.numDiskon.Size = new System.Drawing.Size(70, 25);
@@ -530,43 +493,52 @@ partial class FormTransaksi
         //
         // lblPpnTag
         //
+        this.lblPpnTag.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.lblPpnTag.AutoSize = true;
         this.lblPpnTag.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
-        this.lblPpnTag.Location = new System.Drawing.Point(3, 30);
         this.lblPpnTag.Name = "lblPpnTag";
-        this.lblPpnTag.Size = new System.Drawing.Size(90, 24);
         this.lblPpnTag.Text = "PPN 11%";
         //
         // lblPpn
         //
-        this.lblPpn.Location = new System.Drawing.Point(99, 30);
+        this.lblPpn.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.lblPpn.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
         this.lblPpn.Name = "lblPpn";
-        this.lblPpn.Size = new System.Drawing.Size(140, 24);
         this.lblPpn.Text = "Rp 0";
         this.lblPpn.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         //
         // lblTotalTag
         //
+        this.lblTotalTag.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.lblTotalTag.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
-        this.lblTotalTag.Location = new System.Drawing.Point(245, 28);
+        this.lblTotalTag.Margin = new System.Windows.Forms.Padding(12, 3, 3, 3);
+        this.lblTotalTag.AutoSize = true;
         this.lblTotalTag.Name = "lblTotalTag";
-        this.lblTotalTag.Size = new System.Drawing.Size(80, 26);
         this.lblTotalTag.Text = "TOTAL";
         //
         // lblTotal
         //
+        this.lblTotal.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold);
         this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(255, 111, 0);
-        this.lblTotal.Location = new System.Drawing.Point(331, 26);
         this.lblTotal.Name = "lblTotal";
-        this.lblTotal.Size = new System.Drawing.Size(190, 30);
         this.lblTotal.Text = "Rp 0";
         this.lblTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         //
+        // flpAksiBayar
+        //
+        this.flpAksiBayar.Controls.Add(this.btnBayar);
+        this.flpAksiBayar.Controls.Add(this.btnReset);
+        this.flpAksiBayar.Controls.Add(this.chkCetak);
+        this.flpAksiBayar.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.flpAksiBayar.Name = "flpAksiBayar";
+        this.flpAksiBayar.Padding = new System.Windows.Forms.Padding(0, 4, 0, 0);
+        this.flpAksiBayar.WrapContents = false;
+        //
         // btnBayar
         //
-        this.btnBayar.BackColor = System.Drawing.Color.FromArgb(255, 111, 0);
+        this.btnBayar.BackColor = System.Drawing.Color.FromArgb(13, 71, 161);
         this.btnBayar.ForeColor = System.Drawing.Color.White;
-        this.btnBayar.Location = new System.Drawing.Point(3, 63);
         this.btnBayar.Name = "btnBayar";
         this.btnBayar.Size = new System.Drawing.Size(120, 34);
         this.btnBayar.Text = "BAYAR";
@@ -575,7 +547,6 @@ partial class FormTransaksi
         //
         // btnReset
         //
-        this.btnReset.Location = new System.Drawing.Point(129, 63);
         this.btnReset.Name = "btnReset";
         this.btnReset.Size = new System.Drawing.Size(110, 34);
         this.btnReset.Text = "Reset Keranjang";
@@ -584,11 +555,12 @@ partial class FormTransaksi
         //
         // chkCetak
         //
+        this.chkCetak.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.chkCetak.Checked = true;
         this.chkCetak.CheckState = System.Windows.Forms.CheckState.Checked;
-        this.chkCetak.Location = new System.Drawing.Point(245, 66);
+        this.chkCetak.Margin = new System.Windows.Forms.Padding(14, 8, 3, 3);
+        this.chkCetak.AutoSize = true;
         this.chkCetak.Name = "chkCetak";
-        this.chkCetak.Size = new System.Drawing.Size(170, 24);
         this.chkCetak.Text = "Tampilkan struk";
         this.chkCetak.UseVisualStyleBackColor = true;
         this.chkCetak.CheckedChanged += new System.EventHandler(this.chkCetak_CheckedChanged);
@@ -603,36 +575,27 @@ partial class FormTransaksi
         this.lblFooter.Size = new System.Drawing.Size(1200, 24);
         this.lblFooter.Text = "Footer";
         //
-        // tmrJam
+        // UcTransaksi
         //
-        this.tmrJam.Interval = 1000;
-        this.tmrJam.Tick += new System.EventHandler(this.tmrJam_Tick);
-        //
-        // FormTransaksi
-        //
-        this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
-        this.ClientSize = new System.Drawing.Size(1200, 800);
         this.Controls.Add(this.splitTerjual);
         this.Controls.Add(this.lblFooter);
-        this.Controls.Add(this.pnlHeader);
-        this.Name = "FormTransaksi";
-        this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "Transaksi Penjualan";
-        this.Load += new System.EventHandler(this.FormTransaksi_Load);
-        this.pnlHeader.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
+        this.Name = "UcTransaksi";
+        this.Load += new System.EventHandler(this.UcTransaksi_Load);
         ((System.ComponentModel.ISupportInitialize)(this.dgvProduk)).EndInit();
-        this.pnlCariProduk.ResumeLayout(false);
-        this.pnlCariProduk.PerformLayout();
+        this.tlpCariProduk.ResumeLayout(false);
+        this.tlpCariProduk.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)(this.dgvKeranjang)).EndInit();
-        this.pnlKeranjang.ResumeLayout(false);
+        this.tlpKeranjang.ResumeLayout(false);
         this.grpMetode.ResumeLayout(false);
         this.flpMetode.ResumeLayout(false);
         this.grpBayar.ResumeLayout(false);
-        this.flpBayar.ResumeLayout(false);
+        this.tlpBayar.ResumeLayout(false);
+        this.tlpBayar.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)(this.numDiskon)).EndInit();
+        this.flpAksiBayar.ResumeLayout(false);
+        this.flpAksiBayar.PerformLayout();
         this.splitTerjual.Panel1.ResumeLayout(false);
         this.splitTerjual.Panel2.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)(this.splitTerjual)).EndInit();

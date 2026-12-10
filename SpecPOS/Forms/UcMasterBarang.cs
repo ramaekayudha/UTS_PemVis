@@ -4,7 +4,7 @@ using SpecPOS.Models;
 namespace SpecPOS.Forms;
 
 // CRUD barang + manajemen nomor seri unit fisik (Kriteria 2, 3, 4, 7).
-public partial class FormMasterBarang : Form
+public partial class UcMasterBarang : UserControl
 {
     private const int STOK_MENIPIS = 2;
 
@@ -15,15 +15,16 @@ public partial class FormMasterBarang : Form
     // Notifikasi ke FormMain agar dashboard ikut diperbarui.
     public event EventHandler DataBerubah;
 
-    public FormMasterBarang()
+    public UcMasterBarang()
     {
         InitializeComponent();
+        DoubleBuffered = true;
     }
 
     // Load: siapkan combo dari enum dan tampilkan seluruh barang.
-    private void FormMasterBarang_Load(object sender, EventArgs e)
+    private void UcMasterBarang_Load(object sender, EventArgs e)
     {
-        picLogo.Image = DataManager.LoadAssetImage("logo_unsia.png");
+        ThemeHelper.Warnai(this);
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";
 
         _daftarBarang = DataManager.DaftarBarang;
@@ -36,15 +37,7 @@ public partial class FormMasterBarang : Form
         foreach (string nama in Enum.GetNames(typeof(StatusStok))) cmbStatusStok.Items.Add(nama);
         cmbStatusStok.SelectedIndex = 0;
 
-        tmrJam.Start();
-        lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");
         MuatGrid(_daftarBarang);
-    }
-
-    // Timer 1 detik: jam realtime pada header.
-    private void tmrJam_Tick(object sender, EventArgs e)
-    {
-        lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");
     }
 
     // Isi DataGridView dari daftar barang beserta ringkasannya.

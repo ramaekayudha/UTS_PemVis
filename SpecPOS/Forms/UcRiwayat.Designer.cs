@@ -1,15 +1,10 @@
 namespace SpecPOS.Forms;
 
-partial class FormRiwayat
+partial class UcRiwayat
 {
     private System.ComponentModel.IContainer components = null;
 
-    private System.Windows.Forms.Panel pnlHeader;
-    private System.Windows.Forms.PictureBox picLogo;
-    private System.Windows.Forms.Label lblInstitusi;
-    private System.Windows.Forms.Label lblJudul;
-    private System.Windows.Forms.Label lblJam;
-    private System.Windows.Forms.Panel pnlFilter;
+    private System.Windows.Forms.TableLayoutPanel tlpFilter;
     private System.Windows.Forms.Label lblDari;
     private System.Windows.Forms.DateTimePicker dtpDari;
     private System.Windows.Forms.Label lblSampai;
@@ -30,7 +25,6 @@ partial class FormRiwayat
     private System.Windows.Forms.ToolStripMenuItem mnuSalinNomor;
     private System.Windows.Forms.ToolStripSeparator mnuPemisah;
     private System.Windows.Forms.Label lblFooter;
-    private System.Windows.Forms.Timer tmrJam;
 
     protected override void Dispose(bool disposing)
     {
@@ -41,12 +35,7 @@ partial class FormRiwayat
     private void InitializeComponent()
     {
         this.components = new System.ComponentModel.Container();
-        this.pnlHeader = new System.Windows.Forms.Panel();
-        this.picLogo = new System.Windows.Forms.PictureBox();
-        this.lblInstitusi = new System.Windows.Forms.Label();
-        this.lblJudul = new System.Windows.Forms.Label();
-        this.lblJam = new System.Windows.Forms.Label();
-        this.pnlFilter = new System.Windows.Forms.Panel();
+        this.tlpFilter = new System.Windows.Forms.TableLayoutPanel();
         this.lblDari = new System.Windows.Forms.Label();
         this.dtpDari = new System.Windows.Forms.DateTimePicker();
         this.lblSampai = new System.Windows.Forms.Label();
@@ -67,97 +56,78 @@ partial class FormRiwayat
         this.mnuSalinNomor = new System.Windows.Forms.ToolStripMenuItem();
         this.mnuPemisah = new System.Windows.Forms.ToolStripSeparator();
         this.lblFooter = new System.Windows.Forms.Label();
-        this.tmrJam = new System.Windows.Forms.Timer(this.components);
-        this.pnlHeader.SuspendLayout();
-        this.pnlFilter.SuspendLayout();
-        ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
+        this.tlpFilter.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.dgvRiwayat)).BeginInit();
         this.ctxRiwayat.SuspendLayout();
         this.SuspendLayout();
         //
-        // pnlHeader
+        // tlpFilter
         //
-        this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(13, 71, 161);
-        this.pnlHeader.Controls.Add(this.picLogo);
-        this.pnlHeader.Controls.Add(this.lblInstitusi);
-        this.pnlHeader.Controls.Add(this.lblJudul);
-        this.pnlHeader.Controls.Add(this.lblJam);
-        this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlHeader.Name = "pnlHeader";
-        this.pnlHeader.Size = new System.Drawing.Size(1100, 56);
-        //
-        // picLogo
-        //
-        this.picLogo.Location = new System.Drawing.Point(8, 8);
-        this.picLogo.Name = "picLogo";
-        this.picLogo.Size = new System.Drawing.Size(40, 40);
-        this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-        this.picLogo.TabStop = false;
-        //
-        // lblInstitusi
-        //
-        this.lblInstitusi.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-        this.lblInstitusi.ForeColor = System.Drawing.Color.White;
-        this.lblInstitusi.Location = new System.Drawing.Point(56, 9);
-        this.lblInstitusi.Name = "lblInstitusi";
-        this.lblInstitusi.Size = new System.Drawing.Size(320, 18);
-        this.lblInstitusi.Text = "UNIVERSITAS SIBER ASIA";
-        //
-        // lblJudul
-        //
-        this.lblJudul.Font = new System.Drawing.Font("Segoe UI", 13.5F, System.Drawing.FontStyle.Bold);
-        this.lblJudul.ForeColor = System.Drawing.Color.White;
-        this.lblJudul.Location = new System.Drawing.Point(56, 27);
-        this.lblJudul.Name = "lblJudul";
-        this.lblJudul.Size = new System.Drawing.Size(420, 26);
-        this.lblJudul.Text = "Riwayat Transaksi";
-        //
-        // lblJam
-        //
-        this.lblJam.Font = new System.Drawing.Font("Segoe UI", 9.75F);
-        this.lblJam.ForeColor = System.Drawing.Color.White;
-        this.lblJam.Location = new System.Drawing.Point(700, 18);
-        this.lblJam.Name = "lblJam";
-        this.lblJam.Size = new System.Drawing.Size(388, 22);
-        this.lblJam.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+        this.tlpFilter.BackColor = System.Drawing.Color.White;
+        this.tlpFilter.ColumnCount = 8;
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 132F));
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 132F));
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpFilter.Controls.Add(this.lblDari, 0, 0);
+        this.tlpFilter.Controls.Add(this.dtpDari, 1, 0);
+        this.tlpFilter.Controls.Add(this.lblSampai, 2, 0);
+        this.tlpFilter.Controls.Add(this.dtpSampai, 3, 0);
+        this.tlpFilter.Controls.Add(this.btnFilter, 4, 0);
+        this.tlpFilter.Controls.Add(this.btnRefresh, 5, 0);
+        this.tlpFilter.Controls.Add(this.chkSukses, 6, 0);
+        this.tlpFilter.Controls.Add(this.lblRingkasan, 0, 1);
+        this.tlpFilter.Dock = System.Windows.Forms.DockStyle.Top;
+        this.tlpFilter.Name = "tlpFilter";
+        this.tlpFilter.Padding = new System.Windows.Forms.Padding(16, 8, 16, 6);
+        this.tlpFilter.RowCount = 2;
+        this.tlpFilter.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
+        this.tlpFilter.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpFilter.Size = new System.Drawing.Size(1100, 74);
         //
         // lblDari
         //
-        this.lblDari.Location = new System.Drawing.Point(12, 16);
+        this.lblDari.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.lblDari.Name = "lblDari";
-        this.lblDari.Size = new System.Drawing.Size(40, 22);
+        this.lblDari.AutoSize = true;
         this.lblDari.Text = "Dari:";
         //
         // dtpDari
         //
+        this.dtpDari.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.dtpDari.CustomFormat = "dd-MM-yyyy";
         this.dtpDari.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-        this.dtpDari.Location = new System.Drawing.Point(56, 13);
         this.dtpDari.Name = "dtpDari";
-        this.dtpDari.Size = new System.Drawing.Size(130, 25);
+        this.dtpDari.Size = new System.Drawing.Size(128, 25);
         this.dtpDari.ValueChanged += new System.EventHandler(this.dtpDari_ValueChanged);
         //
         // lblSampai
         //
-        this.lblSampai.Location = new System.Drawing.Point(200, 16);
+        this.lblSampai.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.lblSampai.Margin = new System.Windows.Forms.Padding(12, 3, 3, 3);
+        this.lblSampai.AutoSize = true;
         this.lblSampai.Name = "lblSampai";
-        this.lblSampai.Size = new System.Drawing.Size(56, 22);
         this.lblSampai.Text = "Sampai:";
         //
         // dtpSampai
         //
+        this.dtpSampai.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.dtpSampai.CustomFormat = "dd-MM-yyyy";
         this.dtpSampai.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-        this.dtpSampai.Location = new System.Drawing.Point(260, 13);
         this.dtpSampai.Name = "dtpSampai";
-        this.dtpSampai.Size = new System.Drawing.Size(130, 25);
+        this.dtpSampai.Size = new System.Drawing.Size(128, 25);
         this.dtpSampai.ValueChanged += new System.EventHandler(this.dtpSampai_ValueChanged);
         //
         // btnFilter
         //
+        this.btnFilter.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.btnFilter.BackColor = System.Drawing.Color.FromArgb(13, 71, 161);
         this.btnFilter.ForeColor = System.Drawing.Color.White;
-        this.btnFilter.Location = new System.Drawing.Point(402, 11);
+        this.btnFilter.Margin = new System.Windows.Forms.Padding(12, 3, 3, 3);
         this.btnFilter.Name = "btnFilter";
         this.btnFilter.Size = new System.Drawing.Size(96, 29);
         this.btnFilter.Text = "Filter";
@@ -166,7 +136,7 @@ partial class FormRiwayat
         //
         // btnRefresh
         //
-        this.btnRefresh.Location = new System.Drawing.Point(504, 11);
+        this.btnRefresh.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.btnRefresh.Name = "btnRefresh";
         this.btnRefresh.Size = new System.Drawing.Size(96, 29);
         this.btnRefresh.Text = "Refresh";
@@ -175,36 +145,25 @@ partial class FormRiwayat
         //
         // chkSukses
         //
+        this.chkSukses.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.chkSukses.Checked = true;
         this.chkSukses.CheckState = System.Windows.Forms.CheckState.Checked;
-        this.chkSukses.Location = new System.Drawing.Point(616, 14);
+        this.chkSukses.Margin = new System.Windows.Forms.Padding(12, 3, 3, 3);
+        this.chkSukses.AutoSize = true;
         this.chkSukses.Name = "chkSukses";
-        this.chkSukses.Size = new System.Drawing.Size(200, 24);
         this.chkSukses.Text = "Hanya transaksi Sukses";
         this.chkSukses.CheckedChanged += new System.EventHandler(this.chkSukses_CheckedChanged);
         //
         // lblRingkasan
         //
+        this.lblRingkasan.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblRingkasan.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
         this.lblRingkasan.ForeColor = System.Drawing.Color.FromArgb(13, 71, 161);
-        this.lblRingkasan.Location = new System.Drawing.Point(12, 42);
+        this.lblRingkasan.Margin = new System.Windows.Forms.Padding(0, 2, 0, 0);
         this.lblRingkasan.Name = "lblRingkasan";
-        this.lblRingkasan.Size = new System.Drawing.Size(1076, 20);
         this.lblRingkasan.Text = "Ringkasan";
-        //
-        // pnlFilter
-        //
-        this.pnlFilter.Controls.Add(this.lblDari);
-        this.pnlFilter.Controls.Add(this.dtpDari);
-        this.pnlFilter.Controls.Add(this.lblSampai);
-        this.pnlFilter.Controls.Add(this.dtpSampai);
-        this.pnlFilter.Controls.Add(this.btnFilter);
-        this.pnlFilter.Controls.Add(this.btnRefresh);
-        this.pnlFilter.Controls.Add(this.chkSukses);
-        this.pnlFilter.Controls.Add(this.lblRingkasan);
-        this.pnlFilter.Dock = System.Windows.Forms.DockStyle.Top;
-        this.pnlFilter.Name = "pnlFilter";
-        this.pnlFilter.Size = new System.Drawing.Size(1100, 68);
+        this.lblRingkasan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+        this.tlpFilter.SetColumnSpan(this.lblRingkasan, 8);
         //
         // dgvRiwayat
         //
@@ -218,6 +177,7 @@ partial class FormRiwayat
             this.colNo, this.colTanggal, this.colItem, this.colTotal, this.colMetode, this.colStatus});
         this.dgvRiwayat.ContextMenuStrip = this.ctxRiwayat;
         this.dgvRiwayat.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.dgvRiwayat.Margin = new System.Windows.Forms.Padding(8, 8, 8, 8);
         this.dgvRiwayat.MultiSelect = false;
         this.dgvRiwayat.Name = "dgvRiwayat";
         this.dgvRiwayat.ReadOnly = true;
@@ -304,28 +264,17 @@ partial class FormRiwayat
         this.lblFooter.Size = new System.Drawing.Size(1100, 24);
         this.lblFooter.Text = "Footer";
         //
-        // tmrJam
+        // UcRiwayat
         //
-        this.tmrJam.Interval = 1000;
-        this.tmrJam.Tick += new System.EventHandler(this.tmrJam_Tick);
-        //
-        // FormRiwayat
-        //
-        this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
-        this.ClientSize = new System.Drawing.Size(1100, 676);
         this.Controls.Add(this.dgvRiwayat);
-        this.Controls.Add(this.pnlFilter);
         this.Controls.Add(this.lblFooter);
-        this.Controls.Add(this.pnlHeader);
-        this.Name = "FormRiwayat";
-        this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "Riwayat Transaksi";
-        this.Load += new System.EventHandler(this.FormRiwayat_Load);
-        this.pnlHeader.ResumeLayout(false);
-        this.pnlFilter.ResumeLayout(false);
-        ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
+        this.Controls.Add(this.tlpFilter);
+        this.Name = "UcRiwayat";
+        this.Load += new System.EventHandler(this.UcRiwayat_Load);
+        this.tlpFilter.ResumeLayout(false);
+        this.tlpFilter.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)(this.dgvRiwayat)).EndInit();
         this.ctxRiwayat.ResumeLayout(false);
         this.ResumeLayout(false);

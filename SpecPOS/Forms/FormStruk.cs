@@ -21,7 +21,9 @@ public partial class FormStruk : Form
     // Load: susun teks struk dari objek Transaksi.
     private void FormStruk_Load(object sender, EventArgs e)
     {
-        picLogo.Image = DataManager.LoadAssetImage("logo_unsia.png");
+        ThemeHelper.PasangIkon(this);
+        ThemeHelper.PasangHeader(pnlHeader, picLogo, lblInstitusi, lblJudul, lblJam);
+        ThemeHelper.Warnai(this);
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";
         tmrJam.Start();
         lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");

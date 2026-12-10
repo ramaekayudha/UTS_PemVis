@@ -3,10 +3,10 @@ using SpecPOS.Models;
 
 namespace SpecPOS.Forms;
 
-// Form inti POS: katalog produk, keranjang, diskon, PPN, dan pembayaran.
-public partial class FormTransaksi : Form
+// Halaman POS: katalog produk, keranjang, diskon, PPN, dan pembayaran (Kriteria 5, 6).
+public partial class UcTransaksi : UserControl
 {
-    // Riwayat penjualan in-memory, dibaca FormRiwayat (Kriteria 7).
+    // Riwayat penjualan in-memory, dibaca UcRiwayat dan UcDashboard (Kriteria 7).
     public static List<Transaksi> RiwayatTransaksi = new();
 
     private List<Barang> _daftarBarang = new();
@@ -15,15 +15,16 @@ public partial class FormTransaksi : Form
 
     public event EventHandler TransaksiSelesai;
 
-    public FormTransaksi()
+    public UcTransaksi()
     {
         InitializeComponent();
+        DoubleBuffered = true;
     }
 
-    // Load: prepare combo kategori, konstanta diskon/PPN, dan grid produk.
-    private void FormTransaksi_Load(object sender, EventArgs e)
+    // Load: siapkan combo kategori, konstanta diskon/PPN, dan grid produk.
+    private void UcTransaksi_Load(object sender, EventArgs e)
     {
-        picLogo.Image = DataManager.LoadAssetImage("logo_unsia.png");
+        ThemeHelper.Warnai(this);
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";
 
         _daftarBarang = DataManager.DaftarBarang;
@@ -36,16 +37,8 @@ public partial class FormTransaksi : Form
         numDiskon.Maximum = (decimal)(DataManager.DISKON_MAKS * 100);
         lblPpnTag.Text = "PPN " + ((int)(DataManager.PPN * 100)).ToString() + "%";
 
-        tmrJam.Start();
-        lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");
         MuatProduk();
         HitungTotal();
-    }
-
-    // Timer 1 detik: jam realtime pada header.
-    private void tmrJam_Tick(object sender, EventArgs e)
-    {
-        lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");
     }
 
     // Muat ulang daftar produk dari master data (setelah CRUD atau transaksi).
@@ -273,7 +266,7 @@ public partial class FormTransaksi : Form
             Catatan = dlg.Catatan
         };
 
-        FormTransaksi.RiwayatTransaksi.Add(t);
+        UcTransaksi.RiwayatTransaksi.Add(t);
         SimpanJson();
 
         if (chkCetak.Checked)
@@ -349,7 +342,7 @@ public partial class FormTransaksi : Form
         }
     }
 
-    // VChanged diskon: total dihitung ulang seketika.
+    // ValueChanged diskon: total dihitung ulang seketika.
     private void numDiskon_ValueChanged(object sender, EventArgs e)
     {
         HitungTotal();

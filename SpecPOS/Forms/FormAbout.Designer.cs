@@ -10,12 +10,13 @@ partial class FormAbout
     private System.Windows.Forms.Label lblJudul;
     private System.Windows.Forms.Label lblJam;
     private System.Windows.Forms.Panel pnlIsi;
-    private System.Windows.Forms.PictureBox picLogoUnsia;
+    private System.Windows.Forms.TableLayoutPanel tlpAbout;
     private System.Windows.Forms.PictureBox picLogo;
     private System.Windows.Forms.Label lblVersi;
     private System.Windows.Forms.Label lblTagline;
     private System.Windows.Forms.Label lblSub;
     private System.Windows.Forms.GroupBox grpIdentitas;
+    private System.Windows.Forms.TableLayoutPanel tlpIdentitas;
     private System.Windows.Forms.Label lblKey1;
     private System.Windows.Forms.Label lblVal1;
     private System.Windows.Forms.Label lblKey2;
@@ -31,7 +32,9 @@ partial class FormAbout
     private System.Windows.Forms.DataGridViewTextBoxColumn colNama;
     private System.Windows.Forms.DataGridViewTextBoxColumn colNim;
     private System.Windows.Forms.DataGridViewTextBoxColumn colPeran;
+    private System.Windows.Forms.Panel pnlKaki;
     private System.Windows.Forms.Label lblCopyright;
+    private System.Windows.Forms.PictureBox picLogoUnsia;
     private System.Windows.Forms.Panel pnlTombol;
     private System.Windows.Forms.Button btnTutup;
     private System.Windows.Forms.Label lblFooter;
@@ -52,12 +55,13 @@ partial class FormAbout
         this.lblJudul = new System.Windows.Forms.Label();
         this.lblJam = new System.Windows.Forms.Label();
         this.pnlIsi = new System.Windows.Forms.Panel();
-        this.picLogoUnsia = new System.Windows.Forms.PictureBox();
+        this.tlpAbout = new System.Windows.Forms.TableLayoutPanel();
         this.picLogo = new System.Windows.Forms.PictureBox();
         this.lblVersi = new System.Windows.Forms.Label();
         this.lblTagline = new System.Windows.Forms.Label();
         this.lblSub = new System.Windows.Forms.Label();
         this.grpIdentitas = new System.Windows.Forms.GroupBox();
+        this.tlpIdentitas = new System.Windows.Forms.TableLayoutPanel();
         this.lblKey1 = new System.Windows.Forms.Label();
         this.lblVal1 = new System.Windows.Forms.Label();
         this.lblKey2 = new System.Windows.Forms.Label();
@@ -73,20 +77,25 @@ partial class FormAbout
         this.colNama = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colNim = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.colPeran = new System.Windows.Forms.DataGridViewTextBoxColumn();
+        this.pnlKaki = new System.Windows.Forms.Panel();
         this.lblCopyright = new System.Windows.Forms.Label();
+        this.picLogoUnsia = new System.Windows.Forms.PictureBox();
         this.pnlTombol = new System.Windows.Forms.Panel();
         this.btnTutup = new System.Windows.Forms.Button();
         this.lblFooter = new System.Windows.Forms.Label();
         this.tmrJam = new System.Windows.Forms.Timer(this.components);
         this.pnlHeader.SuspendLayout();
         this.pnlIsi.SuspendLayout();
+        this.tlpAbout.SuspendLayout();
         this.grpIdentitas.SuspendLayout();
+        this.tlpIdentitas.SuspendLayout();
         this.grpKelompok.SuspendLayout();
+        this.pnlKaki.SuspendLayout();
         this.pnlTombol.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.picLogoHeader)).BeginInit();
-        ((System.ComponentModel.ISupportInitialize)(this.picLogoUnsia)).BeginInit();
         ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
         ((System.ComponentModel.ISupportInitialize)(this.dgvAnggota)).BeginInit();
+        ((System.ComponentModel.ISupportInitialize)(this.picLogoUnsia)).BeginInit();
         this.SuspendLayout();
         //
         // pnlHeader
@@ -98,7 +107,7 @@ partial class FormAbout
         this.pnlHeader.Controls.Add(this.lblJam);
         this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
         this.pnlHeader.Name = "pnlHeader";
-        this.pnlHeader.Size = new System.Drawing.Size(620, 52);
+        this.pnlHeader.Size = new System.Drawing.Size(620, 64);
         //
         // picLogoHeader
         //
@@ -135,153 +144,159 @@ partial class FormAbout
         this.lblJam.Size = new System.Drawing.Size(172, 20);
         this.lblJam.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         //
-        // picLogoUnsia
-        //
-        this.picLogoUnsia.Location = new System.Drawing.Point(16, 8);
-        this.picLogoUnsia.Name = "picLogoUnsia";
-        this.picLogoUnsia.Size = new System.Drawing.Size(110, 92);
-        this.picLogoUnsia.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-        this.picLogoUnsia.TabStop = false;
-        //
         // picLogo
         //
-        this.picLogo.Location = new System.Drawing.Point(494, 8);
+        this.picLogo.Anchor = System.Windows.Forms.AnchorStyles.None;
         this.picLogo.Name = "picLogo";
-        this.picLogo.Size = new System.Drawing.Size(110, 92);
+        this.picLogo.Size = new System.Drawing.Size(96, 96);
         this.picLogo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
         this.picLogo.TabStop = false;
         //
         // lblVersi
         //
+        this.lblVersi.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblVersi.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
         this.lblVersi.ForeColor = System.Drawing.Color.FromArgb(13, 71, 161);
-        this.lblVersi.Location = new System.Drawing.Point(126, 10);
         this.lblVersi.Name = "lblVersi";
-        this.lblVersi.Size = new System.Drawing.Size(368, 36);
         this.lblVersi.Text = "SpecPOS v1.0.0";
         this.lblVersi.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
         //
         // lblTagline
         //
+        this.lblTagline.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblTagline.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Italic);
         this.lblTagline.ForeColor = System.Drawing.Color.FromArgb(33, 33, 33);
-        this.lblTagline.Location = new System.Drawing.Point(126, 48);
         this.lblTagline.Name = "lblTagline";
-        this.lblTagline.Size = new System.Drawing.Size(368, 20);
         this.lblTagline.Text = "Point of Sale Spesialis Komputer & Spesifikasi";
-        this.lblTagline.UseMnemonic = false;
         this.lblTagline.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+        this.lblTagline.UseMnemonic = false;
         //
         // lblSub
         //
+        this.lblSub.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblSub.Font = new System.Drawing.Font("Segoe UI", 9.75F);
         this.lblSub.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
-        this.lblSub.Location = new System.Drawing.Point(126, 70);
         this.lblSub.Name = "lblSub";
-        this.lblSub.Size = new System.Drawing.Size(368, 20);
         this.lblSub.Text = "UTS Pemrograman Visual — Kelompok 8";
         this.lblSub.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
         //
         // grpIdentitas
         //
-        this.grpIdentitas.Controls.Add(this.lblKey1);
-        this.grpIdentitas.Controls.Add(this.lblVal1);
-        this.grpIdentitas.Controls.Add(this.lblKey2);
-        this.grpIdentitas.Controls.Add(this.lblVal2);
-        this.grpIdentitas.Controls.Add(this.lblKey3);
-        this.grpIdentitas.Controls.Add(this.lblVal3);
-        this.grpIdentitas.Controls.Add(this.lblKey4);
-        this.grpIdentitas.Controls.Add(this.lblVal4);
-        this.grpIdentitas.Controls.Add(this.lblKey5);
-        this.grpIdentitas.Controls.Add(this.lblVal5);
-        this.grpIdentitas.Location = new System.Drawing.Point(16, 110);
+        this.grpIdentitas.Controls.Add(this.tlpIdentitas);
+        this.grpIdentitas.Dock = System.Windows.Forms.DockStyle.Fill;
         this.grpIdentitas.Name = "grpIdentitas";
-        this.grpIdentitas.Size = new System.Drawing.Size(588, 170);
         this.grpIdentitas.TabIndex = 3;
         this.grpIdentitas.TabStop = false;
         this.grpIdentitas.Text = "Identitas Tugas";
         //
+        // tlpIdentitas
+        //
+        this.tlpIdentitas.ColumnCount = 2;
+        this.tlpIdentitas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
+        this.tlpIdentitas.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpIdentitas.Controls.Add(this.lblKey1, 0, 0);
+        this.tlpIdentitas.Controls.Add(this.lblVal1, 1, 0);
+        this.tlpIdentitas.Controls.Add(this.lblKey2, 0, 1);
+        this.tlpIdentitas.Controls.Add(this.lblVal2, 1, 1);
+        this.tlpIdentitas.Controls.Add(this.lblKey3, 0, 2);
+        this.tlpIdentitas.Controls.Add(this.lblVal3, 1, 2);
+        this.tlpIdentitas.Controls.Add(this.lblKey4, 0, 3);
+        this.tlpIdentitas.Controls.Add(this.lblVal4, 1, 3);
+        this.tlpIdentitas.Controls.Add(this.lblKey5, 0, 4);
+        this.tlpIdentitas.Controls.Add(this.lblVal5, 1, 4);
+        this.tlpIdentitas.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.tlpIdentitas.Location = new System.Drawing.Point(3, 20);
+        this.tlpIdentitas.Name = "tlpIdentitas";
+        this.tlpIdentitas.Padding = new System.Windows.Forms.Padding(4, 2, 4, 2);
+        this.tlpIdentitas.RowCount = 5;
+        this.tlpIdentitas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
+        this.tlpIdentitas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
+        this.tlpIdentitas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
+        this.tlpIdentitas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
+        this.tlpIdentitas.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 20F));
+        this.tlpIdentitas.Size = new System.Drawing.Size(582, 145);
+        this.tlpIdentitas.TabIndex = 0;
+        //
         // lblKey1
         //
+        this.lblKey1.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblKey1.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-        this.lblKey1.Location = new System.Drawing.Point(16, 26);
         this.lblKey1.Name = "lblKey1";
-        this.lblKey1.Size = new System.Drawing.Size(150, 20);
         this.lblKey1.Text = "Institusi";
+        this.lblKey1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
         // lblVal1
         //
-        this.lblVal1.Location = new System.Drawing.Point(172, 26);
+        this.lblVal1.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblVal1.Name = "lblVal1";
-        this.lblVal1.Size = new System.Drawing.Size(400, 20);
         this.lblVal1.Text = "UNIVERSITAS SIBER ASIA (UNSIA)";
+        this.lblVal1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
         // lblKey2
         //
+        this.lblKey2.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblKey2.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-        this.lblKey2.Location = new System.Drawing.Point(16, 54);
         this.lblKey2.Name = "lblKey2";
-        this.lblKey2.Size = new System.Drawing.Size(150, 20);
         this.lblKey2.Text = "Mata Kuliah";
+        this.lblKey2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
         // lblVal2
         //
-        this.lblVal2.Location = new System.Drawing.Point(172, 54);
+        this.lblVal2.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblVal2.Name = "lblVal2";
-        this.lblVal2.Size = new System.Drawing.Size(400, 20);
         this.lblVal2.Text = "Pemrograman Visual";
+        this.lblVal2.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
         // lblKey3
         //
+        this.lblKey3.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblKey3.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-        this.lblKey3.Location = new System.Drawing.Point(16, 82);
         this.lblKey3.Name = "lblKey3";
-        this.lblKey3.Size = new System.Drawing.Size(150, 20);
         this.lblKey3.Text = "Kelas";
+        this.lblKey3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
         // lblVal3
         //
-        this.lblVal3.Location = new System.Drawing.Point(172, 82);
+        this.lblVal3.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblVal3.Name = "lblVal3";
-        this.lblVal3.Size = new System.Drawing.Size(400, 20);
         this.lblVal3.Text = "IF103";
+        this.lblVal3.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
         // lblKey4
         //
+        this.lblKey4.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblKey4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-        this.lblKey4.Location = new System.Drawing.Point(16, 110);
         this.lblKey4.Name = "lblKey4";
-        this.lblKey4.Size = new System.Drawing.Size(150, 20);
         this.lblKey4.Text = "Program Studi";
+        this.lblKey4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
         // lblVal4
         //
-        this.lblVal4.Location = new System.Drawing.Point(172, 110);
+        this.lblVal4.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblVal4.Name = "lblVal4";
-        this.lblVal4.Size = new System.Drawing.Size(400, 20);
         this.lblVal4.Text = "PJJ Informatika S1";
+        this.lblVal4.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
         // lblKey5
         //
+        this.lblKey5.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblKey5.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
-        this.lblKey5.Location = new System.Drawing.Point(16, 138);
         this.lblKey5.Name = "lblKey5";
-        this.lblKey5.Size = new System.Drawing.Size(150, 20);
         this.lblKey5.Text = "Dosen";
+        this.lblKey5.TextAlign = System.Drawing.ContentAlignment.TopLeft;
         //
         // lblVal5
         //
-        this.lblVal5.Location = new System.Drawing.Point(172, 138);
+        this.lblVal5.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblVal5.Name = "lblVal5";
-        this.lblVal5.Size = new System.Drawing.Size(400, 24);
         this.lblVal5.Text = "Ir. Ahmad Chusyairi, M.Kom., CDS., IPM., ASEAN Eng";
+        this.lblVal5.TextAlign = System.Drawing.ContentAlignment.TopLeft;
         //
         // grpKelompok
         //
         this.grpKelompok.Controls.Add(this.dgvAnggota);
-        this.grpKelompok.Location = new System.Drawing.Point(16, 288);
+        this.grpKelompok.Dock = System.Windows.Forms.DockStyle.Fill;
         this.grpKelompok.Name = "grpKelompok";
-        this.grpKelompok.Size = new System.Drawing.Size(588, 190);
         this.grpKelompok.TabIndex = 4;
         this.grpKelompok.TabStop = false;
         this.grpKelompok.Text = "Kelompok 8";
@@ -296,12 +311,13 @@ partial class FormAbout
         this.dgvAnggota.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         this.dgvAnggota.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colNama, this.colNim, this.colPeran});
-        this.dgvAnggota.Location = new System.Drawing.Point(12, 24);
+        this.dgvAnggota.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.dgvAnggota.Location = new System.Drawing.Point(3, 20);
         this.dgvAnggota.Name = "dgvAnggota";
         this.dgvAnggota.ReadOnly = true;
         this.dgvAnggota.RowHeadersVisible = false;
         this.dgvAnggota.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-        this.dgvAnggota.Size = new System.Drawing.Size(564, 154);
+        this.dgvAnggota.Size = new System.Drawing.Size(582, 145);
         this.dgvAnggota.TabIndex = 0;
         //
         // colNama
@@ -324,27 +340,63 @@ partial class FormAbout
         //
         // lblCopyright
         //
+        this.lblCopyright.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblCopyright.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
         this.lblCopyright.ForeColor = System.Drawing.Color.FromArgb(13, 71, 161);
-        this.lblCopyright.Location = new System.Drawing.Point(16, 486);
         this.lblCopyright.Name = "lblCopyright";
-        this.lblCopyright.Size = new System.Drawing.Size(588, 24);
         this.lblCopyright.Text = "© 2026 Kelompok 8 — UTS Pemrograman Visual";
         this.lblCopyright.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+        this.lblCopyright.UseMnemonic = false;
+        //
+        // picLogoUnsia
+        //
+        this.picLogoUnsia.Dock = System.Windows.Forms.DockStyle.Right;
+        this.picLogoUnsia.Name = "picLogoUnsia";
+        this.picLogoUnsia.Size = new System.Drawing.Size(72, 48);
+        this.picLogoUnsia.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+        this.picLogoUnsia.TabStop = false;
+        //
+        // pnlKaki
+        //
+        this.pnlKaki.Controls.Add(this.lblCopyright);
+        this.pnlKaki.Controls.Add(this.picLogoUnsia);
+        this.pnlKaki.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.pnlKaki.Name = "pnlKaki";
+        this.pnlKaki.Size = new System.Drawing.Size(588, 48);
+        this.pnlKaki.TabIndex = 5;
+        //
+        // tlpAbout
+        //
+        this.tlpAbout.ColumnCount = 1;
+        this.tlpAbout.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpAbout.Controls.Add(this.picLogo, 0, 0);
+        this.tlpAbout.Controls.Add(this.lblVersi, 0, 1);
+        this.tlpAbout.Controls.Add(this.lblTagline, 0, 2);
+        this.tlpAbout.Controls.Add(this.lblSub, 0, 3);
+        this.tlpAbout.Controls.Add(this.grpIdentitas, 0, 4);
+        this.tlpAbout.Controls.Add(this.grpKelompok, 0, 5);
+        this.tlpAbout.Controls.Add(this.pnlKaki, 0, 6);
+        this.tlpAbout.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.tlpAbout.Location = new System.Drawing.Point(0, 0);
+        this.tlpAbout.Name = "tlpAbout";
+        this.tlpAbout.Padding = new System.Windows.Forms.Padding(16, 8, 16, 6);
+        this.tlpAbout.RowCount = 7;
+        this.tlpAbout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 100F));
+        this.tlpAbout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+        this.tlpAbout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
+        this.tlpAbout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 22F));
+        this.tlpAbout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 175F));
+        this.tlpAbout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpAbout.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 48F));
+        this.tlpAbout.Size = new System.Drawing.Size(620, 592);
+        this.tlpAbout.TabIndex = 0;
         //
         // pnlIsi
         //
-        this.pnlIsi.Controls.Add(this.picLogoUnsia);
-        this.pnlIsi.Controls.Add(this.picLogo);
-        this.pnlIsi.Controls.Add(this.lblVersi);
-        this.pnlIsi.Controls.Add(this.lblTagline);
-        this.pnlIsi.Controls.Add(this.lblSub);
-        this.pnlIsi.Controls.Add(this.grpIdentitas);
-        this.pnlIsi.Controls.Add(this.grpKelompok);
-        this.pnlIsi.Controls.Add(this.lblCopyright);
+        this.pnlIsi.Controls.Add(this.tlpAbout);
         this.pnlIsi.Dock = System.Windows.Forms.DockStyle.Fill;
         this.pnlIsi.Name = "pnlIsi";
-        this.pnlIsi.Size = new System.Drawing.Size(620, 534);
+        this.pnlIsi.Size = new System.Drawing.Size(620, 592);
         //
         // btnTutup
         //
@@ -384,7 +436,7 @@ partial class FormAbout
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
-        this.ClientSize = new System.Drawing.Size(620, 656);
+        this.ClientSize = new System.Drawing.Size(620, 726);
         this.Controls.Add(this.pnlIsi);
         this.Controls.Add(this.pnlTombol);
         this.Controls.Add(this.lblFooter);
@@ -398,13 +450,16 @@ partial class FormAbout
         this.Load += new System.EventHandler(this.FormAbout_Load);
         this.pnlHeader.ResumeLayout(false);
         this.pnlIsi.ResumeLayout(false);
+        this.tlpAbout.ResumeLayout(false);
         this.grpIdentitas.ResumeLayout(false);
+        this.tlpIdentitas.ResumeLayout(false);
         this.grpKelompok.ResumeLayout(false);
+        this.pnlKaki.ResumeLayout(false);
         this.pnlTombol.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)(this.picLogoHeader)).EndInit();
-        ((System.ComponentModel.ISupportInitialize)(this.picLogoUnsia)).EndInit();
         ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
         ((System.ComponentModel.ISupportInitialize)(this.dgvAnggota)).EndInit();
+        ((System.ComponentModel.ISupportInitialize)(this.picLogoUnsia)).EndInit();
         this.ResumeLayout(false);
     }
 }

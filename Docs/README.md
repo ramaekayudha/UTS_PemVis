@@ -1,7 +1,18 @@
-# SpecPOS — Point of Sale Spesialis Komputer & Spesifikasi
+<h1 align="center">SpecPOS — Point of Sale Spesialis Komputer &amp; Spesifikasi</h1>
 
-Aplikasi desktop **Point of Sale (POS)** untuk toko komputer, dibangun dengan **C# Windows Forms** sebagai
-tugas **Ujian Tengah Semester (UTS)** mata kuliah **Pemrograman Visual**.
+<p align="center">
+  <img src="../SpecPOS/Assets/logo.png" alt="Logo SpecPOS" width="150">
+</p>
+
+![.NET](https://img.shields.io/badge/.NET-8.0-blueviolet)
+![Windows](https://img.shields.io/badge/Platform-Windows-blue)
+![UNSIA](https://img.shields.io/badge/Institution-UNSIA-red)
+![Pemrograman Visual](https://img.shields.io/badge/Course-Pemrograman_Visual-orange)
+
+Aplikasi desktop **Point of Sale (POS)** untuk toko komputer, dibangun dengan **C# Windows Forms**
+(.NET SDK-style, `net10.0-windows`) sebagai tugas **Ujian Tengah Semester (UTS)** mata kuliah
+**Pemrograman Visual**. Antarmuka memakai layout modern: **MenuStrip putih + Sidebar biru +
+Header putih + Content Panel**, dengan seluruh halaman kerja berbentuk `UserControl`.
 
 | Item | Keterangan |
 | --- | --- |
@@ -9,6 +20,7 @@ tugas **Ujian Tengah Semester (UTS)** mata kuliah **Pemrograman Visual**.
 | Tagline | Point of Sale Spesialis Komputer & Spesifikasi |
 | Versi | 1.0.0 |
 | Tema | E-Business (penjualan komponen & periferal komputer) |
+| Layout | MenuStrip + Sidebar (220 px, #0D47A1) + Header (60 px) + Content Panel (#F5F5F5) |
 | Database | File JSON lokal (`Assets/data_barang.json`) — tanpa server, tanpa cloud, tanpa AI |
 | Platform | Windows 10 / 11 (x64) |
 
@@ -32,25 +44,50 @@ tugas **Ujian Tengah Semester (UTS)** mata kuliah **Pemrograman Visual**.
 | 2 | Aditya Nanda | 250401010388 | Developer & Database JSON |
 | 3 | Febryadi Artha Diansyah | 250401010404 | QA Tester & Dokumentasi |
 
-> Identitas di atas juga ditampilkan di dalam aplikasi pada **FormAbout** (menu **Bantuan → Tentang SpecPOS**).
+> Identitas di atas juga ditampilkan di dalam aplikasi pada **FormAbout** (menu **Bantuan → Tentang Aplikasi**).
 
 ---
 
 ## 2. Fitur Utama
 
-### 2.1 Sembilan Form
+### 2.1 Shell Aplikasi dan Halaman
 
-| Form | Kelas | Fungsi |
+| Komponen | Kelas | Fungsi |
 | --- | --- | --- |
 | Splash | `FormSplash` | Loading awal, progress bar animasi (Timer), auto-close ke FormMain |
-| Utama | `FormMain` | MDI-style shell: MenuStrip, ToolStrip, StatusStrip, TabControl, dashboard statistik |
-| Master Barang | `FormMasterBarang` | CRUD barang, kelola nomor seri (serial number), filter kategori, cari produk |
-| Transaksi | `FormTransaksi` | Katalog produk + keranjang, diskon, PPN 11%, metode pembayaran, tombol bayar |
+| Utama | `FormMain` | Shell: MenuStrip (putih), Sidebar (#0D47A1) dengan 4 tombol nav, Header putih (judul halaman + jam realtime + logo UNSIA), Content Panel, StatusStrip |
+| Dashboard | `UcDashboard` | Ringkasan penjualan + indikator katalog (`ProgressBar`), seluruhnya `TableLayoutPanel` |
+| Master Barang | `UcMasterBarang` | CRUD barang, kelola nomor seri unit fisik, filter, statistik kategori |
+| Transaksi | `UcTransaksi` | Katalog produk + keranjang, diskon, PPN 11%, metode pembayaran, tombol bayar |
+| Riwayat | `UcRiwayat` | Grid transaksi, filter `DateTimePicker`, context menu lihat struk / salin nomor |
 | Pembayaran | `FormPembayaran` | Dialog modal: total tagihan, nominal bayar, uang pas, kembalian, referensi |
 | Struk | `FormStruk` | Struk teks monospace, cetak via `PrintDocument`, salin ke clipboard |
-| Riwayat | `FormRiwayat` | Grid transaksi, filter `DateTimePicker`, context menu lihat struk / salin nomor |
 | Tentang | `FormAbout` | Identitas kampus, kelompok, konstanta aplikasi, versi |
-| Pilih Serial | `FormPilihSerial` | Dialog modal pemilihan nomor seri + qty saat barang masuk keranjang |
+| Pilih Serial | `FormPilihSerial` | Dialog modal pemilihan nomor seri saat barang masuk keranjang |
+
+Empat halaman kerja (`UcDashboard`, `UcTransaksi`, `UcMasterBarang`, `UcRiwayat`) adalah
+`UserControl` yang ditanam ke Content Panel melalui satu method:
+
+```csharp
+// SpecPOS/Forms/FormMain.cs
+public void ShowView(UserControl view, string title)
+{
+    if (view == null) return;
+
+    if (_viewAktif != null) pnlContent.Controls.Remove(_viewAktif);
+
+    pnlContent.Controls.Clear();
+    view.Dock = DockStyle.Fill;
+    pnlContent.Controls.Add(view);
+    _viewAktif = view;
+
+    lblFormTitle.Text = title;
+}
+```
+
+View dibuat **sekali** di `FormMain_Load` dan hanya dilepas (tidak dibuang) saat berpindah halaman,
+sehingga isi keranjang, isian form master, dan hasil filter riwayat tetap hidup ketika
+pengguna bolak-balik membuka halaman.
 
 ### 2.2 Kemampuan Fungsional
 
@@ -66,6 +103,19 @@ tugas **Ujian Tengah Semester (UTS)** mata kuliah **Pemrograman Visual**.
 - **Format Indonesia**: mata uang `Rp 9.435.000`, tanggal `Kamis, 11 Desember 2026 00:47:27`
   (thread culture `id-ID` diatur di `Program.cs`).
 
+### 2.3 Desain Visual
+
+| Aspek | Terapkan |
+| --- | --- |
+| Warna primer | `#0D47A1` (sidebar, tombol aksi, header grid, judul halaman) |
+| Warna aksen | `#FF6F00` (tombol nav aktif, tombol destruktif, ProgressBar kedua) |
+| Latar | `#F5F5F5` Content Panel, putih untuk header dan kartu |
+| Tipografi | Segoe UI; merek 16 pt Bold, judul halaman 16 pt Bold, nav 11.25 pt Bold |
+| Ikon jendela | `Assets/app.ico` via `<ApplicationIcon>` + `ThemeHelper.PasangIkon(this)` |
+| Anti-flicker | `DoubleBuffered = true` pada FormMain, 4 UserControl, dan seluruh dialog |
+| Layout | `TableLayoutPanel` / `FlowLayoutPanel` + `Dock` / `Anchor`, tanpa koordinat X/Y manual |
+| Pusat tema | `Helpers/ThemeHelper.cs` (sidebar, header, warna tombol, gaya grid, ikon) |
+
 ---
 
 ## 3. Teknologi
@@ -74,7 +124,7 @@ tugas **Ujian Tengah Semester (UTS)** mata kuliah **Pemrograman Visual**.
 | --- | --- |
 | Bahasa | C# (file-scoped namespace, target-typed `new`, collection expression) |
 | UI Framework | .NET Windows Forms (`UseWindowsForms`) |
-| Target Framework | `net10.0-windows` *(lihat Asumsi, bagian 9)* |
+| Target Framework | `net10.0-windows` *(lihat Asumsi, bagian 10)* |
 | Serializer | `System.Text.Json` (bawaan .NET, tanpa NuGet tambahan) |
 | Data | File JSON di folder `Assets/` output aplikasi |
 | IDE | Visual Studio (Community) atau `dotnet` CLI |
@@ -86,23 +136,27 @@ tugas **Ujian Tengah Semester (UTS)** mata kuliah **Pemrograman Visual**.
 
 ```
 UTS_Pemograman_Visual/
-├── .gitignore                     # sudah dikonfigurasi, tidak diubah
+├── .gitignore                     # whitelist: hanya kode, docs, dan aset yang ter-commit
 ├── SpecPOS.sln
 ├── SpecPOS/
-│   ├── SpecPOS.csproj
+│   ├── SpecPOS.csproj             # <ApplicationIcon>Assets\app.ico</ApplicationIcon>
 │   ├── Program.cs                 # entry point + budaya id-ID
-│   ├── Forms/                     # 9 form × (.cs / .Designer.cs / .resx)
+│   ├── Forms/
+│   │   ├── FormMain.(cs|Designer.cs)        # shell MenuStrip + Sidebar + Header + Content
+│   │   ├── UcDashboard / UcTransaksi / UcMasterBarang / UcRiwayat   # UserControl halaman
+│   │   └── FormSplash / FormPembayaran / FormStruk / FormAbout / FormPilihSerial
 │   ├── Models/                    # Enums, Barang, TransaksiItem, Transaksi, DataManager
-│   ├── Helpers/                   # CurrencyHelper, Validator
+│   ├── Helpers/                   # ThemeHelper, CurrencyHelper, Validator
 │   ├── Properties/Resources.resx
 │   └── Assets/
 │       ├── logo.png
 │       ├── logo_unsia.png
+│       ├── app.ico
 │       └── data_barang.json       # database JSON (65 SKU)
 └── Docs/
     ├── README.md                  # file ini
     ├── PETA_KRITERIA.md           # pembuktian 10 kriteria UTS
-    └── screenshots/               # diisi manual (lihat bagian 8)
+    └── screenshots/               # gambar diisi manual (lihat bagian Screenshots)
 ```
 
 ---
@@ -178,52 +232,93 @@ aplikasi membaca `bin/Debug/<tfm>/Assets/data_barang.json`, **bukan** file sumbe
 
 ---
 
-## 7. Alur Penggunaan (Golden Path)
+## 7. Navigasi & Alur Penggunaan (Golden Path)
 
 ```
-FormSplash  →  FormMain (Dashboard)
-     ↓ menu/toolbar Transaksi Baru
-FormTransaksi: pilih produk (double-click baris)
+FormSplash  →  FormMain (Sidebar "Dashboard" aktif, header "Dashboard")
+     ↓ klik 🛒 Transaksi pada sidebar (atau menu Transaksi → Transaksi Baru)
+UcTransaksi: klik dua kali produk di grid katalog
      ↓
-FormPilihSerial: pilih nomor seri + qty  →  OK (DialogResult.OK)
+FormPilihSerial: pilih nomor seri unit  →  OK (DialogResult.OK)
      ↓
-Baris masuk keranjang, subtotal/PPN/total dihitung
-     ↓ tombol "Bayar / Proses Pembayaran"
+Baris masuk keranjang, subtotal / diskon / PPN / total dihitung
+     ↓ tombol "BAYAR"
 FormPembayaran: metode, nominal, referensi  →  OK
      ↓
 FormStruk: struk teks  →  Selesai
      ↓
-MessageBox Information "Transaksi berhasil"
-     ↓
-FormRiwayat (tab): transaksi baru langsung tampil (Segarkan)
+MessageBox Information "Transaksi berhasil" + dashboard & riwayat ikut disegarkan
+     ↓ klik 📜 Riwayat
+UcRiwayat: nota baru langsung tampil (Segarkan)
 ```
 
-Menu lain: **File → Keluar** (konfirmasi YesNo), **Bantuan → Panduan Penggunaan**, **Bantuan → Tentang SpecPOS**.
+Menu lain: **File → Keluar** (konfirmasi YesNo), **Master → Statistik Kategori**,
+**Laporan → Harian / Bulanan**, **Bantuan → Panduan Penggunaan**, **Bantuan → Tentang Aplikasi**.
 
 ---
 
-## 8. Screenshot
+## 8. Screenshots
 
-Folder `Docs/screenshots/` sengaja dikosongkan dan **diisi manual** oleh praktikan, karena screenshot
-harus diambil dari mesin dan resolusi presenter. Nama file yang diharapkan:
+> ⚠️ Empat gambar yang sudah ada di repo adalah hasil tangkapan **sebelum** redesign sidebar.
+> Ganti seluruhnya dengan tangkapan dari build terbaru (menu sidebar, bukan tab).
+> Ambillah gambar dari mesin presenter lalu samakan nama filenya dengan tabel di bawah.
+> Folder `Docs/screenshots/` sudah masuk whitelist `.gitignore`, jadi tinggal `git add`.
 
-| File | Isi |
+<p align="center">
+  <img src="screenshots/FormSplash.png" alt="FormSplash" width="420">
+  <img src="screenshots/FormMain_Dashboard.png" alt="Dashboard dengan sidebar" width="720">
+</p>
+
+<p align="center">
+  <img src="screenshots/FormTransaksi.png" alt="Halaman Transaksi" width="720">
+  <img src="screenshots/FormMasterBarang.png" alt="Halaman Master Barang" width="720">
+</p>
+
+| File | Isi yang harus ditangkap |
 | --- | --- |
-| `01_splash.png` | FormSplash saat loading |
-| `02_main_dashboard.png` | FormMain tab Dashboard (statistik SKU/serial) |
-| `03_master_barang.png` | FormMasterBarang (CRUD + daftar serial) |
-| `04_transaksi.png` | FormTransaksi dengan keranjang terisi |
-| `05_pilih_serial.png` | Dialog FormPilihSerial |
-| `06_pembayaran.png` | Dialog FormPembayaran (kembalian) |
-| `07_struk.png` | FormStruk |
-| `08_riwayat.png` | FormRiwayat dengan hasil filter |
-| `09_about.png` | FormAbout (identitas kelompok) |
+| `FormSplash.png` | FormSplash saat loading |
+| `FormMain_Dashboard.png` | FormMain halaman **Dashboard**: sidebar biru, tombol aktif oranye, header putih + jam + logo UNSIA |
+| `FormTransaksi.png` | Halaman **Transaksi** (`UcTransaksi`) dengan keranjang terisi |
+| `FormMasterBarang.png` | Halaman **Master Barang** (`UcMasterBarang`): CRUD + daftar nomor seri |
+| `UcRiwayat.png` | Halaman **Riwayat** dengan hasil filter tanggal *(isi manual)* |
+| `FormPilihSerial.png` | Dialog `FormPilihSerial` *(isi manual)* |
+| `FormPembayaran.png` | Dialog `FormPembayaran` (kembalian) *(isi manual)* |
+| `FormStruk.png` | `FormStruk` *(isi manual)* |
+| `FormAbout.png` | `FormAbout` (identitas kelompok) *(isi manual)* |
 
-Setelah diisi, tambahkan ke Git dengan `git add Docs/screenshots/` lalu commit.
+<!--
+Placeholder gambar tambahan, buka komentar setelah file ada:
+<img src="screenshots/UcRiwayat.png" alt="Riwayat" width="720">
+<img src="screenshots/FormPilihSerial.png" alt="Pilih Serial" width="420">
+<img src="screenshots/FormPembayaran.png" alt="Pembayaran" width="420">
+<img src="screenshots/FormStruk.png" alt="Struk" width="360">
+<img src="screenshots/FormAbout.png" alt="Tentang" width="480">
+-->
 
 ---
 
-## 9. Asumsi & Keterbatasan
+## 9. Hasil Pengujian Manual
+
+| # | Skenario | Hasil |
+| --- | --- | --- |
+| 1 | Aplikasi start dari `FormSplash` lalu auto-transition ke `FormMain` | ✅ Berhasil |
+| 2 | Sidebar: tombol aktif berubah `#FF6F00`, tombol lain kembali ke warna sidebar | ✅ Berhasil |
+| 3 | Header: judul halaman berubah sesuai nav, jam realtime format Indonesia | ✅ Berhasil |
+| 4 | Dashboard: ringkasan 65 SKU / 119 unit / indikator `ProgressBar` | ✅ Sesuai data JSON |
+| 5 | Double-click produk → `FormPilihSerial` menampilkan serial unik | ✅ Berhasil |
+| 6 | Keranjang: subtotal Rp 8.500.000, PPN 11% = Rp 935.000, total Rp 9.435.000 | ✅ Perhitungan benar |
+| 7 | `FormPembayaran`: kembalian, validasi nominal kurang, uang pas | ✅ Berhasil |
+| 8 | `FormStruk`: tanggal Indonesia + jam (titik dua benar) + status garansi | ✅ `Kamis, 11 Desember 2026 00:47:27` |
+| 9 | Setelah transaksi, halaman **Riwayat** langsung menampilkan nota baru | ✅ `Menampilkan 1 transaksi` |
+| 10 | Pindah halaman lalu kembali: isi keranjang dan hasil filter tidak hilang | ✅ View hanya dilepas, tidak dibuang |
+| 11 | `FormAbout`: identitas kampus, dosen, 3 anggota kelompok | ✅ Lengkap |
+| 12 | Keluar aplikasi dengan konfirmasi `YesNo` | ✅ Berhasil |
+| 13 | `dotnet build SpecPOS.sln` | ✅ 0 Warning, 0 Error |
+| 14 | Cetak struk tanpa printer | ⚠️ MessageBox Warning (sesuai ekspektasi) |
+
+---
+
+## 10. Asumsi & Keterbatasan
 
 1. **Target framework `net10.0-windows`.** Spesifikasi menyebut .NET 8, namun di mesin pengembang
    **tidak terpasang .NET 8 SDK/runtime** (terpasang: SDK 10.0.400 & 11.0.100, WindowsDesktop 10.x & 11.0.0).
@@ -232,36 +327,21 @@ Setelah diisi, tambahkan ke Git dengan `git add Docs/screenshots/` lalu commit.
    `<TargetFramework>` menjadi `net8.0-windows` selama .NET 8 SDK dipasang.
 2. **Build diverifikasi dengan `dotnet build`**, bukan dari dalam Visual Studio. Hasil:
    **0 Warning(s), 0 Error(s)**.
-3. **Riwayat transaksi bersifat in-memory** (`FormTransaksi.RiwayatTransaksi`). Data transaksi hilang
+3. **Riwayat transaksi bersifat in-memory** (`UcTransaksi.RiwayatTransaksi`). Data transaksi hilang
    saat aplikasi ditutup; hanya perubahan stok/serial yang ditulis kembali ke JSON. Ini disengaja agar
    tidak ada file database kedua di luar struktur folder yang diwajibkan.
 4. **Cetak struk butuh printer.** Pada mesin pengujian tidak ada printer terpasang, sehingga tombol
    **Cetak Struk** menampilkan `MessageBox` Warning dan struk tetap dapat dibaca/disalin manual.
 5. **Ukuran file `.Designer.cs`** melebihi batas gaya 400 baris karena seluruh layout dibuat manual
-   (bukan hasil wizard Visual Studio). File logika `FormMasterBarang.cs` (463 baris) dan
-   `FormTransaksi.cs` (420 baris) juga sedikit melebihi batas; keduanya tidak dipecah karena struktur
-   folder `Forms/` sudah dibakukan (1 form = 1 `.cs` + 1 `.Designer.cs` + 1 `.resx`).
-6. **Tidak ada database server, API online, cloud, atau model AI** sesuai batasan tugas.
-7. **Tidak ada paket NuGet tambahan**; hanya `System.Text.Json` bawaan SDK.
-
----
-
-## 10. Hasil Pengujian Manual
-
-| # | Skenario | Hasil |
-| --- | --- | --- |
-| 1 | Aplikasi start dari `FormSplash` lalu auto-transition ke `FormMain` | ✅ Berhasil |
-| 2 | Dashboard: ringkasan 65 SKU / 119 unit / indikator `ProgressBar` | ✅ Sesuai data JSON |
-| 3 | Double-click produk → `FormPilihSerial` menampilkan serial unik | ✅ Berhasil |
-| 4 | Keranjang: subtotal Rp 8.500.000, PPN 11% = Rp 935.000, total Rp 9.435.000 | ✅ Perhitungan benar |
-| 5 | `FormPembayaran`: kembalian, validasi nominal kurang, uang pas | ✅ Berhasil |
-| 6 | `FormStruk`: tanggal Indonesia + jam (titik dua benar) + status garansi | ✅ `Kamis, 11 Desember 2026 00:47:27` |
-| 7 | Setelah transaksi, tab **Riwayat** langsung menampilkan nota baru | ✅ `Menampilkan 1 transaksi` |
-| 8 | `FormAbout`: identitas kampus, dosen, 3 anggota kelompok | ✅ Lengkap |
-| 9 | Clock realtime (Timer 1 detik) di seluruh form | ✅ Format `HH:mm:ss` |
-| 10 | Keluar aplikasi dengan konfirmasi `YesNo` | ✅ Berhasil |
-| 11 | `dotnet build SpecPOS.sln` | ✅ 0 Warning, 0 Error |
-| 12 | Cetak struk tanpa printer | ⚠️ MessageBox Warning (sesuai ekspektasi) |
+   (bukan hasil wizard Visual Studio). File logika `UcMasterBarang.cs` dan `UcTransaksi.cs` juga
+   sedikit melebihi batas; keduanya tidak dipecah karena struktur folder `Forms/` sudah dibakukan
+   (1 halaman = 1 `.cs` + 1 `.Designer.cs`).
+6. **Screenshot dibuat manual oleh praktikan.** Tidak ada skrip otomatis (`.ps1`) yang dipakai,
+   sesuai batasan tugas; karena itu gambar di `Docs/screenshots/` perlu diperbarui setelah redesign.
+7. **Emoji pada tombol nav** (`📊 🛒 📦 📜`) dirender WinForms dengan fallback font Segoe UI Emoji
+   (mono-color), bukan emoji berwarna seperti di browser.
+8. **Tidak ada database server, API online, cloud, atau model AI** sesuai batasan tugas.
+9. **Tidak ada paket NuGet tambahan**; hanya `System.Text.Json` bawaan SDK.
 
 ---
 
@@ -269,7 +349,9 @@ Setelah diisi, tambahkan ke Git dengan `git add Docs/screenshots/` lalu commit.
 
 - Remote: `https://github.com/ramaekayudha/UTS_PemVis` (private)
 - Branch: `main`
-- `.gitignore` **tidak diubah** — artefak build (`bin/`, `obj/`, `.vs/`, `*.user`) tidak ikut ter-commit.
+- `.gitignore` memakai pola **whitelist**: seluruh isi repo diabaikan kecuali
+  `SpecPOS.sln`, folder `SpecPOS/` (kode + aset), dan folder `Docs/` (README, PETA_KRITERIA, screenshots).
+  Artefak build (`bin/`, `obj/`, `.vs/`, `*.user`) **tidak ter-commit** — diverifikasi dengan `git ls-files`.
 
 ---
 

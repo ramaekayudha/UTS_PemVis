@@ -3,24 +3,23 @@ using SpecPOS.Models;
 
 namespace SpecPOS.Forms;
 
-// Riwayat penjualan diambil dari daftar in-memory FormTransaksi (Kriteria 7).
-public partial class FormRiwayat : Form
+// Riwayat penjualan diambil dari daftar in-memory UcTransaksi (Kriteria 7).
+public partial class UcRiwayat : UserControl
 {
-    public FormRiwayat()
+    public UcRiwayat()
     {
         InitializeComponent();
+        DoubleBuffered = true;
     }
 
     // Load: set rentang tanggal default (mulai awal bulan) lalu isi grid.
-    private void FormRiwayat_Load(object sender, EventArgs e)
+    private void UcRiwayat_Load(object sender, EventArgs e)
     {
-        picLogo.Image = DataManager.LoadAssetImage("logo_unsia.png");
+        ThemeHelper.Warnai(this);
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";
 
         dtpDari.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
         dtpSampai.Value = DateTime.Now;
-        tmrJam.Start();
-        lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");
         MuatRiwayat();
     }
 
@@ -48,7 +47,7 @@ public partial class FormRiwayat : Form
         decimal omzet = 0m;
         int unit = 0;
 
-        foreach (Transaksi t in FormTransaksi.RiwayatTransaksi)
+        foreach (Transaksi t in UcTransaksi.RiwayatTransaksi)
         {
             if (t.Tanggal < awal || t.Tanggal > akhir) continue;
             if (chkSukses.Checked && t.Status != StatusTransaksi.Sukses) continue;
@@ -98,7 +97,7 @@ public partial class FormRiwayat : Form
     private void btnRefresh_Click(object sender, EventArgs e)
     {
         MuatRiwayat();
-        MessageBox.Show("Data riwayat dimuat ulang (" + FormTransaksi.RiwayatTransaksi.Count
+        MessageBox.Show("Data riwayat dimuat ulang (" + UcTransaksi.RiwayatTransaksi.Count
             + " transaksi tersimpan di memori aplikasi).",
             "Refresh", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
@@ -109,7 +108,7 @@ public partial class FormRiwayat : Form
         MuatRiwayat();
     }
 
-    // DateTimePicker awal berubah: terapkan rentang cepat hari ini.
+    // DateTimePicker awal berubah: sinkronkan bila melewati tanggal akhir.
     private void dtpDari_ValueChanged(object sender, EventArgs e)
     {
         if (dtpDari.Value.Date > dtpSampai.Value.Date) dtpSampai.Value = dtpDari.Value;
@@ -169,11 +168,5 @@ public partial class FormRiwayat : Form
             MessageBox.Show("Gagal menyalin: " + ex.Message,
                 "Salin nomor", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
-    }
-
-    // Timer 1 detik: jam realtime pada header.
-    private void tmrJam_Tick(object sender, EventArgs e)
-    {
-        lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");
     }
 }

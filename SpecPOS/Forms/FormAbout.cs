@@ -1,3 +1,4 @@
+using SpecPOS.Helpers;
 using SpecPOS.Models;
 
 namespace SpecPOS.Forms;
@@ -8,14 +9,17 @@ public partial class FormAbout : Form
     public FormAbout()
     {
         InitializeComponent();
+        DoubleBuffered = true;
     }
 
-    // Load: pasang logo, versi aplikasi, dan daftar anggota kelompok.
+    // Load: pasang tema hero, logo aplikasi, versi aplikasi, dan daftar anggota kelompok.
     private void FormAbout_Load(object sender, EventArgs e)
     {
-        picLogoHeader.Image = DataManager.LoadAssetImage("logo_unsia.png");
-        picLogoUnsia.Image = DataManager.LoadAssetImage("logo_unsia.png");
+        ThemeHelper.PasangIkon(this);
+        ThemeHelper.PasangHeader(pnlHeader, picLogoHeader, lblInstitusi, lblJudul, lblJam);
         picLogo.Image = DataManager.LoadAssetImage("logo.png");
+        picLogoUnsia.Image = DataManager.LoadAssetImage("logo_unsia.png");
+        ThemeHelper.Warnai(this);
 
         lblVersi.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI;
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";

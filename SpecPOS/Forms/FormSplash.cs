@@ -1,3 +1,4 @@
+using SpecPOS.Helpers;
 using SpecPOS.Models;
 
 namespace SpecPOS.Forms;
@@ -11,14 +12,17 @@ public partial class FormSplash : Form
     public FormSplash()
     {
         InitializeComponent();
+        DoubleBuffered = true;
     }
 
-    // Load: pasang logo dan teks versi dari konstanta aplikasi.
+    // Load: pasang ikon jendela, logo, dan teks versi dari konstanta aplikasi.
     private void FormSplash_Load(object sender, EventArgs e)
     {
+        ThemeHelper.PasangIkon(this);
         picLogoUnsia.Image = DataManager.LoadAssetImage("logo_unsia.png");
         picLogo.Image = DataManager.LoadAssetImage("logo.png");
         lblJudul.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI;
+        ThemeHelper.Warnai(this);
         tmrSplash.Start();
     }
 
