@@ -352,9 +352,9 @@ partial class FormMain
         // picUnsia
         //
         this.picUnsia.Anchor = System.Windows.Forms.AnchorStyles.None;
-        this.picUnsia.Margin = new System.Windows.Forms.Padding(0, 0, 8, 0);
+        this.picUnsia.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
         this.picUnsia.Name = "picUnsia";
-        this.picUnsia.Size = new System.Drawing.Size(35, 35);
+        this.picUnsia.Size = new System.Drawing.Size(45, 45);
         this.picUnsia.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
         this.picUnsia.TabStop = false;
         //
@@ -364,6 +364,8 @@ partial class FormMain
         this.lblInstitusi.AutoSize = true;
         this.lblInstitusi.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
         this.lblInstitusi.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
+        this.lblInstitusi.Margin = new System.Windows.Forms.Padding(0);
+        this.lblInstitusi.MaximumSize = new System.Drawing.Size(0, 45);
         this.lblInstitusi.Name = "lblInstitusi";
         this.lblInstitusi.Text = "UNIVERSITAS SIBER ASIA";
         //

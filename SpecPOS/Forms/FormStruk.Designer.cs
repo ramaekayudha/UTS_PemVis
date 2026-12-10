@@ -59,7 +59,7 @@ partial class FormStruk
         this.pnlHeader.Controls.Add(this.lblJam);
         this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
         this.pnlHeader.Name = "pnlHeader";
-        this.pnlHeader.Size = new System.Drawing.Size(520, 52);
+        this.pnlHeader.Size = new System.Drawing.Size(520, 76);
         //
         // picLogo
         //
@@ -170,7 +170,7 @@ partial class FormStruk
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
-        this.ClientSize = new System.Drawing.Size(520, 642);
+        this.ClientSize = new System.Drawing.Size(520, 654);
         this.Controls.Add(this.pnlIsi);
         this.Controls.Add(this.pnlTombol);
         this.Controls.Add(this.lblFooter);

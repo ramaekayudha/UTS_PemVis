@@ -64,7 +64,7 @@ partial class FormPilihSerial
         this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
         this.pnlHeader.Location = new System.Drawing.Point(0, 0);
         this.pnlHeader.Name = "pnlHeader";
-        this.pnlHeader.Size = new System.Drawing.Size(484, 52);
+        this.pnlHeader.Size = new System.Drawing.Size(484, 76);
         //
         // picLogo
         //
@@ -220,7 +220,7 @@ partial class FormPilihSerial
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
-        this.ClientSize = new System.Drawing.Size(484, 474);
+        this.ClientSize = new System.Drawing.Size(484, 486);
         this.Controls.Add(this.pnlIsi);
         this.Controls.Add(this.pnlTombol);
         this.Controls.Add(this.lblFooter);

@@ -6,7 +6,7 @@ partial class UcMasterBarang
 
     private System.Windows.Forms.Label lblFooter;
     private System.Windows.Forms.SplitContainer splitMaster;
-    private System.Windows.Forms.TableLayoutPanel tlpKiri;
+    private System.Windows.Forms.FlowLayoutPanel flpKiri;
     private System.Windows.Forms.GroupBox grpData;
     private System.Windows.Forms.TableLayoutPanel tlpData;
     private System.Windows.Forms.Label lblKode;
@@ -66,7 +66,7 @@ partial class UcMasterBarang
     private void InitializeComponent()
     {
         this.splitMaster = new System.Windows.Forms.SplitContainer();
-        this.tlpKiri = new System.Windows.Forms.TableLayoutPanel();
+        this.flpKiri = new System.Windows.Forms.FlowLayoutPanel();
         this.grpData = new System.Windows.Forms.GroupBox();
         this.tlpData = new System.Windows.Forms.TableLayoutPanel();
         this.lblKode = new System.Windows.Forms.Label();
@@ -121,7 +121,7 @@ partial class UcMasterBarang
         this.splitMaster.Panel1.SuspendLayout();
         this.splitMaster.Panel2.SuspendLayout();
         this.splitMaster.SuspendLayout();
-        this.tlpKiri.SuspendLayout();
+        this.flpKiri.SuspendLayout();
         this.grpData.SuspendLayout();
         this.tlpData.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.numHarga)).BeginInit();
@@ -315,9 +315,12 @@ partial class UcMasterBarang
         // grpData
         //
         this.grpData.Controls.Add(this.tlpData);
-        this.grpData.Dock = System.Windows.Forms.DockStyle.Fill;
+        // FlowLayoutPanel tidak mendukung Anchor Right; lebar grup dipakai tetap 330 px.
+        this.grpData.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
+        this.grpData.Margin = new System.Windows.Forms.Padding(0, 0, 0, 15);
         this.grpData.Name = "grpData";
-        this.grpData.Padding = new System.Windows.Forms.Padding(12, 4, 12, 10);
+        this.grpData.Padding = new System.Windows.Forms.Padding(16, 6, 16, 14);
+        this.grpData.Size = new System.Drawing.Size(330, 336);
         this.grpData.TabIndex = 0;
         this.grpData.TabStop = false;
         this.grpData.Text = "Data Barang";
@@ -334,16 +337,18 @@ partial class UcMasterBarang
         this.tlpSerial.Dock = System.Windows.Forms.DockStyle.Fill;
         this.tlpSerial.Name = "tlpSerial";
         this.tlpSerial.RowCount = 3;
-        this.tlpSerial.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 32F));
+        // Baris 0 dan 2 harus menampung tinggi kontrol + margin, tidak hanya tinggi kontrol.
+        this.tlpSerial.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 40F));
         this.tlpSerial.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-        this.tlpSerial.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
+        // Hapus SN dan checkbox sinkron melebar setelah penskalaan DPI, jadi butuh dua baris.
+        this.tlpSerial.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 76F));
         this.tlpSerial.SetColumnSpan(this.lstSerial, 2);
         this.tlpSerial.SetColumnSpan(this.flpSerial, 2);
         //
         // txtSerial
         //
         this.txtSerial.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.txtSerial.Margin = new System.Windows.Forms.Padding(0, 4, 8, 4);
+        this.txtSerial.Margin = new System.Windows.Forms.Padding(0, 5, 8, 5);
         this.txtSerial.MaxLength = 24;
         this.txtSerial.Name = "txtSerial";
         this.txtSerial.TabIndex = 0;
@@ -351,6 +356,7 @@ partial class UcMasterBarang
         // btnTambahSerial
         //
         this.btnTambahSerial.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.btnTambahSerial.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.btnTambahSerial.Name = "btnTambahSerial";
         this.btnTambahSerial.Size = new System.Drawing.Size(140, 28);
         this.btnTambahSerial.Text = "Tambah SN";
@@ -374,7 +380,7 @@ partial class UcMasterBarang
         this.flpSerial.Controls.Add(this.chkSinkron);
         this.flpSerial.Dock = System.Windows.Forms.DockStyle.Fill;
         this.flpSerial.Name = "flpSerial";
-        this.flpSerial.WrapContents = false;
+        this.flpSerial.WrapContents = true;
         //
         // btnHapusSerial
         //
@@ -399,10 +405,12 @@ partial class UcMasterBarang
         //
         // grpSerial
         //
+        this.grpSerial.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
         this.grpSerial.Controls.Add(this.tlpSerial);
-        this.grpSerial.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.grpSerial.Margin = new System.Windows.Forms.Padding(0, 0, 0, 15);
         this.grpSerial.Name = "grpSerial";
-        this.grpSerial.Padding = new System.Windows.Forms.Padding(12, 4, 12, 10);
+        this.grpSerial.Padding = new System.Windows.Forms.Padding(16, 6, 16, 14);
+        this.grpSerial.Size = new System.Drawing.Size(330, 252);
         this.grpSerial.TabIndex = 1;
         this.grpSerial.TabStop = false;
         this.grpSerial.Text = "Manajemen Nomor Seri";
@@ -486,45 +494,44 @@ partial class UcMasterBarang
         // btnBatal
         //
         this.btnBatal.Name = "btnBatal";
-        this.btnBatal.Size = new System.Drawing.Size(110, 30);
+        // "Batal / Baru" terpotong pada penskalaan DPI > 100%, jadi lebar dinaikkan.
+        this.btnBatal.Size = new System.Drawing.Size(132, 30);
         this.btnBatal.Text = "Batal / Baru";
         this.btnBatal.UseVisualStyleBackColor = true;
         this.btnBatal.Click += new System.EventHandler(this.btnBatal_Click);
         //
         // grpAksi
         //
+        this.grpAksi.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left;
         this.grpAksi.Controls.Add(this.tlpAksi);
-        this.grpAksi.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.grpAksi.Margin = new System.Windows.Forms.Padding(0, 0, 0, 15);
         this.grpAksi.Name = "grpAksi";
-        this.grpAksi.Padding = new System.Windows.Forms.Padding(12, 4, 12, 10);
+        this.grpAksi.Padding = new System.Windows.Forms.Padding(16, 6, 16, 14);
+        this.grpAksi.Size = new System.Drawing.Size(330, 152);
         this.grpAksi.TabIndex = 2;
         this.grpAksi.TabStop = false;
         this.grpAksi.Text = "Aksi";
         //
-        // tlpKiri
+        // flpKiri — kolom input digerakkan TopDown supaya tidak ada ruang kosong di bawah
         //
-        this.tlpKiri.ColumnCount = 1;
-        this.tlpKiri.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-        this.tlpKiri.Controls.Add(this.grpData, 0, 0);
-        this.tlpKiri.Controls.Add(this.grpSerial, 0, 1);
-        this.tlpKiri.Controls.Add(this.grpAksi, 0, 2);
-        this.tlpKiri.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.tlpKiri.MinimumSize = new System.Drawing.Size(0, 664);
-        this.tlpKiri.Name = "tlpKiri";
-        this.tlpKiri.Padding = new System.Windows.Forms.Padding(10, 8, 10, 10);
-        this.tlpKiri.RowCount = 3;
-        this.tlpKiri.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 336F));
-        this.tlpKiri.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 180F));
-        this.tlpKiri.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.flpKiri.AutoScroll = true;
+        this.flpKiri.Controls.Add(this.grpData);
+        this.flpKiri.Controls.Add(this.grpSerial);
+        this.flpKiri.Controls.Add(this.grpAksi);
+        this.flpKiri.Dock = System.Windows.Forms.DockStyle.Left;
+        this.flpKiri.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+        this.flpKiri.Name = "flpKiri";
+        this.flpKiri.Padding = new System.Windows.Forms.Padding(10, 8, 4, 10);
+        this.flpKiri.Size = new System.Drawing.Size(350, 700);
+        this.flpKiri.WrapContents = false;
         //
         // splitMaster
         //
         this.splitMaster.Dock = System.Windows.Forms.DockStyle.Fill;
         this.splitMaster.FixedPanel = System.Windows.Forms.FixedPanel.Panel1;
         this.splitMaster.Name = "splitMaster";
-        this.splitMaster.Panel1.AutoScroll = true;
-        this.splitMaster.Panel1.Controls.Add(this.tlpKiri);
-        this.splitMaster.Panel1MinSize = 400;
+        this.splitMaster.Panel1.Controls.Add(this.flpKiri);
+        this.splitMaster.Panel1MinSize = 366;
         //
         // splitMaster.Panel2
         //
@@ -532,7 +539,7 @@ partial class UcMasterBarang
         this.splitMaster.Panel2.Controls.Add(this.pnlInfo);
         this.splitMaster.Panel2MinSize = 400;
         this.splitMaster.Size = new System.Drawing.Size(1140, 700);
-        this.splitMaster.SplitterDistance = 428;
+        this.splitMaster.SplitterDistance = 372;
         //
         // pnlInfo
         //
@@ -668,7 +675,7 @@ partial class UcMasterBarang
         this.flpAksi.ResumeLayout(false);
         this.pnlInfo.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)(this.dgvBarang)).EndInit();
-        this.tlpKiri.ResumeLayout(false);
+        this.flpKiri.ResumeLayout(false);
         this.splitMaster.Panel1.ResumeLayout(false);
         this.splitMaster.Panel2.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)(this.splitMaster)).EndInit();

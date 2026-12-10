@@ -66,9 +66,10 @@ partial class UcRiwayat
         this.tlpFilter.BackColor = System.Drawing.Color.White;
         this.tlpFilter.ColumnCount = 8;
         this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
-        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 132F));
+        // Kolom Absolute membatasi lebar picker, jadi harus lebih lebar dari "dd-MM-yyyy" + tombol dropdown.
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 152F));
         this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
-        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 132F));
+        this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 152F));
         this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpFilter.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
@@ -102,7 +103,8 @@ partial class UcRiwayat
         this.dtpDari.CustomFormat = "dd-MM-yyyy";
         this.dtpDari.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
         this.dtpDari.Name = "dtpDari";
-        this.dtpDari.Size = new System.Drawing.Size(128, 25);
+        // 128 px memotong digit terakhir "dd-MM-yyyy" pada penskalaan DPI di atas 100%.
+        this.dtpDari.Size = new System.Drawing.Size(150, 25);
         this.dtpDari.ValueChanged += new System.EventHandler(this.dtpDari_ValueChanged);
         //
         // lblSampai
@@ -119,7 +121,7 @@ partial class UcRiwayat
         this.dtpSampai.CustomFormat = "dd-MM-yyyy";
         this.dtpSampai.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
         this.dtpSampai.Name = "dtpSampai";
-        this.dtpSampai.Size = new System.Drawing.Size(128, 25);
+        this.dtpSampai.Size = new System.Drawing.Size(150, 25);
         this.dtpSampai.ValueChanged += new System.EventHandler(this.dtpSampai_ValueChanged);
         //
         // btnFilter

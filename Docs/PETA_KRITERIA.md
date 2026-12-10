@@ -36,9 +36,9 @@ Semua referensi format `file:baris` merujuk pada file di folder `SpecPOS/`.
 | `CheckBox` | MasterBarang, Riwayat, Transaksi | `chkSinkron` — `Forms/UcMasterBarang.Designer.cs:97` |
 | `NumericUpDown` | MasterBarang, Pembayaran, Transaksi | `numStok` — `Forms/UcMasterBarang.Designer.cs:83` |
 | `MaskedTextBox` | Pembayaran | `mtbReferensi` — `Forms/FormPembayaran.Designer.cs:58` |
-| `DataGridView` | About, MasterBarang, Riwayat, Transaksi | `dgvBarang` — `Forms/UcMasterBarang.Designer.cs:110`, `dgvKeranjang` — `Forms/UcTransaksi.Designer.cs:75`, `dgvRiwayat` — `Forms/UcRiwayat.Designer.cs:47` |
-| `PictureBox` | Main, Dashboard, Splash, About | `picUnsia` — `Forms/FormMain.Designer.cs:88`, `picLogoDash` — `Forms/UcDashboard.Designer.cs:77` |
-| `ProgressBar` | Dashboard, Splash | `prgSku`, `prgSerial` — `Forms/UcDashboard.Designer.cs:74`, `prgLoad` — `Forms/FormSplash.Designer.cs:31` |
+| `DataGridView` | About, MasterBarang, Riwayat, Transaksi | `dgvBarang` — `Forms/UcMasterBarang.Designer.cs:110`, `dgvKeranjang` — `Forms/UcTransaksi.Designer.cs:77`, `dgvRiwayat` — `Forms/UcRiwayat.Designer.cs:47` |
+| `PictureBox` | Main, Splash, About, dialog | `picUnsia` — `Forms/FormMain.Designer.cs:88`, `picLogo` — `Forms/FormSplash.Designer.cs:26` |
+| `ProgressBar` | Dashboard, Splash | `prgSku`, `prgSerial` — `Forms/UcDashboard.Designer.cs:77`, `prgLoad` — `Forms/FormSplash.Designer.cs:31` |
 | `Timer` | Main, About, Splash, dialog | `tmrJam` (clock realtime) — `Forms/FormMain.Designer.cs:95`, `tmrSplash` — `Forms/FormSplash.cs:30` |
 | `DateTimePicker` | Riwayat | `dtpDari`, `dtpSampai` — `Forms/UcRiwayat.Designer.cs:40` |
 | `ListBox` | MasterBarang, PilihSerial | `lstSerial` — `Forms/UcMasterBarang.Designer.cs:94`, `Forms/FormPilihSerial.Designer.cs:45` |
@@ -56,9 +56,9 @@ Kontrol tambahan di luar daftar wajib: `RichTextBox` (`Forms/FormStruk.Designer.
 | --- | --- | --- |
 | `GroupBox` | `UcDashboard.grpRingkasan`, `grpIndikator`; `UcMasterBarang.grpData`, `grpSerial`, `grpAksi`; `UcTransaksi.grpMetode`, `grpBayar`; `FormAbout.grpIdentitas`, `grpKelompok` | mengelompokkan field |
 | `Panel` | `FormMain.pnlSidebar`, `pnlHeader`, `pnlContent` — `Forms/FormMain.Designer.cs:75, 90`; `pnlIsi`, `pnlTombol` (`FormAbout`); `pnlInfo` (`UcMasterBarang`) | region layout |
-| `TableLayoutPanel` | `FormMain.tlpSidebar` — `Forms/FormMain.Designer.cs:76`; `UcDashboard.tlpDash`, `tlpRingkasan`, `tlpIndikator` — `Forms/UcDashboard.Designer.cs:48, 52`; `UcRiwayat.tlpFilter` — `Forms/UcRiwayat.Designer.cs:38`; `UcTransaksi.tlpBayar` — `Forms/UcTransaksi.Designer.cs:94`; `UcMasterBarang.tlpData` — `Forms/UcMasterBarang.Designer.cs:71` | pengganti koordinat X/Y: kolom/baris otomatis, anti tumpang-tindih |
-| `SplitContainer` | `UcMasterBarang.splitMaster` — `Forms/UcMasterBarang.Designer.cs:68`; `UcTransaksi.splitTerjual` — `Forms/UcTransaksi.Designer.cs:62` | pemecah daftar ↔ detail |
-| `FlowLayoutPanel` | `FormMain.flpHeader` — `Forms/FormMain.Designer.cs:86`; `UcTransaksi.flpMetode`, `flpAksiBayar` — `Forms/UcTransaksi.Designer.cs:87, 103`; `UcMasterBarang.flpAksi` — `Forms/UcMasterBarang.Designer.cs:102` | baris tombol/field yang wrap otomatis |
+| `TableLayoutPanel` | `FormMain.tlpSidebar` — `Forms/FormMain.Designer.cs:76`; `UcDashboard.tlpDash`, `tlpRingkasan`, `tlpIndikator` — `Forms/UcDashboard.Designer.cs:50, 54, 75`; `UcRiwayat.tlpFilter` — `Forms/UcRiwayat.Designer.cs:38`; `UcTransaksi.tlpBayar` — `Forms/UcTransaksi.Designer.cs:98`; `UcMasterBarang.tlpData`, `tlpSerial`, `tlpAksi` — `Forms/UcMasterBarang.Designer.cs:71, 91, 99` | pengganti koordinat X/Y: kolom/baris otomatis, anti tumpang-tindih |
+| `SplitContainer` | `UcMasterBarang.splitMaster` — `Forms/UcMasterBarang.Designer.cs:68`; `UcTransaksi.splitTerjual` — `Forms/UcTransaksi.Designer.cs:64` | pemecah daftar ↔ detail |
+| `FlowLayoutPanel` | `FormMain.flpHeader` — `Forms/FormMain.Designer.cs:86`; `UcTransaksi.flpAksiKeranjang`, `flpMetode`, `flpAksiBayar` — `Forms/UcTransaksi.Designer.cs:87, 91, 107`; `UcMasterBarang.flpKiri`, `flpSerial`, `flpAksi` — `Forms/UcMasterBarang.Designer.cs:69, 95, 102` | baris tombol/field yang wrap otomatis |
 
 Navigasi antar halaman tidak lagi memakai `TabControl`, melainkan satu method pada `FormMain`:
 

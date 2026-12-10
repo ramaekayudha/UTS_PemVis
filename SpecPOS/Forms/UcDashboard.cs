@@ -19,7 +19,6 @@ public partial class UcDashboard : UserControl
     private void UcDashboard_Load(object sender, EventArgs e)
     {
         ThemeHelper.Warnai(this);
-        picLogoDash.Image = DataManager.LoadAssetImage("logo.png");
         MuatDashboard();
     }
 
@@ -65,14 +64,27 @@ public partial class UcDashboard : UserControl
         lblValMenipis.ForeColor = menipis > 0 ? ThemeHelper.Aksen : ThemeHelper.Teks;
         lblValHabis.ForeColor = habis > 0 ? ThemeHelper.Aksen : ThemeHelper.Teks;
 
-        lblJudulSku.Text = "SKU dengan stok tersedia: " + tersedia.ToString() + " dari " + sku.ToString();
-        lblJudulSerial.Text = "Stok sinkron dengan nomor seri: " + sinkron.ToString() + " dari " + sku.ToString();
-        prgSku.Maximum = Math.Max(sku, 1);
-        prgSku.Value = Math.Min(tersedia, prgSku.Maximum);
-        prgSerial.Maximum = Math.Max(sku, 1);
-        prgSerial.Value = Math.Min(sinkron, prgSerial.Maximum);
+        int persenSku = Persen(tersedia, sku);
+        int persenSerial = Persen(sinkron, sku);
+
+        lblJudulSku.Text = "SKU dengan stok tersedia: " + tersedia.ToString("N0", CULTURE_ID)
+            + " dari " + sku.ToString("N0", CULTURE_ID);
+        lblJudulSerial.Text = "Stok sinkron dengan nomor seri: " + sinkron.ToString("N0", CULTURE_ID)
+            + " dari " + sku.ToString("N0", CULTURE_ID);
+        prgSku.Value = persenSku;
+        prgSerial.Value = persenSerial;
+        lblPersenSku.Text = persenSku.ToString("N0", CULTURE_ID) + "%";
+        lblPersenSerial.Text = persenSerial.ToString("N0", CULTURE_ID) + "%";
 
         lblCatatan.Text = "PPN " + ((int)(DataManager.PPN * 100)).ToString() + "% | diskon maksimal "
             + ((int)(DataManager.DISKON_MAKS * 100)).ToString() + "% | " + DataManager.ALAMAT_TOKO;
+    }
+
+    // Konversi jumlah menjadi persen 0..100 agar ProgressBar selalu Maximum = 100.
+    private static int Persen(int bagian, int total)
+    {
+        if (total <= 0) return 0;
+        int hasil = (int)((bagian / (double)total) * 100.0);
+        return hasil < 0 ? 0 : (hasil > 100 ? 100 : hasil);
     }
 }

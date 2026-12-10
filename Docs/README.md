@@ -156,7 +156,7 @@ UTS_Pemograman_Visual/
 └── Docs/
     ├── README.md                  # file ini
     ├── PETA_KRITERIA.md           # pembuktian 10 kriteria UTS
-    └── screenshots/               # gambar diisi manual (lihat bagian Screenshots)
+    └── screenshots/               # diambil otomatis (lihat bagian Screenshots)
 ```
 
 ---
@@ -259,41 +259,43 @@ Menu lain: **File → Keluar** (konfirmasi YesNo), **Master → Statistik Katego
 
 ## 8. Screenshots
 
-> ⚠️ Empat gambar yang sudah ada di repo adalah hasil tangkapan **sebelum** redesign sidebar.
-> Ganti seluruhnya dengan tangkapan dari build terbaru (menu sidebar, bukan tab).
-> Ambillah gambar dari mesin presenter lalu samakan nama filenya dengan tabel di bawah.
-> Folder `Docs/screenshots/` sudah masuk whitelist `.gitignore`, jadi tinggal `git add`.
+Seluruh gambar diambil otomatis dari build terbaru (`net10.0-windows`, DPI 114%) dengan
+sebuah Console App sementara yang me-referensikan `SpecPOS.dll`, mengklik tombol sidebar,
+lalu menangkap jendela lewat `PrintWindow`. Tool tersebut tidak ikut di-commit dan data
+demo hanya hidup di memori, sehingga `Assets/data_barang.json` tidak berubah.
 
 <p align="center">
   <img src="screenshots/FormSplash.png" alt="FormSplash" width="420">
-  <img src="screenshots/FormMain_Dashboard.png" alt="Dashboard dengan sidebar" width="720">
 </p>
 
 <p align="center">
-  <img src="screenshots/FormTransaksi.png" alt="Halaman Transaksi" width="720">
-  <img src="screenshots/FormMasterBarang.png" alt="Halaman Master Barang" width="720">
+  <img src="screenshots/FormMain_Dashboard.png" alt="Dashboard dengan sidebar" width="900"><br>
+  <b>Dashboard</b> — sidebar biru, tombol aktif oranye, header putih + jam + logo UNSIA, ringkasan tanpa ruang kosong
 </p>
 
-| File | Isi yang harus ditangkap |
-| --- | --- |
-| `FormSplash.png` | FormSplash saat loading |
-| `FormMain_Dashboard.png` | FormMain halaman **Dashboard**: sidebar biru, tombol aktif oranye, header putih + jam + logo UNSIA |
-| `FormTransaksi.png` | Halaman **Transaksi** (`UcTransaksi`) dengan keranjang terisi |
-| `FormMasterBarang.png` | Halaman **Master Barang** (`UcMasterBarang`): CRUD + daftar nomor seri |
-| `UcRiwayat.png` | Halaman **Riwayat** dengan hasil filter tanggal *(isi manual)* |
-| `FormPilihSerial.png` | Dialog `FormPilihSerial` *(isi manual)* |
-| `FormPembayaran.png` | Dialog `FormPembayaran` (kembalian) *(isi manual)* |
-| `FormStruk.png` | `FormStruk` *(isi manual)* |
-| `FormAbout.png` | `FormAbout` (identitas kelompok) *(isi manual)* |
+<p align="center">
+  <img src="screenshots/UcTransaksi.png" alt="Halaman Transaksi" width="900"><br>
+  <b>Transaksi</b> — keranjang terisi, tombol Hapus di bawah grid, ringkasan pembayaran rata kanan
+</p>
 
-<!--
-Placeholder gambar tambahan, buka komentar setelah file ada:
-<img src="screenshots/UcRiwayat.png" alt="Riwayat" width="720">
-<img src="screenshots/FormPilihSerial.png" alt="Pilih Serial" width="420">
-<img src="screenshots/FormPembayaran.png" alt="Pembayaran" width="420">
-<img src="screenshots/FormStruk.png" alt="Struk" width="360">
-<img src="screenshots/FormAbout.png" alt="Tentang" width="480">
--->
+<p align="center">
+  <img src="screenshots/UcMasterBarang.png" alt="Halaman Master Barang" width="900"><br>
+  <b>Master Barang</b> — kolom kiri `FlowLayoutPanel` (Data Barang, Nomor Seri, Aksi) dan grid hasil
+</p>
+
+<p align="center">
+  <img src="screenshots/UcRiwayat.png" alt="Halaman Riwayat" width="900"><br>
+  <b>Riwayat</b> — filter tanggal dan grid dengan `AutoSizeColumnsMode = Fill`
+</p>
+
+<table align="center">
+  <tr>
+    <td align="center"><img src="screenshots/FormPembayaran.png" alt="Pembayaran" width="280"><br><b>FormPembayaran</b></td>
+    <td align="center"><img src="screenshots/FormPilihSerial.png" alt="Pilih Serial" width="280"><br><b>FormPilihSerial</b></td>
+    <td align="center"><img src="screenshots/FormStruk.png" alt="Struk" width="260"><br><b>FormStruk</b></td>
+    <td align="center"><img src="screenshots/FormAbout.png" alt="Tentang" width="300"><br><b>FormAbout</b></td>
+  </tr>
+</table>
 
 ---
 
@@ -336,8 +338,11 @@ Placeholder gambar tambahan, buka komentar setelah file ada:
    (bukan hasil wizard Visual Studio). File logika `UcMasterBarang.cs` dan `UcTransaksi.cs` juga
    sedikit melebihi batas; keduanya tidak dipecah karena struktur folder `Forms/` sudah dibakukan
    (1 halaman = 1 `.cs` + 1 `.Designer.cs`).
-6. **Screenshot dibuat manual oleh praktikan.** Tidak ada skrip otomatis (`.ps1`) yang dipakai,
-   sesuai batasan tugas; karena itu gambar di `Docs/screenshots/` perlu diperbarui setelah redesign.
+6. **Screenshot diambil otomatis** oleh Console App sementara yang me-referensikan `SpecPOS.dll`
+   dan menangkap jendela dengan `PrintWindow` (synthetic mouse/keyboard diblokir di mesin ini,
+   jadi navigasi dilakukan lewat `Button.PerformClick()` di dalam proses). Tool beserta folder
+   `bin/obj`-nya berada di luar repo dan sudah dihapus, sehingga tidak ikut ter-commit; data demo
+   hanya dibuat di memori dan tombol **BAYAR** tidak pernah diklik saat pengambilan gambar.
 7. **Emoji pada tombol nav** (`📊 🛒 📦 📜`) dirender WinForms dengan fallback font Segoe UI Emoji
    (mono-color), bukan emoji berwarna seperti di browser.
 8. **Tidak ada database server, API online, cloud, atau model AI** sesuai batasan tugas.

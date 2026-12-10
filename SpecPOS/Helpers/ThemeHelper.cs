@@ -18,58 +18,50 @@ public static class ThemeHelper
     public static readonly Color BiruMuda = Color.FromArgb(187, 222, 251);
     public static readonly Color OranyeMuda = Color.FromArgb(255, 204, 128);
     public static readonly Color BiruSedang = Color.FromArgb(21, 101, 192);
-    public const int TINGGI_HEADER = 64;
+    public const int TINGGI_HEADER = 76;
     public const int TINGGI_STRIP = 48;
     public const string TAG_NAV = "navigasi-sidebar";
 
     private static Icon _ikonAplikasi = null;
 
     // Header utama: logo SpecPOS sebagai hero di kiri, logo UNSIA kecil di kanan.
+    // Seluruh koordinat dihitung dari lebar panel agar judul tidak pernah terpotong.
     public static void PasangHeader(Panel pnl, PictureBox picLogo, Label lblInstitusi, Label lblJudul, Label lblJam)
     {
         int lebar = pnl.Width > 200 ? pnl.Width : 640;
-        bool lega = lebar >= 560;
+        const int margin = 16;
 
         pnl.Height = TINGGI_HEADER;
         pnl.BackColor = Primer;
 
         picLogo.Image = DataManager.LoadAssetImage("logo.png");
-        picLogo.Location = new Point(12, 8);
-        picLogo.Size = new Size(48, 48);
+        picLogo.Location = new Point(margin - 2, 12);
+        picLogo.Size = new Size(52, 52);
         picLogo.SizeMode = PictureBoxSizeMode.Zoom;
         picLogo.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
-        Label hero = new Label();
-        hero.Name = "lblHero";
-        hero.Text = DataManager.NAMA_TOKO;
-        hero.Font = new Font("Segoe UI", lega ? 20F : 15.75F, FontStyle.Bold);
-        hero.ForeColor = Color.White;
-        hero.BackColor = Color.Transparent;
-        hero.UseMnemonic = false;
-        hero.TextAlign = ContentAlignment.MiddleLeft;
-        hero.Location = new Point(70, lega ? 2 : 6);
-        hero.Size = new Size(lega ? 200 : 160, 34);
-        hero.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-
-        lblJudul.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
-        lblJudul.ForeColor = OranyeMuda;
-        lblJudul.BackColor = Color.Transparent;
-        lblJudul.UseMnemonic = false;
-        lblJudul.TextAlign = ContentAlignment.MiddleLeft;
-        lblJudul.Location = new Point(72, 40);
-        lblJudul.Anchor = AnchorStyles.Top | AnchorStyles.Left;
-
+        // Logo institusi diperbesar supaya identitas kampus terlihat jelas.
         PictureBox unsia = new PictureBox();
         unsia.Name = "picLogoUnsiaHeader";
         unsia.Image = DataManager.LoadAssetImage("logo_unsia.png");
         unsia.SizeMode = PictureBoxSizeMode.Zoom;
         unsia.TabStop = false;
-        unsia.Size = new Size(32, 32);
-        unsia.Location = new Point(lebar - 40, 8);
+        unsia.Size = new Size(45, 45);
+        unsia.Location = new Point(lebar - margin - 45, 15);
         unsia.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 
         // FormMain menampilkan tanggal penuh, dialog hanya jam.
-        int blokLebar = lebar >= 900 ? 260 : (lebar >= 560 ? 190 : 175);
+        int blokLebar = lebar >= 900 ? 260 : (lebar >= 560 ? 190 : 150);
+        int blokX = unsia.Left - 10 - blokLebar;
+
+        lblJam.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+        lblJam.ForeColor = Color.White;
+        lblJam.BackColor = Color.Transparent;
+        lblJam.UseMnemonic = false;
+        lblJam.TextAlign = ContentAlignment.MiddleRight;
+        lblJam.Size = new Size(blokLebar, 22);
+        lblJam.Location = new Point(blokX, 20);
+        lblJam.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 
         lblInstitusi.Font = new Font("Segoe UI", 7F, FontStyle.Bold);
         lblInstitusi.ForeColor = BiruMuda;
@@ -77,21 +69,37 @@ public static class ThemeHelper
         lblInstitusi.UseMnemonic = false;
         lblInstitusi.AutoEllipsis = true;
         lblInstitusi.TextAlign = ContentAlignment.MiddleRight;
-        lblInstitusi.Size = new Size(blokLebar, 14);
-        lblInstitusi.Location = new Point(lebar - 8 - blokLebar, 44);
+        lblInstitusi.Size = new Size(blokLebar, 16);
+        lblInstitusi.Location = new Point(blokX, 44);
         lblInstitusi.Anchor = AnchorStyles.Top | AnchorStyles.Right;
 
-        lblJam.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-        lblJam.ForeColor = Color.White;
-        lblJam.BackColor = Color.Transparent;
-        lblJam.UseMnemonic = false;
-        lblJam.TextAlign = ContentAlignment.MiddleRight;
-        lblJam.Size = new Size(blokLebar, 20);
-        lblJam.Location = new Point(lebar - 48 - blokLebar, 12);
-        lblJam.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+        // Kolom kiri dipakai bersama merek dan judul halaman.
+        int kolomKiri = picLogo.Right + 10;
+        int lebarKolom = blokX - 10 - kolomKiri;
+        if (lebarKolom < 150) lebarKolom = 150;
 
-        int batasJudul = lblInstitusi.Left - 84;
-        lblJudul.Size = new Size(batasJudul > 120 ? batasJudul : 120, 22);
+        Label hero = new Label();
+        hero.Name = "lblHero";
+        hero.Text = DataManager.NAMA_TOKO;
+        hero.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold);
+        hero.ForeColor = Color.White;
+        hero.BackColor = Color.Transparent;
+        hero.UseMnemonic = false;
+        hero.TextAlign = ContentAlignment.MiddleCenter;
+        hero.Padding = new Padding(0, 10, 0, 10);
+        hero.Location = new Point(kolomKiri, 0);
+        hero.Size = new Size(lebarKolom, 52);
+        hero.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+
+        lblJudul.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
+        lblJudul.ForeColor = OranyeMuda;
+        lblJudul.BackColor = Color.Transparent;
+        lblJudul.UseMnemonic = false;
+        lblJudul.AutoEllipsis = true;
+        lblJudul.TextAlign = ContentAlignment.MiddleLeft;
+        lblJudul.Location = new Point(kolomKiri + 2, 52);
+        lblJudul.Size = new Size(lebarKolom - 2, 22);
+        lblJudul.Anchor = AnchorStyles.Top | AnchorStyles.Left;
 
         Panel garis = new Panel();
         garis.Name = "pnlGarisHeader";

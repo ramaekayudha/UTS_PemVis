@@ -107,7 +107,7 @@ partial class FormAbout
         this.pnlHeader.Controls.Add(this.lblJam);
         this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
         this.pnlHeader.Name = "pnlHeader";
-        this.pnlHeader.Size = new System.Drawing.Size(620, 64);
+        this.pnlHeader.Size = new System.Drawing.Size(620, 76);
         //
         // picLogoHeader
         //
@@ -436,7 +436,7 @@ partial class FormAbout
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
-        this.ClientSize = new System.Drawing.Size(620, 726);
+        this.ClientSize = new System.Drawing.Size(620, 738);
         this.Controls.Add(this.pnlIsi);
         this.Controls.Add(this.pnlTombol);
         this.Controls.Add(this.lblFooter);
