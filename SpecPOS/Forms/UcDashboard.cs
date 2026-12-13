@@ -8,6 +8,9 @@ namespace SpecPOS.Forms;
 public partial class UcDashboard : UserControl
 {
     private const int STOK_MENIPIS = 2;
+
+    // Tambahan tinggi kartu: padding GroupBox + tinggi judul group (caption).
+    private const int TAMBAH_TINGGI_KARTU = 46;
     private static readonly CultureInfo CULTURE_ID = CultureInfo.GetCultureInfo("id-ID");
 
     public UcDashboard()
@@ -20,6 +23,22 @@ public partial class UcDashboard : UserControl
     {
         ThemeHelper.Warnai(this);
         MuatDashboard();
+        RingkasKartu();
+    }
+
+    // Kartu diringkas mengikuti isi tabelnya, sehingga tidak ada ruang kosong
+    // besar di bawah data. Tinggi baris kartu dihitung ulang dari ukuran isi.
+    private void RingkasKartu()
+    {
+        int lebarRingkasan = Math.Max(grpRingkasan.Width, 240);
+        int tinggiRingkasan = tlpRingkasan.GetPreferredSize(new Size(lebarRingkasan, 0)).Height + TAMBAH_TINGGI_KARTU;
+
+        int lebarIndikator = Math.Max(grpIndikator.Width, 240);
+        int tinggiIndikator = tlpIndikator.GetPreferredSize(new Size(lebarIndikator, 0)).Height + TAMBAH_TINGGI_KARTU;
+
+        grpRingkasan.Height = tinggiRingkasan;
+        grpIndikator.Height = tinggiIndikator;
+        tlpDash.RowStyles[2] = new RowStyle(SizeType.Absolute, Math.Max(tinggiRingkasan, tinggiIndikator));
     }
 
     // Hitung ulang seluruh angka ringkasan dari master data dan riwayat.

@@ -20,6 +20,8 @@ partial class UcTransaksi
     private System.Windows.Forms.DataGridViewTextBoxColumn colPStok;
     private System.Windows.Forms.TableLayoutPanel tlpKeranjang;
     private System.Windows.Forms.Label lblKeranjang;
+    private System.Windows.Forms.Panel pnlAksiKeranjang;
+    private System.Windows.Forms.Panel pnlGarisKeranjang;
     private System.Windows.Forms.FlowLayoutPanel flpAksiKeranjang;
     private System.Windows.Forms.Button btnHapusItem;
     private System.Windows.Forms.Label lblPetunjukKeranjang;
@@ -84,6 +86,8 @@ partial class UcTransaksi
         this.colKGaransi = new System.Windows.Forms.DataGridViewTextBoxColumn();
         this.tlpKeranjang = new System.Windows.Forms.TableLayoutPanel();
         this.lblKeranjang = new System.Windows.Forms.Label();
+        this.pnlAksiKeranjang = new System.Windows.Forms.Panel();
+        this.pnlGarisKeranjang = new System.Windows.Forms.Panel();
         this.flpAksiKeranjang = new System.Windows.Forms.FlowLayoutPanel();
         this.btnHapusItem = new System.Windows.Forms.Button();
         this.lblPetunjukKeranjang = new System.Windows.Forms.Label();
@@ -255,12 +259,17 @@ partial class UcTransaksi
         //
         this.splitTerjual.Panel2.Controls.Add(this.dgvKeranjang);
         this.splitTerjual.Panel2.Controls.Add(this.tlpKeranjang);
-        this.splitTerjual.Panel2.Controls.Add(this.flpAksiKeranjang);
+        this.splitTerjual.Panel2.Controls.Add(this.pnlAksiKeranjang);
         this.splitTerjual.Panel2.Controls.Add(this.grpMetode);
         this.splitTerjual.Panel2.Controls.Add(this.grpBayar);
+        // Jarak kanan agar tabel keranjang tidak menempel tepi jendela dan
+        // kolom terakhir tetap terbaca utuh.
+        this.splitTerjual.Panel2.Padding = new System.Windows.Forms.Padding(0, 0, 12, 0);
         this.splitTerjual.Panel2MinSize = 540;
         this.splitTerjual.Size = new System.Drawing.Size(1200, 720);
-        this.splitTerjual.SplitterDistance = 556;
+        // Panel1 dikecilkan supaya Panel2 (keranjang + pembayaran) mendapat lebar lebih
+        // besar: kolom Spesifikasi dan Serial tidak lagi terpotong.
+        this.splitTerjual.SplitterDistance = 436;
         //
         // tlpKeranjang
         //
@@ -284,14 +293,38 @@ partial class UcTransaksi
         this.lblKeranjang.Text = "Keranjang (0 unit)";
         this.lblKeranjang.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
+        // pnlAksiKeranjang
+        //
+        // Panel khusus untuk baris aksi keranjang. Dipasang Dock = Bottom dengan
+        // margin yang sama seperti grid, sehingga tombol "Hapus Item" dan teks
+        // petunjuk rapi menempel pada lebar tabel dan tidak melayang di atas
+        // ringkasan pembayaran.
+        this.pnlAksiKeranjang.BackColor = System.Drawing.Color.White;
+        this.pnlAksiKeranjang.Controls.Add(this.flpAksiKeranjang);
+        this.pnlAksiKeranjang.Controls.Add(this.pnlGarisKeranjang);
+        this.pnlAksiKeranjang.Dock = System.Windows.Forms.DockStyle.Bottom;
+        this.pnlAksiKeranjang.Margin = new System.Windows.Forms.Padding(8, 0, 8, 6);
+        this.pnlAksiKeranjang.Name = "pnlAksiKeranjang";
+        this.pnlAksiKeranjang.Padding = new System.Windows.Forms.Padding(0, 4, 0, 0);
+        this.pnlAksiKeranjang.Size = new System.Drawing.Size(744, 40);
+        //
+        // pnlGarisKeranjang
+        //
+        this.pnlGarisKeranjang.BackColor = System.Drawing.Color.FromArgb(224, 224, 224);
+        this.pnlGarisKeranjang.Dock = System.Windows.Forms.DockStyle.Top;
+        this.pnlGarisKeranjang.Location = new System.Drawing.Point(0, 0);
+        this.pnlGarisKeranjang.Name = "pnlGarisKeranjang";
+        this.pnlGarisKeranjang.Size = new System.Drawing.Size(744, 1);
+        this.pnlGarisKeranjang.TabStop = false;
+        //
         // flpAksiKeranjang
         //
         this.flpAksiKeranjang.Controls.Add(this.btnHapusItem);
         this.flpAksiKeranjang.Controls.Add(this.lblPetunjukKeranjang);
-        this.flpAksiKeranjang.Dock = System.Windows.Forms.DockStyle.Bottom;
+        this.flpAksiKeranjang.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.flpAksiKeranjang.Location = new System.Drawing.Point(0, 4);
         this.flpAksiKeranjang.Name = "flpAksiKeranjang";
-        this.flpAksiKeranjang.Padding = new System.Windows.Forms.Padding(8, 4, 8, 6);
-        this.flpAksiKeranjang.Size = new System.Drawing.Size(540, 40);
+        this.flpAksiKeranjang.Size = new System.Drawing.Size(744, 30);
         this.flpAksiKeranjang.WrapContents = false;
         //
         // btnHapusItem
@@ -338,49 +371,49 @@ partial class UcTransaksi
         this.colKNo.HeaderText = "No";
         this.colKNo.Name = "colKNo";
         this.colKNo.ReadOnly = true;
-        this.colKNo.FillWeight = 6F;
+        this.colKNo.FillWeight = 5F;
         //
         // colKKode
         //
         this.colKKode.HeaderText = "Kode";
         this.colKKode.Name = "colKKode";
         this.colKKode.ReadOnly = true;
-        this.colKKode.FillWeight = 11F;
+        this.colKKode.FillWeight = 9F;
         //
         // colKNama
         //
         this.colKNama.HeaderText = "Nama";
         this.colKNama.Name = "colKNama";
         this.colKNama.ReadOnly = true;
-        this.colKNama.FillWeight = 24F;
+        this.colKNama.FillWeight = 18F;
         //
         // colKSpek
         //
         this.colKSpek.HeaderText = "Spesifikasi";
         this.colKSpek.Name = "colKSpek";
         this.colKSpek.ReadOnly = true;
-        this.colKSpek.FillWeight = 16F;
+        this.colKSpek.FillWeight = 26F;
         //
         // colKSerial
         //
         this.colKSerial.HeaderText = "Serial";
         this.colKSerial.Name = "colKSerial";
         this.colKSerial.ReadOnly = true;
-        this.colKSerial.FillWeight = 15F;
+        this.colKSerial.FillWeight = 16F;
         //
         // colKHarga
         //
         this.colKHarga.HeaderText = "Harga";
         this.colKHarga.Name = "colKHarga";
         this.colKHarga.ReadOnly = true;
-        this.colKHarga.FillWeight = 18F;
+        this.colKHarga.FillWeight = 14F;
         //
         // colKGaransi
         //
         this.colKGaransi.HeaderText = "Garansi s/d";
         this.colKGaransi.Name = "colKGaransi";
         this.colKGaransi.ReadOnly = true;
-        this.colKGaransi.FillWeight = 14F;
+        this.colKGaransi.FillWeight = 12F;
         //
         // grpMetode
         //
@@ -457,10 +490,11 @@ partial class UcTransaksi
         this.grpBayar.Text = "Ringkasan Pembayaran";
         //
         // tlpBayar — dua kolom: label kiri rata kiri, nilai kanan rata kanan
-        //
+        // Kolom kiri lebarnya tetap (Absolute) dan kolom kanan memakai Percent 100,
+        // sehingga nilai Subtotal / Diskon / PPN / TOTAL selalu rata kanan perfectly.
         this.tlpBayar.AutoSize = true;
         this.tlpBayar.ColumnCount = 2;
-        this.tlpBayar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpBayar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
         this.tlpBayar.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
         this.tlpBayar.Controls.Add(this.lblSubtotalTag, 0, 0);
         this.tlpBayar.Controls.Add(this.lblSubtotal, 1, 0);
@@ -477,7 +511,7 @@ partial class UcTransaksi
         this.tlpBayar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpBayar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpBayar.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-        this.tlpBayar.Size = new System.Drawing.Size(516, 150);
+        this.tlpBayar.Size = new System.Drawing.Size(744, 150);
         //
         // lblSubtotalTag
         //
@@ -492,10 +526,12 @@ partial class UcTransaksi
         // lblSubtotal
         //
         this.lblSubtotal.Anchor = System.Windows.Forms.AnchorStyles.Right;
-        this.lblSubtotal.AutoSize = true;
+        this.lblSubtotal.AutoSize = false;
+        this.lblSubtotal.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblSubtotal.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
         this.lblSubtotal.Margin = new System.Windows.Forms.Padding(0, 6, 0, 6);
         this.lblSubtotal.Name = "lblSubtotal";
+        this.lblSubtotal.Size = new System.Drawing.Size(560, 20);
         this.lblSubtotal.Text = "Rp 0";
         this.lblSubtotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         //
@@ -532,10 +568,12 @@ partial class UcTransaksi
         // lblPpn
         //
         this.lblPpn.Anchor = System.Windows.Forms.AnchorStyles.Right;
-        this.lblPpn.AutoSize = true;
+        this.lblPpn.AutoSize = false;
+        this.lblPpn.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblPpn.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold);
         this.lblPpn.Margin = new System.Windows.Forms.Padding(0, 6, 0, 6);
         this.lblPpn.Name = "lblPpn";
+        this.lblPpn.Size = new System.Drawing.Size(560, 20);
         this.lblPpn.Text = "Rp 0";
         this.lblPpn.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         //
@@ -552,11 +590,13 @@ partial class UcTransaksi
         // lblTotal
         //
         this.lblTotal.Anchor = System.Windows.Forms.AnchorStyles.Right;
-        this.lblTotal.AutoSize = true;
+        this.lblTotal.AutoSize = false;
+        this.lblTotal.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblTotal.Font = new System.Drawing.Font("Segoe UI", 15.75F, System.Drawing.FontStyle.Bold);
         this.lblTotal.ForeColor = System.Drawing.Color.FromArgb(255, 111, 0);
         this.lblTotal.Margin = new System.Windows.Forms.Padding(0, 4, 0, 4);
         this.lblTotal.Name = "lblTotal";
+        this.lblTotal.Size = new System.Drawing.Size(560, 30);
         this.lblTotal.Text = "Rp 0";
         this.lblTotal.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         //

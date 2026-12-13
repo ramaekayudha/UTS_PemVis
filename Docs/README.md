@@ -270,22 +270,26 @@ demo hanya hidup di memori, sehingga `Assets/data_barang.json` tidak berubah.
 
 <p align="center">
   <img src="screenshots/FormMain_Dashboard.png" alt="Dashboard dengan sidebar" width="900"><br>
-  <b>Dashboard</b> — sidebar biru, tombol aktif oranye, header putih + jam + logo UNSIA, ringkasan tanpa ruang kosong
+  <b>Dashboard</b> — sidebar biru, tombol aktif oranye, header putih + jam + logo UNSIA; kartu
+  <i>Ringkasan Penjualan</i> dan <i>Indikator Katalog</i> (dua progress bar) menempel pada isinya
 </p>
 
 <p align="center">
   <img src="screenshots/UcTransaksi.png" alt="Halaman Transaksi" width="900"><br>
-  <b>Transaksi</b> — keranjang terisi, tombol Hapus di bawah grid, ringkasan pembayaran rata kanan
+  <b>Transaksi</b> — keranjang lebar tanpa kolom terpotong, tombol Hapus berada di panel khusus di
+  bawah grid, ringkasan pembayaran (Subtotal/Diskon/PPN/TOTAL) rata kanan
 </p>
 
 <p align="center">
   <img src="screenshots/UcMasterBarang.png" alt="Halaman Master Barang" width="900"><br>
-  <b>Master Barang</b> — kolom kiri `FlowLayoutPanel` (Data Barang, Nomor Seri, Aksi) dan grid hasil
+  <b>Master Barang</b> — panel kiri (Data Barang, Nomor Seri, Aksi) tinggi mengikuti isi form dan
+  kolom <i>Spesifikasi</i> pada grid mendapat lebar lebih
 </p>
 
 <p align="center">
   <img src="screenshots/UcRiwayat.png" alt="Halaman Riwayat" width="900"><br>
-  <b>Riwayat</b> — filter tanggal dan grid dengan `AutoSizeColumnsMode = Fill`
+  <b>Riwayat</b> — filter tanggal dan grid <code>AutoSizeColumnsMode = Fill</code> yang mengisi
+  area tanpa blok putih kosong
 </p>
 
 <table align="center">

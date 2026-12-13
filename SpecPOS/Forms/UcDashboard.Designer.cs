@@ -100,10 +100,13 @@ partial class UcDashboard
         this.tlpDash.Dock = System.Windows.Forms.DockStyle.Fill;
         this.tlpDash.Name = "tlpDash";
         this.tlpDash.RowCount = 4;
+        // Baris kartu memakai Absolute yang dihitung ulang di UcDashboard.RingkasKartu(),
+        // sehingga isi kartu selalu menempel dan tidak ada ruang kosong di bawah data.
+        // Baris terakhir memakai AutoSize agar catatan tidak terdorong ke bawah halaman.
         this.tlpDash.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
         this.tlpDash.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-        this.tlpDash.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-        this.tlpDash.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
+        this.tlpDash.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 360F));
+        this.tlpDash.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 34F));
         //
         // lblSambutan
         //
@@ -129,7 +132,7 @@ partial class UcDashboard
         // grpRingkasan
         //
         this.grpRingkasan.Controls.Add(this.tlpRingkasan);
-        this.grpRingkasan.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.grpRingkasan.Dock = System.Windows.Forms.DockStyle.Top;
         this.grpRingkasan.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
         this.grpRingkasan.Margin = new System.Windows.Forms.Padding(0, 4, 10, 0);
         this.grpRingkasan.Name = "grpRingkasan";
@@ -282,7 +285,7 @@ partial class UcDashboard
         //
         this.lblPemisih.BackColor = System.Drawing.Color.FromArgb(224, 224, 224);
         this.lblPemisih.Dock = System.Windows.Forms.DockStyle.Fill;
-        this.lblPemisih.Margin = new System.Windows.Forms.Padding(0, 7, 0, 7);
+        this.lblPemisih.Margin = new System.Windows.Forms.Padding(0, 5, 0, 5);
         this.lblPemisih.Name = "lblPemisih";
         this.lblPemisih.Size = new System.Drawing.Size(300, 1);
         this.tlpRingkasan.SetColumnSpan(this.lblPemisih, 2);
@@ -344,7 +347,7 @@ partial class UcDashboard
         // grpIndikator
         //
         this.grpIndikator.Controls.Add(this.tlpIndikator);
-        this.grpIndikator.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.grpIndikator.Dock = System.Windows.Forms.DockStyle.Top;
         this.grpIndikator.Font = new System.Drawing.Font("Segoe UI", 11.25F, System.Drawing.FontStyle.Bold);
         this.grpIndikator.Margin = new System.Windows.Forms.Padding(10, 4, 0, 0);
         this.grpIndikator.Name = "grpIndikator";
@@ -354,6 +357,8 @@ partial class UcDashboard
         //
         // tlpIndikator
         //
+        this.tlpIndikator.AutoSize = true;
+        this.tlpIndikator.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
         this.tlpIndikator.ColumnCount = 1;
         this.tlpIndikator.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
         this.tlpIndikator.Controls.Add(this.lblJudulSku, 0, 0);
@@ -362,17 +367,17 @@ partial class UcDashboard
         this.tlpIndikator.Controls.Add(this.lblJudulSerial, 0, 3);
         this.tlpIndikator.Controls.Add(this.prgSerial, 0, 4);
         this.tlpIndikator.Controls.Add(this.lblPersenSerial, 0, 5);
-        this.tlpIndikator.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.tlpIndikator.Dock = System.Windows.Forms.DockStyle.Top;
         this.tlpIndikator.Font = new System.Drawing.Font("Segoe UI", 9.75F);
         this.tlpIndikator.Name = "tlpIndikator";
-        this.tlpIndikator.RowCount = 7;
+        this.tlpIndikator.RowCount = 6;
+        this.tlpIndikator.Size = new System.Drawing.Size(300, 176);
         this.tlpIndikator.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpIndikator.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
         this.tlpIndikator.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpIndikator.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
         this.tlpIndikator.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 26F));
         this.tlpIndikator.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.AutoSize));
-        this.tlpIndikator.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
         //
         // lblJudulSku
         //
@@ -434,10 +439,11 @@ partial class UcDashboard
         //
         // lblCatatan
         //
-        this.lblCatatan.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.lblCatatan.Dock = System.Windows.Forms.DockStyle.Top;
         this.lblCatatan.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
-        this.lblCatatan.Margin = new System.Windows.Forms.Padding(3, 12, 3, 0);
+        this.lblCatatan.Margin = new System.Windows.Forms.Padding(3, 6, 3, 0);
         this.lblCatatan.Name = "lblCatatan";
+        this.lblCatatan.Size = new System.Drawing.Size(1595, 20);
         this.lblCatatan.Text = "Catatan bisnis";
         this.lblCatatan.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         this.tlpDash.SetColumnSpan(this.lblCatatan, 2);

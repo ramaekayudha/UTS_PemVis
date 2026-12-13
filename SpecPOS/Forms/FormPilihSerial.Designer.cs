@@ -146,13 +146,16 @@ partial class FormPilihSerial
         //
         // lstSerial
         //
+        // Daftar nomor seri setinggi ~150 px dan menempel ke bawah panel isi,
+        // sehingga dialog tidak lagi menyisakan area kosong yang besar.
+        this.lstSerial.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right;
         this.lstSerial.Font = new System.Drawing.Font("Consolas", 10F);
         this.lstSerial.FormattingEnabled = true;
         this.lstSerial.IntegralHeight = false;
         this.lstSerial.ItemHeight = 16;
         this.lstSerial.Location = new System.Drawing.Point(12, 126);
         this.lstSerial.Name = "lstSerial";
-        this.lstSerial.Size = new System.Drawing.Size(456, 214);
+        this.lstSerial.Size = new System.Drawing.Size(456, 140);
         this.lstSerial.DoubleClick += new System.EventHandler(this.lstSerial_DoubleClick);
         //
         // pnlIsi
@@ -167,7 +170,7 @@ partial class FormPilihSerial
         this.pnlIsi.Location = new System.Drawing.Point(0, 52);
         this.pnlIsi.Name = "pnlIsi";
         this.pnlIsi.Padding = new System.Windows.Forms.Padding(8);
-        this.pnlIsi.Size = new System.Drawing.Size(484, 352);
+        this.pnlIsi.Size = new System.Drawing.Size(484, 274);
         //
         // btnPilih
         //
@@ -194,7 +197,7 @@ partial class FormPilihSerial
         this.pnlTombol.Controls.Add(this.btnPilih);
         this.pnlTombol.Controls.Add(this.btnBatal);
         this.pnlTombol.Dock = System.Windows.Forms.DockStyle.Bottom;
-        this.pnlTombol.Location = new System.Drawing.Point(0, 404);
+        this.pnlTombol.Location = new System.Drawing.Point(0, 326);
         this.pnlTombol.Name = "pnlTombol";
         this.pnlTombol.Size = new System.Drawing.Size(484, 46);
         //
@@ -204,7 +207,7 @@ partial class FormPilihSerial
         this.lblFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
         this.lblFooter.Font = new System.Drawing.Font("Segoe UI", 9F);
         this.lblFooter.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
-        this.lblFooter.Location = new System.Drawing.Point(0, 450);
+        this.lblFooter.Location = new System.Drawing.Point(0, 372);
         this.lblFooter.Name = "lblFooter";
         this.lblFooter.Size = new System.Drawing.Size(484, 24);
         this.lblFooter.Text = "Footer";
@@ -220,7 +223,7 @@ partial class FormPilihSerial
         this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
         this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
         this.BackColor = System.Drawing.Color.FromArgb(245, 245, 245);
-        this.ClientSize = new System.Drawing.Size(484, 486);
+        this.ClientSize = new System.Drawing.Size(484, 408);
         this.Controls.Add(this.pnlIsi);
         this.Controls.Add(this.pnlTombol);
         this.Controls.Add(this.lblFooter);

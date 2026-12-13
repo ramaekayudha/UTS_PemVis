@@ -99,11 +99,13 @@ partial class FormStruk
         // rtbStruk
         //
         this.rtbStruk.BackColor = System.Drawing.Color.White;
+        this.rtbStruk.BorderStyle = System.Windows.Forms.BorderStyle.None;
         this.rtbStruk.DetectUrls = false;
         this.rtbStruk.Dock = System.Windows.Forms.DockStyle.Fill;
         this.rtbStruk.Font = new System.Drawing.Font("Consolas", 9.75F);
         this.rtbStruk.Location = new System.Drawing.Point(10, 10);
         this.rtbStruk.Name = "rtbStruk";
+        this.rtbStruk.Padding = new System.Windows.Forms.Padding(14, 10, 14, 10);
         this.rtbStruk.ReadOnly = true;
         this.rtbStruk.ScrollBars = System.Windows.Forms.RichTextBoxScrollBars.Vertical;
         this.rtbStruk.Size = new System.Drawing.Size(500, 500);
@@ -112,10 +114,11 @@ partial class FormStruk
         //
         // pnlIsi
         //
+        this.pnlIsi.BackColor = System.Drawing.Color.White;
         this.pnlIsi.Controls.Add(this.rtbStruk);
         this.pnlIsi.Dock = System.Windows.Forms.DockStyle.Fill;
         this.pnlIsi.Name = "pnlIsi";
-        this.pnlIsi.Padding = new System.Windows.Forms.Padding(10);
+        this.pnlIsi.Padding = new System.Windows.Forms.Padding(16, 12, 16, 12);
         this.pnlIsi.Size = new System.Drawing.Size(520, 520);
         //
         // btnCetak

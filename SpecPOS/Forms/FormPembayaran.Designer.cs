@@ -154,11 +154,14 @@ partial class FormPembayaran
         //
         // btnUangPas
         //
+        this.btnUangPas.FlatAppearance.BorderColor = System.Drawing.Color.FromArgb(13, 71, 161);
+        this.btnUangPas.FlatAppearance.BorderSize = 1;
+        this.btnUangPas.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
         this.btnUangPas.Location = new System.Drawing.Point(356, 56);
         this.btnUangPas.Name = "btnUangPas";
         this.btnUangPas.Size = new System.Drawing.Size(152, 27);
         this.btnUangPas.Text = "Uang Pas";
-        this.btnUangPas.UseVisualStyleBackColor = true;
+        this.btnUangPas.UseVisualStyleBackColor = false;
         this.btnUangPas.Click += new System.EventHandler(this.btnUangPas_Click);
         //
         // lblKembalianTag
@@ -211,7 +214,7 @@ partial class FormPembayaran
         //
         // lblCatatanTag
         //
-        this.lblCatatanTag.Location = new System.Drawing.Point(12, 218);
+        this.lblCatatanTag.Location = new System.Drawing.Point(12, 213);
         this.lblCatatanTag.Name = "lblCatatanTag";
         this.lblCatatanTag.Size = new System.Drawing.Size(150, 22);
         this.lblCatatanTag.Text = "Catatan";
@@ -226,10 +229,14 @@ partial class FormPembayaran
         //
         // lblPetunjuk
         //
+        // Catatan pembayaran dikunci di dasar panel agar tidak menggantung
+        // di tengah form.
+        this.lblPetunjuk.Dock = System.Windows.Forms.DockStyle.Bottom;
         this.lblPetunjuk.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
         this.lblPetunjuk.Location = new System.Drawing.Point(12, 280);
         this.lblPetunjuk.Name = "lblPetunjuk";
-        this.lblPetunjuk.Size = new System.Drawing.Size(496, 34);
+        this.lblPetunjuk.Padding = new System.Windows.Forms.Padding(12, 8, 12, 6);
+        this.lblPetunjuk.Size = new System.Drawing.Size(520, 44);
         this.lblPetunjuk.Text = "Metode non-tunai otomatis memakai nominal pas dan wajib mengisi nomor referensi.";
         //
         // pnlIsi

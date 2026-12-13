@@ -24,59 +24,38 @@ public static class ThemeHelper
 
     private static Icon _ikonAplikasi = null;
 
-    // Header utama: logo SpecPOS sebagai hero di kiri, logo UNSIA kecil di kanan.
-    // Seluruh koordinat dihitung dari lebar panel agar judul tidak pernah terpotong.
+    // Header utama: logo SpecPOS sebagai hero di kiri, jam + identitas kampus di kanan.
+    // Seluruh isi header ditata dengan TableLayoutPanel sehingga tinggi setiap label
+    // mengikuti tinggi font (tidak ada teks yang terpotong / clipping) dan lebar kolom
+    // otomatis menyesuaikan ukuran jendela.
     public static void PasangHeader(Panel pnl, PictureBox picLogo, Label lblInstitusi, Label lblJudul, Label lblJam)
     {
-        int lebar = pnl.Width > 200 ? pnl.Width : 640;
-        const int margin = 16;
-
         pnl.Height = TINGGI_HEADER;
         pnl.BackColor = Primer;
 
+        // Buang kontrol dinamis dari pemanggilan sebelumnya (form dimuat ulang).
+        for (int i = pnl.Controls.Count - 1; i >= 0; i--)
+        {
+            Control lama = pnl.Controls[i];
+            if (lama.Name == "tlpHeader" || lama.Name == "picLogoUnsiaHeader" || lama.Name == "lblHero")
+            {
+                pnl.Controls.RemoveAt(i);
+                lama.Dispose();
+            }
+        }
+
         picLogo.Image = DataManager.LoadAssetImage("logo.png");
-        picLogo.Location = new Point(margin - 2, 12);
-        picLogo.Size = new Size(52, 52);
         picLogo.SizeMode = PictureBoxSizeMode.Zoom;
-        picLogo.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        picLogo.Dock = DockStyle.Fill;
+        picLogo.TabStop = false;
 
         // Logo institusi diperbesar supaya identitas kampus terlihat jelas.
         PictureBox unsia = new PictureBox();
         unsia.Name = "picLogoUnsiaHeader";
         unsia.Image = DataManager.LoadAssetImage("logo_unsia.png");
         unsia.SizeMode = PictureBoxSizeMode.Zoom;
+        unsia.Dock = DockStyle.Fill;
         unsia.TabStop = false;
-        unsia.Size = new Size(45, 45);
-        unsia.Location = new Point(lebar - margin - 45, 15);
-        unsia.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-
-        // FormMain menampilkan tanggal penuh, dialog hanya jam.
-        int blokLebar = lebar >= 900 ? 260 : (lebar >= 560 ? 190 : 150);
-        int blokX = unsia.Left - 10 - blokLebar;
-
-        lblJam.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-        lblJam.ForeColor = Color.White;
-        lblJam.BackColor = Color.Transparent;
-        lblJam.UseMnemonic = false;
-        lblJam.TextAlign = ContentAlignment.MiddleRight;
-        lblJam.Size = new Size(blokLebar, 22);
-        lblJam.Location = new Point(blokX, 20);
-        lblJam.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-
-        lblInstitusi.Font = new Font("Segoe UI", 7F, FontStyle.Bold);
-        lblInstitusi.ForeColor = BiruMuda;
-        lblInstitusi.BackColor = Color.Transparent;
-        lblInstitusi.UseMnemonic = false;
-        lblInstitusi.AutoEllipsis = true;
-        lblInstitusi.TextAlign = ContentAlignment.MiddleRight;
-        lblInstitusi.Size = new Size(blokLebar, 16);
-        lblInstitusi.Location = new Point(blokX, 44);
-        lblInstitusi.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-
-        // Kolom kiri dipakai bersama merek dan judul halaman.
-        int kolomKiri = picLogo.Right + 10;
-        int lebarKolom = blokX - 10 - kolomKiri;
-        if (lebarKolom < 150) lebarKolom = 150;
 
         Label hero = new Label();
         hero.Name = "lblHero";
@@ -85,33 +64,93 @@ public static class ThemeHelper
         hero.ForeColor = Color.White;
         hero.BackColor = Color.Transparent;
         hero.UseMnemonic = false;
-        hero.TextAlign = ContentAlignment.MiddleCenter;
-        hero.Padding = new Padding(0, 10, 0, 10);
-        hero.Location = new Point(kolomKiri, 0);
-        hero.Size = new Size(lebarKolom, 52);
-        hero.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        hero.AutoEllipsis = true;
+        hero.TextAlign = ContentAlignment.MiddleLeft;
+        hero.Dock = DockStyle.Fill;
 
+        // Sub-judul (mis. "Tentang Aplikasi") mendapat baris tersendiri di bawah merek,
+        // sehingga tinggi font 11.25 pt tidak pernah tersentuh garis aksen header.
         lblJudul.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold);
         lblJudul.ForeColor = OranyeMuda;
         lblJudul.BackColor = Color.Transparent;
         lblJudul.UseMnemonic = false;
         lblJudul.AutoEllipsis = true;
         lblJudul.TextAlign = ContentAlignment.MiddleLeft;
-        lblJudul.Location = new Point(kolomKiri + 2, 52);
-        lblJudul.Size = new Size(lebarKolom - 2, 22);
-        lblJudul.Anchor = AnchorStyles.Top | AnchorStyles.Left;
+        lblJudul.Dock = DockStyle.Fill;
 
+        lblJam.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+        lblJam.ForeColor = Color.White;
+        lblJam.BackColor = Color.Transparent;
+        lblJam.UseMnemonic = false;
+        lblJam.AutoEllipsis = true;
+        lblJam.TextAlign = ContentAlignment.MiddleRight;
+        lblJam.Dock = DockStyle.Fill;
+
+        lblInstitusi.Font = new Font("Segoe UI", 6.5F, FontStyle.Bold);
+        lblInstitusi.ForeColor = BiruMuda;
+        lblInstitusi.BackColor = Color.Transparent;
+        lblInstitusi.UseMnemonic = false;
+        lblInstitusi.AutoEllipsis = true;
+        lblInstitusi.TextAlign = ContentAlignment.MiddleRight;
+        lblInstitusi.Dock = DockStyle.Fill;
+
+        // Kolom kiri: merek di baris atas, sub-judul di baris bawah.
+        TableLayoutPanel kolomKiri = new TableLayoutPanel();
+        kolomKiri.ColumnCount = 1;
+        kolomKiri.RowCount = 2;
+        kolomKiri.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        kolomKiri.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
+        kolomKiri.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        kolomKiri.Controls.Add(hero, 0, 0);
+        kolomKiri.Controls.Add(lblJudul, 0, 1);
+        kolomKiri.Dock = DockStyle.Fill;
+        kolomKiri.Margin = new Padding(0);
+        kolomKiri.Padding = new Padding(0);
+
+        // Kolom kanan: jam di baris atas, nama institusi di baris bawah.
+        TableLayoutPanel kolomKanan = new TableLayoutPanel();
+        kolomKanan.ColumnCount = 1;
+        kolomKanan.RowCount = 2;
+        kolomKanan.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        kolomKanan.RowStyles.Add(new RowStyle(SizeType.Absolute, 30F));
+        kolomKanan.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        kolomKanan.Controls.Add(lblJam, 0, 0);
+        kolomKanan.Controls.Add(lblInstitusi, 0, 1);
+        kolomKanan.Dock = DockStyle.Fill;
+        kolomKanan.Margin = new Padding(0);
+        kolomKanan.Padding = new Padding(0);
+
+        int lebar = pnl.Width > 200 ? pnl.Width : 640;
+        int lebarBlokKanan = lebar >= 900 ? 260 : (lebar >= 560 ? 210 : 160);
+
+        TableLayoutPanel tlp = new TableLayoutPanel();
+        tlp.Name = "tlpHeader";
+        tlp.ColumnCount = 4;
+        tlp.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 62F));
+        tlp.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+        tlp.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, lebarBlokKanan));
+        tlp.ColumnStyles.Add(new ColumnStyle(SizeType.Absolute, 60F));
+        tlp.RowCount = 1;
+        tlp.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
+        tlp.Controls.Add(picLogo, 0, 0);
+        tlp.Controls.Add(kolomKiri, 1, 0);
+        tlp.Controls.Add(kolomKanan, 2, 0);
+        tlp.Controls.Add(unsia, 3, 0);
+        tlp.Dock = DockStyle.Fill;
+        tlp.Margin = new Padding(0);
+        tlp.Padding = new Padding(14, 6, 14, 8);
+
+        // Garis aksen menempel di dasar header, ditambahkan terakhir agar tidak menutupi isi.
         Panel garis = new Panel();
         garis.Name = "pnlGarisHeader";
         garis.BackColor = Aksen;
-        garis.Size = new Size(lebar, 2);
-        garis.Location = new Point(0, TINGGI_HEADER - 2);
-        garis.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+        garis.Dock = DockStyle.Bottom;
+        garis.Height = 2;
 
+        pnl.Controls.Add(tlp);
         pnl.Controls.Add(garis);
-        pnl.Controls.Add(unsia);
-        pnl.Controls.Add(hero);
     }
+
 
     // Strip judul untuk form anak: tanpa logo, hanya judul tab Bold 16pt + jam kecil.
     public static void PasangStripJudul(Panel pnl, PictureBox picLogo, Label lblInstitusi, Label lblJudul, Label lblJam)

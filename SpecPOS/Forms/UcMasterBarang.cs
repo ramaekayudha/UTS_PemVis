@@ -38,6 +38,19 @@ public partial class UcMasterBarang : UserControl
         cmbStatusStok.SelectedIndex = 0;
 
         MuatGrid(_daftarBarang);
+        RingkasPanelData();
+    }
+
+    // Tinggi group "Data Barang" diringkas mengikuti isi tabel input, sehingga
+    // tidak ada ruang kosong di bawah kotak Deskripsi dan panel kiri tetap
+    // menempel ke atas.
+    private void RingkasPanelData()
+    {
+        int lebar = Math.Max(tlpData.Width, 240);
+        int tinggiTabel = tlpData.GetPreferredSize(new Size(lebar, 0)).Height;
+        int overhead = grpData.Height - grpData.DisplayRectangle.Height;
+
+        if (overhead > 0) grpData.Height = tinggiTabel + overhead;
     }
 
     // Isi DataGridView dari daftar barang beserta ringkasannya.

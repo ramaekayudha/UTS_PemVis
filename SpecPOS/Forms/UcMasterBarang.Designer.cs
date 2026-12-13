@@ -171,7 +171,9 @@ partial class UcMasterBarang
         this.tlpData.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
         this.tlpData.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
         this.tlpData.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
-        this.tlpData.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        // Baris Deskripsi memakai tinggi tetap agar kotak multiline tidak pernah
+        // gepeng dan tidak menyisakan ruang kosong di bawah isinya.
+        this.tlpData.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 70F));
         //
         // lblKode
         //
@@ -320,7 +322,7 @@ partial class UcMasterBarang
         this.grpData.Margin = new System.Windows.Forms.Padding(0, 0, 0, 15);
         this.grpData.Name = "grpData";
         this.grpData.Padding = new System.Windows.Forms.Padding(16, 6, 16, 14);
-        this.grpData.Size = new System.Drawing.Size(330, 336);
+        this.grpData.Size = new System.Drawing.Size(330, 376);
         this.grpData.TabIndex = 0;
         this.grpData.TabStop = false;
         this.grpData.Text = "Data Barang";
@@ -589,42 +591,42 @@ partial class UcMasterBarang
         this.colKode.HeaderText = "Kode";
         this.colKode.Name = "colKode";
         this.colKode.ReadOnly = true;
-        this.colKode.FillWeight = 9F;
+        this.colKode.FillWeight = 8F;
         //
         // colNama
         //
         this.colNama.HeaderText = "Nama";
         this.colNama.Name = "colNama";
         this.colNama.ReadOnly = true;
-        this.colNama.FillWeight = 22F;
+        this.colNama.FillWeight = 18F;
         //
         // colKategori
         //
         this.colKategori.HeaderText = "Kategori";
         this.colKategori.Name = "colKategori";
         this.colKategori.ReadOnly = true;
-        this.colKategori.FillWeight = 11F;
+        this.colKategori.FillWeight = 10F;
         //
         // colSpek
         //
         this.colSpek.HeaderText = "Spesifikasi";
         this.colSpek.Name = "colSpek";
         this.colSpek.ReadOnly = true;
-        this.colSpek.FillWeight = 26F;
+        this.colSpek.FillWeight = 32F;
         //
         // colHarga
         //
         this.colHarga.HeaderText = "Harga";
         this.colHarga.Name = "colHarga";
         this.colHarga.ReadOnly = true;
-        this.colHarga.FillWeight = 14F;
+        this.colHarga.FillWeight = 13F;
         //
         // colStok
         //
         this.colStok.HeaderText = "Stok";
         this.colStok.Name = "colStok";
         this.colStok.ReadOnly = true;
-        this.colStok.FillWeight = 7F;
+        this.colStok.FillWeight = 6F;
         //
         // colGaransi
         //
@@ -638,7 +640,7 @@ partial class UcMasterBarang
         this.colStatus.HeaderText = "Status";
         this.colStatus.Name = "colStatus";
         this.colStatus.ReadOnly = true;
-        this.colStatus.FillWeight = 8F;
+        this.colStatus.FillWeight = 7F;
         //
         // lblFooter
         //

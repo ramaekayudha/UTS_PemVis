@@ -16,6 +16,12 @@ public partial class UcRiwayat : UserControl
     private void UcRiwayat_Load(object sender, EventArgs e)
     {
         ThemeHelper.Warnai(this);
+
+        // Area kosong di bawah tabel disamakan dengan warna halaman dan bingkai
+        // dilepas, sehingga tidak terlihat sebagai blok putih raksasa.
+        dgvRiwayat.BackgroundColor = BackColor;
+        dgvRiwayat.BorderStyle = BorderStyle.None;
+
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";
 
         dtpDari.Value = new DateTime(DateTime.Now.Year, DateTime.Now.Month, 1);
