@@ -1,13 +1,19 @@
 <h1 align="center">RAF Projects - Point of Sale Spesialis Komputer &amp; Spesifikasi</h1>
 
-<p align="center">
-  <img src="../SpecPOS/Assets/logo.png" alt="Logo RAF Projects" width="150">
-</p>
-
-![.NET](https://img.shields.io/badge/.NET-8.0-blueviolet)
-![Windows](https://img.shields.io/badge/Platform-Windows-blue)
-![UNSIA](https://img.shields.io/badge/Institution-UNSIA-red)
-![Pemrograman Visual](https://img.shields.io/badge/Course-Pemrograman_Visual-orange)
+<div align="center">
+  <img src="../RAF_Projects/Assets/logo.png" alt="Logo RAF Projects" width="150">
+  <br><br>
+  
+  ![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet?style=for-the-badge&logo=dotnet)
+  ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white)
+  ![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
+  ![WinForms](https://img.shields.io/badge/WinForms-512BD4?style=for-the-badge&logo=windows&logoColor=white)
+  ![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
+  <br>
+  ![UNSIA](https://img.shields.io/badge/Institution-UNSIA-red?style=for-the-badge)
+  ![Course](https://img.shields.io/badge/Course-Pemrograman_Visual-orange?style=for-the-badge)
+  ![Status](https://img.shields.io/badge/Status-UTS_Completed-success?style=for-the-badge)
+</div>
 
 Aplikasi desktop **Point of Sale (POS)** untuk toko komputer, dibangun dengan **C# Windows Forms**
 (.NET SDK-style, `net10.0-windows`) sebagai tugas **Ujian Tengah Semester (UTS)** mata kuliah
@@ -31,7 +37,7 @@ Header putih + Content Panel**, dengan seluruh halaman kerja berbentuk `UserCont
 | No | Kriteria UTS | Status | Bukti Implementasi di RAF Projects |
 | --- | --- | --- | --- |
 | 1 | **Common Controls** | ✅ | 13 jenis kontrol standar dipakai: `Label`, `TextBox`, `NumericUpDown`, `MaskedTextBox`, `ComboBox`, `Button`, `CheckBox`, `RadioButton`, `DateTimePicker`, `DataGridView`, `PictureBox`, `ProgressBar`, `ListBox` |
-| 2 | **Events** | ✅ | Lebih dari 15 event handler (75 metode handler, 69 baris wiring): `Click`, `Load`, `TextChanged`, `ValueChanged`, `SelectedIndexChanged`, `CellClick`, `DoubleClick`, `KeyDown`, `Tick`, `FormClosing` |
+| 2 | **Events** | ✅ | Lebih dari 15 event handler (75 metode handler, 77 baris wiring): `Click`, `Load`, `TextChanged`, `ValueChanged`, `SelectedIndexChanged`, `CellClick`, `DoubleClick`, `KeyDown`, `Tick`, `FormClosing` |
 | 3 | **MessageBox** | ✅ | Empat jenis pesan dipakai pada alur nyata: `MessageBoxIcon.Information`, `.Warning`, `.Error`, dan `.YesNo` |
 | 4 | **Form** | ✅ | 6 `Form` + 4 `UserControl` (`FormSplash`, `FormMain`, `FormPembayaran`, `FormStruk`, `FormAbout`, `FormPilihSerial`, `UcDashboard`, `UcMasterBarang`, `UcTransaksi`, `UcRiwayat`) |
 | 5 | **Custom Dialog** | ✅ | 4 dialog modal dengan `ShowDialog()`, `DialogResult`, dan properti publik: `FormPembayaran`, `FormStruk`, `FormAbout`, `FormPilihSerial` |
@@ -86,7 +92,7 @@ Empat halaman kerja (`UcDashboard`, `UcTransaksi`, `UcMasterBarang`, `UcRiwayat`
 `UserControl` yang ditanam ke Content Panel melalui satu method:
 
 ```csharp
-// SpecPOS/Forms/FormMain.cs
+// RAF_Projects/Forms/FormMain.cs
 public void ShowView(UserControl view, string title)
 {
     if (view == null) return;
@@ -154,9 +160,9 @@ pengguna bolak-balik membuka halaman.
 ```
 UTS_Pemograman_Visual/
 ├── .gitignore                     # whitelist: hanya kode, docs, dan aset yang ter-commit
-├── SpecPOS.sln
-├── SpecPOS/
-│   ├── SpecPOS.csproj             # <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+├── RAF_Projects.sln
+├── RAF_Projects/
+│   ├── RAF_Projects.csproj             # <ApplicationIcon>Assets\app.ico</ApplicationIcon>
 │   ├── Program.cs                 # entry point + budaya id-ID
 │   ├── Forms/
 │   │   ├── FormMain.(cs|Designer.cs)        # shell MenuStrip + Sidebar + Header + Content
@@ -224,23 +230,49 @@ public const string ALAMAT_TOKO = "Jl. Raya Toko Komputer No. 88, Jakarta";
 Path file **tidak pernah di-hardcode** — selalu diambil dari
 `DataManager.GetDataBarangPath()` yang berbasis `AppDomain.CurrentDomain.BaseDirectory`.
 
+### 5.4 Data Contoh (Seed)
+
+Agar menu **Laporan → Harian/Bulanan** dan grid **Riwayat** dapat diperiksa tanpa harus
+melakukan transaksi manual lebih dulu, aplikasi diisi dengan **sepuluh transaksi contoh**
+di dalam metode `SeedDataRiwayat()` pada `Forms/UcTransaksi.cs:49`.
+
+| Aspek | Nilai |
+| --- | --- |
+| Jumlah transaksi seed | **10** (9 `Sukses`, 1 `Batal`) |
+| Sebaran waktu | 2 hari ini, 3 kemarin, 3 minggu lalu, 2 bulan lalu |
+| Metode pembayaran | Tunai, Transfer, QRIS |
+| Total omzet seluruh seed | **Rp 82.301.200** |
+| Laporan harian (hari ini) | 2 transaksi — **Rp 21.296.700** |
+| Laporan bulanan | 8 transaksi — **Rp 66.272.500** |
+
+Catatan:
+
+- Subtotal, PPN, diskon, total, dan kembalian seed dihitung dengan rumus yang sama
+  dengan `btnBayar_Click`, sehingga angka laporan konsisten dengan transaksi riil.
+- Nomor seri **dipinjam** dari katalog tanpa dikurangi, sehingga `Assets/data_barang.json`
+  tetap utuh selama sesi demo.
+- Seed hanya mengisi daftar bila masih kosong (`RiwayatTransaksi.Count == 0`), jadi
+  menjalankan ulang aplikasi tidak menggandakan data.
+- Data seed bersifat **in-memory** bersama `UcTransaksi.RiwayatTransaksi` dan hilang
+  saat aplikasi ditutup.
+
 ---
 
 ## 6. Cara Build & Menjalankan
 
 ### 6.1 Visual Studio
 
-1. Buka `SpecPOS.sln`.
+1. Buka `RAF_Projects.sln`.
 2. Pilih konfigurasi **Debug** → **Build Solution** (`Ctrl+Shift+B`).
 3. Jalankan dengan **Start** (`F5`) atau **Run Without Debugging** (`Ctrl+F5`).
 
 ### 6.2 .NET CLI
 
 ```bash
-dotnet build SpecPOS.sln
-dotnet run --project SpecPOS/SpecPOS.csproj
+dotnet build RAF_Projects.sln
+dotnet run --project RAF_Projects/RAF_Projects.csproj
 # atau langsung exe hasil build:
-SpecPOS/bin/Debug/net10.0-windows/SpecPOS.exe
+RAF_Projects/bin/Debug/net10.0-windows/RAF_Projects.exe
 ```
 
 ### 6.3 Output Build
@@ -278,7 +310,7 @@ Menu lain: **File → Keluar** (konfirmasi YesNo), **Master → Statistik Katego
 ## 8. Screenshots
 
 Seluruh gambar diambil otomatis dari build terbaru (`net10.0-windows`, DPI 114%) dengan
-sebuah Console App sementara yang me-referensikan `SpecPOS.dll`, mengklik tombol sidebar,
+sebuah Console App sementara yang me-referensikan `RAF_Projects.dll`, mengklik tombol sidebar,
 lalu menangkap jendela lewat `PrintWindow`. Tool tersebut tidak ikut di-commit dan data
 demo hanya hidup di memori, sehingga `Assets/data_barang.json` tidak berubah.
 
@@ -333,11 +365,11 @@ demo hanya hidup di memori, sehingga `Assets/data_barang.json` tidak berubah.
 | 6 | Keranjang: subtotal Rp 8.500.000, PPN 11% = Rp 935.000, total Rp 9.435.000 | ✅ Perhitungan benar |
 | 7 | `FormPembayaran`: kembalian, validasi nominal kurang, uang pas | ✅ Berhasil |
 | 8 | `FormStruk`: tanggal Indonesia + jam (titik dua benar) + status garansi | ✅ `Kamis, 11 Desember 2026 00:47:27` |
-| 9 | Setelah transaksi, halaman **Riwayat** langsung menampilkan nota baru | ✅ `Menampilkan 1 transaksi` |
+| 9 | Setelah transaksi, halaman **Riwayat** langsung menampilkan nota baru | ✅ `Menampilkan 11 transaksi` (10 data seed + 1 transaksi baru) |
 | 10 | Pindah halaman lalu kembali: isi keranjang dan hasil filter tidak hilang | ✅ View hanya dilepas, tidak dibuang |
 | 11 | `FormAbout`: identitas kampus, dosen, 3 anggota kelompok | ✅ Lengkap |
 | 12 | Keluar aplikasi dengan konfirmasi `YesNo` | ✅ Berhasil |
-| 13 | `dotnet build SpecPOS.sln` | ✅ 0 Warning, 0 Error |
+| 13 | `dotnet build RAF_Projects.sln` | ✅ 0 Warning, 0 Error |
 | 14 | Cetak struk tanpa printer | ⚠️ MessageBox Warning (sesuai ekspektasi) |
 
 ---
@@ -360,7 +392,7 @@ demo hanya hidup di memori, sehingga `Assets/data_barang.json` tidak berubah.
    (bukan hasil wizard Visual Studio). File logika `UcMasterBarang.cs` dan `UcTransaksi.cs` juga
    sedikit melebihi batas; keduanya tidak dipecah karena struktur folder `Forms/` sudah dibakukan
    (1 halaman = 1 `.cs` + 1 `.Designer.cs`).
-6. **Screenshot diambil otomatis** oleh Console App sementara yang me-referensikan `SpecPOS.dll`
+6. **Screenshot diambil otomatis** oleh Console App sementara yang me-referensikan `RAF_Projects.dll`
    dan menangkap jendela dengan `PrintWindow` (synthetic mouse/keyboard diblokir di mesin ini,
    jadi navigasi dilakukan lewat `Button.PerformClick()` di dalam proses). Tool beserta folder
    `bin/obj`-nya berada di luar repo dan sudah dihapus, sehingga tidak ikut ter-commit; data demo
@@ -377,7 +409,7 @@ demo hanya hidup di memori, sehingga `Assets/data_barang.json` tidak berubah.
 - Remote: `https://github.com/ramaekayudha/UTS_PemVis` (private)
 - Branch: `main`
 - `.gitignore` memakai pola **whitelist**: seluruh isi repo diabaikan kecuali
-  `SpecPOS.sln`, folder `SpecPOS/` (kode + aset), dan folder `Docs/` (README, PETA_KRITERIA, screenshots).
+  `RAF_Projects.sln`, folder `RAF_Projects/` (kode + aset), dan folder `Docs/` (README, PETA_KRITERIA, screenshots).
   Artefak build (`bin/`, `obj/`, `.vs/`, `*.user`) **tidak ter-commit** — diverifikasi dengan `git ls-files`.
 
 ---

@@ -1,25 +1,33 @@
+# WHITELIST MODE: Abaikan semua, kecuali yang diizinkan
 /*
-!/SpecPOS.sln
-!/SpecPOS
+
+!/RAF_Projects.sln
+!/RAF_Projects
 !/Docs
 !/.gitignore
 
-/SpecPOS/*
-!/SpecPOS/*.csproj
-!/SpecPOS/Program.cs
-!/SpecPOS/Forms/
-!/SpecPOS/Forms/**
-!/SpecPOS/Models/
-!/SpecPOS/Models/**
-!/SpecPOS/Helpers/
-!/SpecPOS/Helpers/**
-!/SpecPOS/Properties/
-!/SpecPOS/Properties/**
-!/SpecPOS/Assets/
-!/SpecPOS/Assets/logo.png
-!/SpecPOS/Assets/logo_unsia.png
-!/SpecPOS/Assets/app.ico
-!/SpecPOS/Assets/data_barang.json
+# Artefak build dan cache IDE
+.vs/
+bin/
+obj/
+*.user
+
+/RAF_Projects/*
+!/RAF_Projects/*.csproj
+!/RAF_Projects/Program.cs
+!/RAF_Projects/Forms/
+!/RAF_Projects/Forms/**
+!/RAF_Projects/Models/
+!/RAF_Projects/Models/**
+!/RAF_Projects/Helpers/
+!/RAF_Projects/Helpers/**
+!/RAF_Projects/Properties/
+!/RAF_Projects/Properties/**
+!/RAF_Projects/Assets/
+!/RAF_Projects/Assets/logo.png
+!/RAF_Projects/Assets/logo_unsia.png
+!/RAF_Projects/Assets/app.ico
+!/RAF_Projects/Assets/data_barang.json
 
 /Docs/*
 !/Docs/README.md
