@@ -4,10 +4,12 @@
   <img src="../SpecPOS/Assets/logo.png" alt="Logo RAF Projects" width="150">
 </p>
 
+<p align="center">
 ![.NET](https://img.shields.io/badge/.NET-8.0-blueviolet)
 ![Windows](https://img.shields.io/badge/Platform-Windows-blue)
 ![UNSIA](https://img.shields.io/badge/Institution-UNSIA-red)
 ![Pemrograman Visual](https://img.shields.io/badge/Course-Pemrograman_Visual-orange)
+</p>
 
 Aplikasi desktop **Point of Sale (POS)** untuk toko komputer, dibangun dengan **C# Windows Forms**
 (.NET SDK-style, `net10.0-windows`) sebagai tugas **Ujian Tengah Semester (UTS)** mata kuliah
