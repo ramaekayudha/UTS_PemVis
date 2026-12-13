@@ -38,6 +38,8 @@ public partial class FormMain : Form
 
         if (!MuatData()) return;
 
+        UcTransaksi.SeedDataRiwayat();
+
         PasangView();
 
         Navigasi(btnNavDashboard, _ucDashboard, "Dashboard");

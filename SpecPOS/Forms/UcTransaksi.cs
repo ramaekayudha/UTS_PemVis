@@ -41,6 +41,129 @@ public partial class UcTransaksi : UserControl
         HitungTotal();
     }
 
+    // Seed riwayat transaksi demo agar menu Laporan Harian/Bulanan dan grid
+    // Riwayat dapat diuji tanpa harus melakukan transaksi manual lebih dulu.
+    // Subtotal, PPN, total, dan kembalian dihitung dengan rumus yang sama
+    // seperti btnBayar_Click, dan daftar hanya diisi bila masih kosong
+    // sehingga aplikasi yang dijalankan ulang tidak menggandakan data.
+    public static void SeedDataRiwayat()
+    {
+        if (RiwayatTransaksi.Count > 0) return;
+
+        DateTime hariIni = DateTime.Now.Date;
+
+        (DateTime Waktu, string[] Kode, int DiskonPersen, MetodePembayaran Metode,
+            StatusTransaksi Status, string Catatan)[] rancangan =
+        {
+            (hariIni.AddHours(9).AddMinutes(15),
+                new[] { "LP001" }, 5, MetodePembayaran.Tunai, StatusTransaksi.Sukses,
+                "Pelanggan umum, garansi toko 24 bulan"),
+
+            (hariIni.AddHours(14).AddMinutes(40),
+                new[] { "RM002", "ST001" }, 10, MetodePembayaran.QRIS, StatusTransaksi.Sukses,
+                "Pembayaran QRIS, nota untuk toko"),
+
+            (hariIni.AddDays(-1).AddHours(10).AddMinutes(5),
+                new[] { "VG001", "MN001" }, 0, MetodePembayaran.Transfer, StatusTransaksi.Sukses,
+                "Transfer bank, pesanan rakit PC"),
+
+            (hariIni.AddDays(-1).AddHours(13).AddMinutes(22),
+                new[] { "LP002", "RM001" }, 3, MetodePembayaran.Tunai, StatusTransaksi.Sukses,
+                "Pelanggan umum"),
+
+            (hariIni.AddDays(-1).AddHours(16).AddMinutes(48),
+                new[] { "ST002" }, 0, MetodePembayaran.QRIS, StatusTransaksi.Sukses,
+                "Pembayaran QRIS"),
+
+            (hariIni.AddDays(-6).AddHours(11).AddMinutes(10),
+                new[] { "LP004" }, 8, MetodePembayaran.Transfer, StatusTransaksi.Sukses,
+                "Transfer bank, pembelian streak"),
+
+            (hariIni.AddDays(-7).AddHours(15).AddMinutes(35),
+                new[] { "RM003", "ST003" }, 15, MetodePembayaran.Tunai, StatusTransaksi.Sukses,
+                "Pelanggan umum, garansi resmi 120 bulan"),
+
+            (hariIni.AddDays(-8).AddHours(9).AddMinutes(55),
+                new[] { "VG001", "MN002" }, 5, MetodePembayaran.QRIS, StatusTransaksi.Sukses,
+                "Pembayaran QRIS"),
+
+            (hariIni.AddDays(-33).AddHours(12),
+                new[] { "LP002", "RM002", "ST001" }, 10, MetodePembayaran.Transfer,
+                StatusTransaksi.Sukses, "Transfer bank, pesanan korporat"),
+
+            (hariIni.AddDays(-40).AddHours(17).AddMinutes(20),
+                new[] { "LP001", "MN001" }, 25, MetodePembayaran.Tunai, StatusTransaksi.Batal,
+                "Dibatalkan: pembayaran gagal, unit dikembalikan ke stok"),
+        };
+
+        Dictionary<string, int> pakaiSerial = new();
+        int urutan = 0;
+
+        foreach (var rancanganItem in rancangan)
+        {
+            urutan++;
+
+            Transaksi t = new()
+            {
+                NoTransaksi = NoTransaksiSeed(rancanganItem.Waktu, urutan),
+                Tanggal = rancanganItem.Waktu,
+                Metode = rancanganItem.Metode,
+                Status = rancanganItem.Status,
+                Catatan = rancanganItem.Catatan
+            };
+
+            decimal subtotal = 0m;
+
+            foreach (string kode in rancanganItem.Kode)
+            {
+                Barang b = DataManager.CariBarang(kode);
+                if (b == null || b.SerialNumbers.Count == 0) continue;
+
+                // Nomor seri dipinjam dari katalog tanpa dikurangi supaya stok
+                // pada data_barang.json tetap utuh selama sesi demo.
+                int idx = pakaiSerial.TryGetValue(kode, out int dipakai) ? dipakai : 0;
+                if (idx >= b.SerialNumbers.Count) continue;
+                pakaiSerial[kode] = idx + 1;
+
+                t.Items.Add(new TransaksiItem
+                {
+                    Barang = b,
+                    SerialNumber = b.SerialNumbers[idx],
+                    Harga = b.Harga,
+                    TanggalGaransiAkhir = rancanganItem.Waktu.AddMonths(b.GaransiBulan)
+                });
+
+                subtotal += b.Harga;
+            }
+
+            if (t.Items.Count == 0) continue;
+
+            decimal diskon = subtotal * rancanganItem.DiskonPersen / 100m;
+            decimal pajak = subtotal * (decimal)DataManager.PPN;
+            decimal total = subtotal - diskon + pajak;
+            decimal bayar = rancanganItem.Metode == MetodePembayaran.Tunai
+                ? Math.Ceiling(total / 100000m) * 100000m
+                : total;
+
+            t.Subtotal = subtotal;
+            t.Diskon = diskon;
+            t.Pajak = pajak;
+            t.Total = total;
+            t.Bayar = bayar;
+            t.Kembalian = bayar - total;
+
+            RiwayatTransaksi.Add(t);
+        }
+    }
+
+    // Nomor transaksi data seed dengan format TRX-yyyyMMdd-HHmmss-XXX.
+    private static string NoTransaksiSeed(DateTime waktu, int urutan)
+    {
+        return "TRX-" + waktu.ToString("yyyyMMdd") + "-"
+            + waktu.ToString("HHmmss") + "-"
+            + (100 + urutan).ToString();
+    }
+
     // Muat ulang daftar produk dari master data (setelah CRUD atau transaksi).
     public void Segarkan()
     {
