@@ -1,4 +1,4 @@
-<h1 align="center">RAF Projects — Point of Sale Spesialis Komputer &amp; Spesifikasi</h1>
+<h1 align="center">RAF Projects - Point of Sale Spesialis Komputer &amp; Spesifikasi</h1>
 
 <p align="center">
   <img src="../SpecPOS/Assets/logo.png" alt="Logo RAF Projects" width="150">
