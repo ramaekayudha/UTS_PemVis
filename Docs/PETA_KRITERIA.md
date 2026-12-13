@@ -1,4 +1,4 @@
-# Peta Kriteria UTS — SpecPOS v1.0.0
+# Peta Kriteria UTS — RAF Projects v1.0.0
 
 Dokumen ini memetakan **10 kriteria penilaian UTS Pemrograman Visual** ke bukti nyata di dalam kode.
 Semua referensi format `file:baris` merujuk pada file di folder `SpecPOS/`.
@@ -19,7 +19,7 @@ Semua referensi format `file:baris` merujuk pada file di folder `SpecPOS/`.
 | 5. ≥ 5 form | ✅ | 6 Form + 4 UserControl |
 | 6. Custom dialog `ShowDialog()` | ✅ | 4 dialog modal + `DialogResult` + properti publik |
 | 7. Field / lokal / parameter | ✅ | digunakan di seluruh halaman |
-| 8. Konstanta `const` | ✅ | 5 konstanta wajib di `DataManager` |
+| 8. Konstanta `const` | ✅ | 6 konstanta wajib di `DataManager` |
 | 9. Aritmetika `+ - * / %` | ✅ | perhitungan POS |
 | 10. ≥ 3 enum | ✅ | 5 enum |
 
@@ -239,10 +239,11 @@ public FormPembayaran(decimal total)
 ## Kriteria 8 — Konstanta (`const`)
 
 ```csharp
-// Models/DataManager.cs:11-15
+// Models/DataManager.cs:11-16
 public const double PPN = 0.11;
 public const double DISKON_MAKS = 0.25;
-public const string NAMA_TOKO = "SpecPOS";
+public const string NAMA_TOKO = "RAF Projects";
+public const string TAGLINE = "Point of Sale Spesialis Komputer & Spesifikasi";
 public const string VERSI = "1.0.0";
 public const string ALAMAT_TOKO = "Jl. Raya Toko Komputer No. 88, Jakarta";
 ```
@@ -263,7 +264,7 @@ numDiskon.Maximum = (decimal)(DataManager.DISKON_MAKS * 100);
 lblPpnTag.Text = "PPN " + ((int)(DataManager.PPN * 100)).ToString() + "%";
 ```
 
-Konstanta `NAMA_TOKO`, `VERSI`, `ALAMAT_TOKO` dipakai pada header struk (`Forms/FormStruk.cs`),
+Konstanta `NAMA_TOKO`, `TAGLINE`, `VERSI`, `ALAMAT_TOKO` dipakai pada header struk (`Forms/FormStruk.cs`),
 footer tiap halaman, dan merek pada sidebar (`ThemeHelper.PasangSidebar`).
 
 ---
@@ -335,7 +336,7 @@ jumlah stok, dan `StatusGaransi` ditampilkan pada struk (`Garansi s/d 11-12-2028
 | Anti-flicker | `DoubleBuffered = true` pada `FormMain.cs:23`, `UcDashboard.cs:16`, `UcTransaksi.cs:21`, `UcMasterBarang.cs:21`, `UcRiwayat.cs:12`, serta `FormSplash`, `FormAbout`, `FormPembayaran`, `FormPilihSerial`, `FormStruk` |
 | Layout tanpa koordinat | Dashboard, Master Barang, Transaksi, Riwayat disusun dari `TableLayoutPanel` + `Dock`/`Anchor`; tidak ada `Location = new Point(x, y)` pada halaman tersebut |
 | Ikon aplikasi | `<ApplicationIcon>Assets\app.ico</ApplicationIcon>` pada `SpecPOS.csproj` + `ThemeHelper.PasangIkon(this)` di tiap `Form_*Load` |
-| Footer seragam | `lblFooter` = `SpecPOS v1.0.0 \| © 2026 Kelompok 8` dan `lblStatusVersi` pada StatusStrip |
+| Footer seragam | `lblFooter` = `RAF Projects v1.0.0 \| © 2026 Kelompok 8` dan `lblStatusVersi` pada StatusStrip |
 | Culture Indonesia | `Program.cs:18-25` mengatur `CultureInfo.GetCultureInfo("id-ID")`; `Helpers/CurrencyHelper.cs:8-11` format `Rp N0` |
 | Tanpa path absolut | `Models/DataManager.cs:36-46` berbasis `AppDomain.CurrentDomain.BaseDirectory` |
 | Try-catch pada IO/parse | `Forms/FormMain.cs:52-73`, `Forms/UcMasterBarang.cs:111-124`, `Forms/UcTransaksi.cs:332-343`, `Models/DataManager.cs:48-58`, `Forms/FormStruk.cs` (deteksi printer) |

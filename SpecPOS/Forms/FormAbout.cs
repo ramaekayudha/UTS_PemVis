@@ -22,11 +22,12 @@ public partial class FormAbout : Form
         ThemeHelper.Warnai(this);
 
         lblVersi.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI;
+        lblTagline.Text = DataManager.NAMA_TOKO + " - " + DataManager.TAGLINE;
         lblFooter.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI + " | © 2026 Kelompok 8";
 
-        dgvAnggota.Rows.Add("Rama Eka Yudha", "250401010385", "Pengembang utama");
-        dgvAnggota.Rows.Add("Aditya Nanda", "250401010388", "Database & uji fungsi");
-        dgvAnggota.Rows.Add("Febryadi Artha Diansyah", "250401010404", "Dokumentasi & UI");
+        dgvAnggota.Rows.Add("Rama Eka Yudha", "250401010385", "Developer & Designer UI");
+        dgvAnggota.Rows.Add("Aditya Nanda", "250401010388", "Developer & Database JSON");
+        dgvAnggota.Rows.Add("Febryadi Artha Diansyah", "250401010404", "Developer & QA Tester");
 
         tmrJam.Start();
         lblJam.Text = DateTime.Now.ToString("HH\\:mm\\:ss");

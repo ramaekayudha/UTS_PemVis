@@ -158,7 +158,7 @@ partial class FormAbout
         this.lblVersi.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
         this.lblVersi.ForeColor = System.Drawing.Color.FromArgb(13, 71, 161);
         this.lblVersi.Name = "lblVersi";
-        this.lblVersi.Text = "SpecPOS v1.0.0";
+        this.lblVersi.Text = "RAF Projects v1.0.0";
         this.lblVersi.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
         //
         // lblTagline
@@ -446,7 +446,7 @@ partial class FormAbout
         this.MinimizeBox = false;
         this.Name = "FormAbout";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "Tentang SpecPOS";
+        this.Text = "Tentang RAF Projects";
         this.Load += new System.EventHandler(this.FormAbout_Load);
         this.pnlHeader.ResumeLayout(false);
         this.pnlIsi.ResumeLayout(false);

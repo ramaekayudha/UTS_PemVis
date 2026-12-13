@@ -43,7 +43,7 @@ public partial class FormStruk : Form
         List<string> baris = new();
         baris.Add(Garis('='));
         baris.Add(Tengah(DataManager.NAMA_TOKO));
-        baris.Add(Tengah("Point of Sale Spesialis Komputer & Spesifikasi"));
+        baris.Add(Tengah(DataManager.TAGLINE));
         baris.Add(Tengah(DataManager.ALAMAT_TOKO));
         baris.Add(Garis('='));
         baris.Add("No Transaksi : " + _transaksi.NoTransaksi);

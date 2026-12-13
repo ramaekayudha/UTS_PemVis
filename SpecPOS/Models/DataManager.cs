@@ -10,7 +10,8 @@ public static class DataManager
     // ----- Konstanta (Kriteria 8) -----
     public const double PPN = 0.11;
     public const double DISKON_MAKS = 0.25;
-    public const string NAMA_TOKO = "SpecPOS";
+    public const string NAMA_TOKO = "RAF Projects";
+    public const string TAGLINE = "Point of Sale Spesialis Komputer & Spesifikasi";
     public const string VERSI = "1.0.0";
     public const string ALAMAT_TOKO = "Jl. Raya Toko Komputer No. 88, Jakarta";
 

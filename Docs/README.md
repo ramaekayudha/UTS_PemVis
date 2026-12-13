@@ -1,7 +1,7 @@
-<h1 align="center">SpecPOS — Point of Sale Spesialis Komputer &amp; Spesifikasi</h1>
+<h1 align="center">RAF Projects — Point of Sale Spesialis Komputer &amp; Spesifikasi</h1>
 
 <p align="center">
-  <img src="../SpecPOS/Assets/logo.png" alt="Logo SpecPOS" width="150">
+  <img src="../SpecPOS/Assets/logo.png" alt="Logo RAF Projects" width="150">
 </p>
 
 ![.NET](https://img.shields.io/badge/.NET-8.0-blueviolet)
@@ -16,13 +16,30 @@ Header putih + Content Panel**, dengan seluruh halaman kerja berbentuk `UserCont
 
 | Item | Keterangan |
 | --- | --- |
-| Nama aplikasi | SpecPOS |
-| Tagline | Point of Sale Spesialis Komputer & Spesifikasi |
+| Nama aplikasi | RAF Projects |
+| Tagline | RAF Projects - Point of Sale Spesialis Komputer & Spesifikasi |
 | Versi | 1.0.0 |
 | Tema | E-Business (penjualan komponen & periferal komputer) |
 | Layout | MenuStrip + Sidebar (220 px, #0D47A1) + Header (60 px) + Content Panel (#F5F5F5) |
 | Database | File JSON lokal (`Assets/data_barang.json`) — tanpa server, tanpa cloud, tanpa AI |
 | Platform | Windows 10 / 11 (x64) |
+
+---
+
+## Pemenuhan Kriteria UTS
+
+| No | Kriteria UTS | Status | Bukti Implementasi di RAF Projects |
+| --- | --- | --- | --- |
+| 1 | **Common Controls** | ✅ | 13 jenis kontrol standar dipakai: `Label`, `TextBox`, `NumericUpDown`, `MaskedTextBox`, `ComboBox`, `Button`, `CheckBox`, `RadioButton`, `DateTimePicker`, `DataGridView`, `PictureBox`, `ProgressBar`, `ListBox` |
+| 2 | **Events** | ✅ | Lebih dari 15 event handler (75 metode handler, 69 baris wiring): `Click`, `Load`, `TextChanged`, `ValueChanged`, `SelectedIndexChanged`, `CellClick`, `DoubleClick`, `KeyDown`, `Tick`, `FormClosing` |
+| 3 | **MessageBox** | ✅ | Empat jenis pesan dipakai pada alur nyata: `MessageBoxIcon.Information`, `.Warning`, `.Error`, dan `.YesNo` |
+| 4 | **Form** | ✅ | 6 `Form` + 4 `UserControl` (`FormSplash`, `FormMain`, `FormPembayaran`, `FormStruk`, `FormAbout`, `FormPilihSerial`, `UcDashboard`, `UcMasterBarang`, `UcTransaksi`, `UcRiwayat`) |
+| 5 | **Custom Dialog** | ✅ | 4 dialog modal dengan `ShowDialog()`, `DialogResult`, dan properti publik: `FormPembayaran`, `FormStruk`, `FormAbout`, `FormPilihSerial` |
+| 6 | **Variable** | ✅ | Field kelas, variabel lokal, dan parameter method dipakai di seluruh halaman (kode barang, keranjang, subtotal, total, filter tanggal) |
+| 7 | **Konstanta** | ✅ | 6 konstanta `const` di `Models/DataManager.cs`: `PPN`, `DISKON_MAKS`, `NAMA_TOKO`, `TAGLINE`, `VERSI`, `ALAMAT_TOKO` |
+| 8 | **Operator Aritmatika** | ✅ | Operator `+ - * / %` dipakai untuk subtotal, diskon, PPN 11%, total tagihan, kembalian, dan perhitungan stok |
+| 9 | **Enum** | ✅ | 5 enum di `Models/Enums.cs`: `KategoriBarang`, `MetodePembayaran`, `StatusTransaksi`, `StatusGaransi`, `StatusStok` |
+| 10 | **Studi Kasus E-Business** | ✅ | Studi kasus toko komputer: katalog 65 SKU / 119 unit, penjualan per nomor seri, keranjang, diskon, PPN, 5 metode pembayaran, struk, dan laporan omzet |
 
 ---
 
@@ -42,7 +59,7 @@ Header putih + Content Panel**, dengan seluruh halaman kerja berbentuk `UserCont
 | --- | --- | --- | --- |
 | 1 | Rama Eka Yudha | 250401010385 | Developer & Designer UI |
 | 2 | Aditya Nanda | 250401010388 | Developer & Database JSON |
-| 3 | Febryadi Artha Diansyah | 250401010404 | QA Tester & Dokumentasi |
+| 3 | Febryadi Artha Diansyah | 250401010404 | Developer & QA Tester |
 
 > Identitas di atas juga ditampilkan di dalam aplikasi pada **FormAbout** (menu **Bantuan → Tentang Aplikasi**).
 
@@ -178,7 +195,8 @@ UTS_Pemograman_Visual/
 ```csharp
 public const double PPN = 0.11;
 public const double DISKON_MAKS = 0.25;
-public const string NAMA_TOKO = "SpecPOS";
+public const string NAMA_TOKO = "RAF Projects";
+public const string TAGLINE = "Point of Sale Spesialis Komputer & Spesifikasi";
 public const string VERSI = "1.0.0";
 public const string ALAMAT_TOKO = "Jl. Raya Toko Komputer No. 88, Jakarta";
 ```

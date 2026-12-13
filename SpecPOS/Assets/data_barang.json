@@ -98,7 +98,7 @@
     },
     {
       "kode": "DP001",
-      "nama": "SpecPOS Rig Sentosa",
+      "nama": "RAF Projects Rig Sentosa",
       "kategori": "Desktop",
       "spesifikasi": "i5-12400F | RTX 3060 12GB | 16GB DDR4 | 1TB NVMe | B660M | PSU 550W 80+ Bronze",
       "harga": 13200000,
@@ -106,11 +106,11 @@
       "garansiBulan": 12,
       "serialNumbers": ["SPSRIG25A01", "SPSRIG25A02"],
       "statusStok": "Menipis",
-      "deskripsi": "PC rakitan 1080p gaming dirakit dan diuji stabilisasi di workshop SpecPOS."
+      "deskripsi": "PC rakitan 1080p gaming dirakit dan diuji stabilisasi di workshop RAF Projects."
     },
     {
       "kode": "DP002",
-      "nama": "SpecPOS Rig Merapi",
+      "nama": "RAF Projects Rig Merapi",
       "kategori": "Desktop",
       "spesifikasi": "Ryzen 5 5600 | RX 6600 8GB | 16GB DDR4 | 512GB NVMe | A520M | PSU 500W",
       "harga": 10500000,
@@ -122,7 +122,7 @@
     },
     {
       "kode": "DP003",
-      "nama": "SpecPOS Rig Semeru",
+      "nama": "RAF Projects Rig Semeru",
       "kategori": "Desktop",
       "spesifikasi": "i7-14700F | RTX 4070 SUPER 12GB | 32GB DDR5 | 1TB NVMe Gen4 | B760 | PSU 750W Gold",
       "harga": 26400000,
@@ -134,7 +134,7 @@
     },
     {
       "kode": "DP004",
-      "nama": "SpecPOS Office Simpel",
+      "nama": "RAF Projects Office Simpel",
       "kategori": "Desktop",
       "spesifikasi": "i3-12100 | Intel UHD 730 | 8GB DDR4 | 480GB SATA SSD | H610M | PSU 450W",
       "harga": 6300000,

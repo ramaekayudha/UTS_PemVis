@@ -22,6 +22,7 @@ public partial class FormSplash : Form
         picLogoUnsia.Image = DataManager.LoadAssetImage("logo_unsia.png");
         picLogo.Image = DataManager.LoadAssetImage("logo.png");
         lblJudul.Text = DataManager.NAMA_TOKO + " v" + DataManager.VERSI;
+        lblCopyright.Text = DataManager.NAMA_TOKO + " - " + DataManager.TAGLINE;
         ThemeHelper.Warnai(this);
         tmrSplash.Start();
     }

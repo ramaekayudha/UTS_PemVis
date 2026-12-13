@@ -26,3 +26,10 @@
 !/Docs/PETA_KRITERIA.md
 !/Docs/screenshots/
 !/Docs/screenshots/**
+
+# Abaikan file presentasi dan naskah
+*.pptx
+*.docx
+*.pdf
+Naskah_Presentasi.md
+Presentasi_RAF.pptx

@@ -34,7 +34,7 @@ partial class FormMain
 
     private System.Windows.Forms.Panel pnlHeader;
     private System.Windows.Forms.Label lblFormTitle;
-    private System.Windows.Forms.FlowLayoutPanel flpHeader;
+    private System.Windows.Forms.TableLayoutPanel tlpHeader;
     private System.Windows.Forms.Label lblJam;
     private System.Windows.Forms.PictureBox picUnsia;
     private System.Windows.Forms.Label lblInstitusi;
@@ -83,7 +83,7 @@ partial class FormMain
         this.btnNavRiwayat = new System.Windows.Forms.Button();
         this.pnlHeader = new System.Windows.Forms.Panel();
         this.lblFormTitle = new System.Windows.Forms.Label();
-        this.flpHeader = new System.Windows.Forms.FlowLayoutPanel();
+        this.tlpHeader = new System.Windows.Forms.TableLayoutPanel();
         this.lblJam = new System.Windows.Forms.Label();
         this.picUnsia = new System.Windows.Forms.PictureBox();
         this.lblInstitusi = new System.Windows.Forms.Label();
@@ -98,7 +98,7 @@ partial class FormMain
         this.tlpSidebar.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.picSidebar)).BeginInit();
         this.pnlHeader.SuspendLayout();
-        this.flpHeader.SuspendLayout();
+        this.tlpHeader.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)(this.picUnsia)).BeginInit();
         this.statusUtama.SuspendLayout();
         this.SuspendLayout();
@@ -264,7 +264,7 @@ partial class FormMain
         //
         this.lblBrand.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblBrand.Name = "lblBrand";
-        this.lblBrand.Text = "SpecPOS";
+        this.lblBrand.Text = "RAF Projects";
         this.lblBrand.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
         //
         // pnlGarisNav
@@ -311,8 +311,7 @@ partial class FormMain
         //
         this.pnlHeader.BackColor = System.Drawing.Color.White;
         this.pnlHeader.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-        this.pnlHeader.Controls.Add(this.lblFormTitle);
-        this.pnlHeader.Controls.Add(this.flpHeader);
+        this.pnlHeader.Controls.Add(this.tlpHeader);
         this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
         this.pnlHeader.Name = "pnlHeader";
         this.pnlHeader.Padding = new System.Windows.Forms.Padding(16, 0, 12, 0);
@@ -320,29 +319,41 @@ partial class FormMain
         //
         // lblFormTitle
         //
-        this.lblFormTitle.AutoSize = true;
-        this.lblFormTitle.Dock = System.Windows.Forms.DockStyle.Left;
+        this.lblFormTitle.AutoSize = false;
+        this.lblFormTitle.Dock = System.Windows.Forms.DockStyle.Fill;
         this.lblFormTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
         this.lblFormTitle.ForeColor = System.Drawing.Color.FromArgb(13, 71, 161);
         this.lblFormTitle.Name = "lblFormTitle";
         this.lblFormTitle.Text = "Dashboard";
-        this.lblFormTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+        this.lblFormTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
         //
-        // flpHeader
+        // tlpHeader
         //
-        this.flpHeader.Controls.Add(this.lblJam);
-        this.flpHeader.Controls.Add(this.picUnsia);
-        this.flpHeader.Controls.Add(this.lblInstitusi);
-        this.flpHeader.Dock = System.Windows.Forms.DockStyle.Right;
-        this.flpHeader.AutoSize = true;
-        this.flpHeader.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
-        this.flpHeader.Name = "flpHeader";
-        this.flpHeader.WrapContents = false;
+        // Header putih memakai satu baris TableLayoutPanel agar judul, jam,
+        // logo UNSIA, dan nama institusi seluruhnya terpusat vertikal.
+        this.tlpHeader.ColumnCount = 4;
+        this.tlpHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 285F));
+        this.tlpHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 56F));
+        this.tlpHeader.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 150F));
+        this.tlpHeader.Controls.Add(this.lblFormTitle, 0, 0);
+        this.tlpHeader.Controls.Add(this.lblJam, 1, 0);
+        this.tlpHeader.Controls.Add(this.picUnsia, 2, 0);
+        this.tlpHeader.Controls.Add(this.lblInstitusi, 3, 0);
+        this.tlpHeader.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.tlpHeader.Location = new System.Drawing.Point(16, 0);
+        this.tlpHeader.Margin = new System.Windows.Forms.Padding(0);
+        this.tlpHeader.Name = "tlpHeader";
+        this.tlpHeader.RowCount = 1;
+        this.tlpHeader.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+        this.tlpHeader.Size = new System.Drawing.Size(952, 58);
         //
         // lblJam
         //
         this.lblJam.Anchor = System.Windows.Forms.AnchorStyles.None;
-        this.lblJam.AutoSize = true;
+        this.lblJam.AutoSize = false;
+        this.lblJam.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.lblJam.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
         this.lblJam.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
         this.lblJam.ForeColor = System.Drawing.Color.FromArgb(13, 71, 161);
         this.lblJam.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
@@ -352,6 +363,7 @@ partial class FormMain
         // picUnsia
         //
         this.picUnsia.Anchor = System.Windows.Forms.AnchorStyles.None;
+        this.picUnsia.Dock = System.Windows.Forms.DockStyle.Fill;
         this.picUnsia.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
         this.picUnsia.Name = "picUnsia";
         this.picUnsia.Size = new System.Drawing.Size(45, 45);
@@ -361,11 +373,12 @@ partial class FormMain
         // lblInstitusi
         //
         this.lblInstitusi.Anchor = System.Windows.Forms.AnchorStyles.None;
-        this.lblInstitusi.AutoSize = true;
+        this.lblInstitusi.AutoSize = false;
+        this.lblInstitusi.Dock = System.Windows.Forms.DockStyle.Fill;
+        this.lblInstitusi.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
         this.lblInstitusi.Font = new System.Drawing.Font("Segoe UI", 7.5F, System.Drawing.FontStyle.Bold);
         this.lblInstitusi.ForeColor = System.Drawing.Color.FromArgb(97, 97, 97);
         this.lblInstitusi.Margin = new System.Windows.Forms.Padding(0);
-        this.lblInstitusi.MaximumSize = new System.Drawing.Size(0, 45);
         this.lblInstitusi.Name = "lblInstitusi";
         this.lblInstitusi.Text = "UNIVERSITAS SIBER ASIA";
         //
@@ -424,7 +437,7 @@ partial class FormMain
         this.MinimumSize = new System.Drawing.Size(1024, 640);
         this.Name = "FormMain";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "SpecPOS — Point of Sale Spesialis Komputer & Spesifikasi";
+        this.Text = "RAF Projects — Point of Sale Spesialis Komputer & Spesifikasi";
         this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
         this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FormMain_FormClosing);
         this.Load += new System.EventHandler(this.FormMain_Load);
@@ -435,8 +448,8 @@ partial class FormMain
         this.pnlSidebar.ResumeLayout(false);
         this.pnlHeader.ResumeLayout(false);
         this.pnlHeader.PerformLayout();
-        this.flpHeader.ResumeLayout(false);
-        this.flpHeader.PerformLayout();
+        this.tlpHeader.ResumeLayout(false);
+        this.tlpHeader.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)(this.picUnsia)).EndInit();
         this.statusUtama.ResumeLayout(false);
         this.statusUtama.PerformLayout();

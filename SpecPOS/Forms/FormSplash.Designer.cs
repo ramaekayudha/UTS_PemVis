@@ -50,7 +50,7 @@ partial class FormSplash
         this.lblJudul.Name = "lblJudul";
         this.lblJudul.Size = new System.Drawing.Size(620, 40);
         this.lblJudul.TabIndex = 1;
-        this.lblJudul.Text = "SpecPOS v1.0.0";
+        this.lblJudul.Text = "RAF Projects v1.0.0";
         this.lblJudul.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
         //
         // lblInstitusi
@@ -126,7 +126,7 @@ partial class FormSplash
         this.MinimizeBox = false;
         this.Name = "FormSplash";
         this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-        this.Text = "SpecPOS — Loading";
+        this.Text = "RAF Projects — Loading";
         this.Load += new System.EventHandler(this.FormSplash_Load);
         ((System.ComponentModel.ISupportInitialize)(this.picLogoUnsia)).EndInit();
         ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();

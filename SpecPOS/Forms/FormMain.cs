@@ -21,6 +21,7 @@ public partial class FormMain : Form
     {
         InitializeComponent();
         DoubleBuffered = true;
+        Text = DataManager.NAMA_TOKO + " - " + DataManager.TAGLINE;
     }
 
     // Load: tema shell, muat master data, pasang view, lalu aktifkan jam.
@@ -32,7 +33,7 @@ public partial class FormMain : Form
         ThemeHelper.PasangHeaderPutih(lblFormTitle, lblJam, picUnsia, lblInstitusi);
         ThemeHelper.Warnai(this);
 
-        lblStatusVersi.Text = "SpecPOS v" + DataManager.VERSI + " | © 2026 Kelompok 8";
+        lblStatusVersi.Text = "RAF Projects v" + DataManager.VERSI + " | © 2026 Kelompok 8";
         lblStatusUser.Text = "User: Admin";
 
         if (!MuatData()) return;
@@ -248,7 +249,7 @@ public partial class FormMain : Form
             + "3. Atur diskon maksimal " + ((int)(DataManager.DISKON_MAKS * 100)) + "% lalu klik Bayar." + Environment.NewLine
             + "4. Pembayaran: pilih metode dan masukkan jumlah uang, kembalian dihitung otomatis." + Environment.NewLine
             + "5. Struk: cetak atau simpan, lalu lihat kembali lewat halaman Riwayat.",
-            "Panduan SpecPOS", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            "Panduan RAF Projects", MessageBoxButtons.OK, MessageBoxIcon.Information);
     }
 
     // Menu Bantuan > Tentang: dialog identitas kelompok.
@@ -264,7 +265,7 @@ public partial class FormMain : Form
         if (_bolehTutup) return;
 
         DialogResult jawab = MessageBox.Show(
-            "Yakin keluar dari SpecPOS?", "Konfirmasi keluar",
+            "Yakin keluar dari RAF Projects?", "Konfirmasi keluar",
             MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
         if (jawab == DialogResult.Yes)

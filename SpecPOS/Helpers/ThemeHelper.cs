@@ -5,11 +5,11 @@ using SpecPOS.Models;
 
 namespace SpecPOS.Helpers;
 
-// Pusat tema visual SpecPOS: header hero, strip judul tab, warna tombol,
+// Pusat tema visual RAF Projects: header hero, strip judul tab, warna tombol,
 // gaya DataGridView, dan icon aplikasi. Dipanggil dari Form_*Load tiap form.
 public static class ThemeHelper
 {
-    // Palet design system SpecPOS.
+    // Palet design system RAF Projects.
     public static readonly Color Primer = Color.FromArgb(13, 71, 161);
     public static readonly Color Aksen = Color.FromArgb(255, 111, 0);
     public static readonly Color Teks = Color.FromArgb(33, 33, 33);
@@ -24,7 +24,7 @@ public static class ThemeHelper
 
     private static Icon _ikonAplikasi = null;
 
-    // Header utama: logo SpecPOS sebagai hero di kiri, jam + identitas kampus di kanan.
+    // Header utama: logo aplikasi sebagai hero di kiri, jam + identitas kampus di kanan.
     // Seluruh isi header ditata dengan TableLayoutPanel sehingga tinggi setiap label
     // mengikuti tinggi font (tidak ada teks yang terpotong / clipping) dan lebar kolom
     // otomatis menyesuaikan ukuran jendela.
@@ -193,7 +193,7 @@ public static class ThemeHelper
         pnl.Controls.Add(garis);
     }
 
-    // Sidebar biru FormMain: logo SpecPOS + nama aplikasi di atas, tombol nav datar di bawahnya.
+    // Sidebar biru FormMain: logo aplikasi + nama aplikasi di atas, tombol nav datar di bawahnya.
     public static void PasangSidebar(Panel sidebar, PictureBox picLogo, Label lblMerek, params Button[] navs)
     {
         sidebar.BackColor = Primer;
